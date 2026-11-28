@@ -6048,6 +6048,7 @@ function pintaBandera(x, cod, X, Y, w, h) {
   if (cod === 'it' || cod === 'fr') { const cs = cod === 'it' ? ['#009246', '#ffffff', '#ce2b37'] : ['#0055a4', '#ffffff', '#ef4135']; cs.forEach((cc, i) => { x.fillStyle = cc; x.fillRect(i * w / 3, 0, w / 3 + 1, h); }); }
   else if (cod === 'es') { x.fillStyle = '#c60b1e'; x.fillRect(0, 0, w, h); x.fillStyle = '#ffc400'; x.fillRect(0, h / 4, w, h / 2); }
   else if (cod === 'jp') { x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h); x.fillStyle = '#bc002d'; x.beginPath(); x.arc(w / 2, h / 2, h * 0.3, 0, 7); x.fill(); }
+  else if (cod === 'de') { ['#000000', '#dd0000', '#ffce00'].forEach((cc, i) => { x.fillStyle = cc; x.fillRect(0, i * h / 3, w, h / 3 + 1); }); }
   else if (cod === 'us') { for (let i = 0; i < 7; i++) { x.fillStyle = i % 2 ? '#ffffff' : '#b22234'; x.fillRect(0, i * h / 7, w, h / 7 + 1); } x.fillStyle = '#3c3b6e'; x.fillRect(0, 0, w * 0.42, h * 4 / 7); }
   x.strokeStyle = 'rgba(0,0,0,0.25)'; x.lineWidth = 2; x.strokeRect(0, 0, w, h); x.restore(); }
 function banderita(cod) { const g = new THREE.Group(); const t = texK(192, 128, (x, w, h) => pintaBandera(x, cod, 0, 0, w, h));
@@ -6773,6 +6774,156 @@ V['bocina'] = { ...comunCapa, estilo: 'bocina',
     if (t > c.tu2 - 0.1) { caja2('¿TÚ CUÁL USARÍAS? 👇', W / 2, 300, entra(t, c.tu2 - 0.1), '#ffffff', '#111', 66);
       [['🙋 0/10', '#ff3b4d'], ['📯 10/10 💥', '#ffb020'], ['📱 10/10 ✓', '#3ddc84']].forEach(([l, col], i) => { const a = c.tu2 + 0.15 + i * 0.15; if (t < a) return; caja2(l, W / 2, 470 + i * 125, entra(t, a), col, '#111', 54); });
       if (entre(t, c.pip, c.pip + 0.6)) { const [px, py] = proyectar(this.boc.localToWorld(new THREE.Vector3(0, 0, -0.76))); caja2('pip.', px, py - 90, entra(t, c.pip), '#fff', '#111', 44, 0.1); } }
+  },
+};
+
+// ---------- «¿Cuánto tardan en traerte LA CUENTA en 5 países?»: tickets de caja impresos, ranking de tickets y España con giro ----------
+V['cuenta'] = { ...comunCapa, estilo: 'cuenta',
+  async montar() {
+    ['unidos', 'japon', 'italia', 'alemania', 'espana', 'propina', 'pan', 'centimo', 'quince', 'pelea', 'tarjeta', 'movil', 'treinta'].forEach(w => CLAVES.add(w));
+    scene.background = new THREE.Color('#1a1512'); scene.fog = null; pared.visible = suelo.visible = bokeh.visible = false;
+    foco.intensity = relleno.intensity = lampara.intensity = contra.intensity = 0; hemi.color.set('#fff3e6'); hemi.groundColor.set('#5a4a40'); hemi.intensity = 1.75;
+    const sol = this.sol = new THREE.DirectionalLight('#ffe8cc', 1.8); sol.position.set(-4, 9, 5); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 34 }); sol.shadow.bias = -0.0005; scene.add(sol); scene.add(sol.target);
+    renderer.toneMappingExposure = 1.1;
+    const temas = { es: 'taberna', us: 'clasico', jp: 'moderno', it: 'cafeteria', de: 'clasico' }; this.bar = {}; this.OFF = { es: 0, us: 40, jp: 80, it: 120, de: 160 };
+    const ropa = { us: ['#ff8a3d', '#2a1a12', 'corto', '#f0c29a'], jp: ['#d6567a', '#111', 'largo', '#f2c49b'], it: ['#2f3a56', '#111', 'corto', '#e9b48c'], de: ['#3fa34d', '#d9a441', 'corto', '#f5cfac'], es: ['#3f7dfb', '#2a1a12', 'corto', '#f0c29a'] };
+    this.cli = {}; this.camK = {}; this.gente = {};
+    for (const [k, tema] of Object.entries(temas)) { const r = construirRestaurante(scene, { pantalla3D, tpv, movil, tarjetaMenu, placaCuadrada, tema }); r.mundo.position.x = this.OFF[k]; r.placa.visible = false; r.tj.visible = false; r.pantBarra.visible = false; r.movCam.visible = false; this.bar[k] = r;
+      const p = poblar(r.mundo, r.mesas); this.gente[k] = p.gente; this.camK[k] = p.camarero; p.cocinero.g.visible = k === 'es';
+      const M = r.mesas[0], [cm, pe, pz, pi] = ropa[k]; const m = muneco({ camisa: cm, pantalon: '#24324a', pelo: pe, peinado: pz, piel: pi }); m.sentar(); m.g.position.set(M.x, 0, M.z + 0.72); m.g.rotation.y = Math.PI; r.mundo.add(m.g); this.cli[k] = m; }
+    const B = this.bar, M = this.M = B.es.mesas[0];
+    const taburete = (mundo, x, z) => { const s = new THREE.Group(); s.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.06, 20), matJ('#8a4b2b', 0.6)), 0, 0.45, 0)); s.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.04, 0.45, 10), matJ('#5e2f18')), 0, 0.22, 0)); s.position.set(x, 0, z); mundo.add(s); };
+    const amigo = (k, x, z, ry, op) => { const m = muneco(op); m.sentar(); m.g.position.set(M.x + x, 0, M.z + z); m.g.rotation.y = ry; B[k].mundo.add(m.g); if (Math.abs(x) > 0.5) taburete(B[k].mundo, M.x + x * 1.02, M.z + z); return m; };
+    // EE. UU.: hamburguesa y carpeta de la cuenta
+    const burger = this.burger = new THREE.Group(); burger.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.07, 0.03, 20), matJ('#d9a055')), 0, 0.015, 0)); burger.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.03, 20), matJ('#5a3020')), 0, 0.045, 0)); burger.add(enK(caja(0.15, 0.008, 0.15, '#ffc400', 0.003), 0, 0.064, 0));
+    const tapa = new THREE.Mesh(new THREE.SphereGeometry(0.078, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), matJ('#e0a24a')); tapa.position.y = 0.068; burger.add(tapa); burger.position.set(M.x, 0.8, M.z + 0.3); B.us.mundo.add(burger);
+    this.carpeta = caja(0.14, 0.015, 0.2, '#1d1b22', 0.004); this.carpeta.position.set(M.x + 0.2, 0.8, M.z + 0.2); B.us.mundo.add(this.carpeta);
+    // Japón: moneda de propina
+    this.moneda = enK(new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.006, 20), new THREE.MeshStandardMaterial({ color: '#e8b830', metalness: 0.9, roughness: 0.25 })), 0, 0, 0); B.jp.mundo.add(this.moneda);
+    // Italia: cesta de pan
+    const cesta = new THREE.Group(); cesta.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.08, 0.06, 20), matJ('#a8743a')), 0, 0.03, 0)); for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.025, 0.08, 6, 10), matJ('#e8b96a')); b.position.set(-0.04 + i * 0.03, 0.08, (i % 2) * 0.03 - 0.015); b.rotation.set(0.3, i, 1.2); cesta.add(b); } cesta.position.set(M.x - 0.12, 0.79, M.z + 0.2); B.it.mundo.add(cesta);
+    // Alemania: cuatro amigos, jarras y calculadora
+    this.alemanes = [amigo('de', -0.75, 0.0, Math.PI / 2, { camisa: '#d62839', pantalon: '#24324a', pelo: '#d9a441', peinado: 'corto', piel: '#f5cfac' }), amigo('de', 0.75, 0.0, -Math.PI / 2, { camisa: '#ffb020', pantalon: '#2f3a56', pelo: '#7a3d1d', peinado: 'largo', piel: '#f0c29a' }), amigo('de', 0, -0.72, 0, { camisa: '#7a5ad6', pantalon: '#24324a', pelo: '#2a1a12', peinado: 'corto', piel: '#e9b48c' })];
+    [[-0.25, 0.05], [0.25, 0.0], [0.0, -0.25], [0.05, 0.3]].forEach(([x, z]) => { const j = new THREE.Group(); j.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.16, 16), new THREE.MeshStandardMaterial({ color: '#f2a72a', transparent: true, opacity: 0.85 })), 0, 0.08, 0)); j.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.04, 16), matJ('#fffaf0')), 0, 0.17, 0)); j.position.set(M.x + x, 0.79, M.z + z); B.de.mundo.add(j); });
+    const calc = caja(0.08, 0.02, 0.12, '#2a2d35', 0.005); calc.position.set(0, -0.06, 0.04); this.camK.de.bD.mano.add(calc); this.camK.de.bandeja.visible = false;
+    // España: dos amigos para la pelea, carteras, tarjeta y móvil
+    this.esA = [amigo('es', -0.75, 0.0, Math.PI / 2, { camisa: '#ff4d8d', pantalon: '#24324a', pelo: '#111', peinado: 'largo', piel: '#e9b48c' }), amigo('es', 0.75, 0.0, -Math.PI / 2, { camisa: '#ffb020', pantalon: '#2f3a56', pelo: '#7a3d1d', peinado: 'corto', piel: '#c98d63' })];
+    this.carteras = [this.cli.es, ...this.esA].map(m => { const c = caja(0.1, 0.03, 0.075, '#6b3a22', 0.008); c.position.set(0, -0.09, 0.03); m.bD.mano.add(c); return c; });
+    const tj = this.tjE = tarjetaMenu(); tj.scale.setScalar(0.3); tj.position.set(M.x - 0.32, 0.79, M.z + 0.08); tj.rotation.y = -1.2; B.es.mundo.add(tj);
+    B.es.mundo.updateMatrixWorld(true); this.cen = tj.userData.centro().clone(); this.nrm = new THREE.Vector3(Math.sin(-1.2), 0, Math.cos(-1.2)); this.ph = this.cen.clone().addScaledVector(this.nrm, 0.07);
+    this.mv = movil(); this.mv.scale.setScalar(0.34); this.mv.visible = false; B.es.mundo.add(this.mv); this.on = ondas();
+    const w = palabras, c = this.c = { us: cue('estados'), jp: cue('japon'), it: cue('italia'), de: cue('alemania'), espana: cue('espana'), firmas: cue('firmas'), quince: cue('quince'), luego: cue('luego'), pelea: cue('pelea'), pero: cue('pero'), tarjeta: cue('tarjeta'), pides: cue('pides'), pagas: cue('pagas', 2), treinta: cue('treinta'), acabar: cue('acabar'), ni: cue('ni'), pan: cue('pan'), centimo: cue('centimo') };
+    c.es = c.espana - 0.25; c.fin = w[w.length - 1].fin + 1.3; duracion = c.fin; c.tap = c.tarjeta + 0.35;
+    this.T = { us: 30, jp: 60, it: 120, de: 180, es: 900 };
+    this.cortes = [0, c.us - 0.12, c.acabar - 0.05, c.jp - 0.12, c.ni - 0.1, c.it - 0.12, c.pan - 0.3, c.de - 0.12, c.centimo - 0.1, c.es - 0.12, c.quince - 0.05, c.luego - 0.08, c.pero - 0.08, c.pagas - 0.15, c.treinta - 0.05];
+    efectos = [['hit', 0.02], ...[0, 1, 2, 3, 4].map(i => ['pop', 0.05 + i * 0.14]), ...['us', 'jp', 'it', 'de', 'es'].map(k => ['whoosh', c[k] - 0.2]), ...['us', 'jp', 'it', 'de', 'es'].map(k => ['impresora', c[k] + 0.05]),
+      ['tap', c.acabar + 0.1], ['buzz', c.acabar + 0.6], ['ding', c.ni + 0.2], ['tap', c.ni + 0.05], ['buzz', c.pan + 0.05], ...[0, 1, 2, 3].map(i => ['pop', c.centimo - 0.3 + i * 0.12]), ['ding', c.centimo + 0.3],
+      ['tick', c.firmas + 0.2], ['tick', c.firmas + 0.45], ['tick', c.firmas + 0.7], ['buzz', c.quince + 0.1], ['hit', c.luego], ['hit', c.pelea], ['tap', c.pelea + 0.4], ['tap', c.pelea + 0.7], ['whoosh', c.pero - 0.1], ['tap', c.tap], ['ding', c.tap + 0.15], ['ding', c.pagas + 0.3], ['hit', c.treinta], ['pop', c.treinta + 0.05], ['ding', c.treinta + 0.5]];
+    this.musica = 'carrera_cuenta'; this.volMusica = 0.45;
+  },
+  pais(t) { const c = this.c; return t < c.us - 0.12 ? 'gancho' : t < c.jp - 0.12 ? 'us' : t < c.it - 0.12 ? 'jp' : t < c.de - 0.12 ? 'it' : t < c.es - 0.12 ? 'de' : 'es'; },
+  manoFirma(m, t) { m.bD.hombro.rotation.set(-2.25 + 0.13 * Math.sin(t * 15), 0, 0.45 + 0.14 * Math.sin(t * 7.5)); m.bD.codo.rotation.x = -0.55 + 0.1 * Math.sin(t * 15 + 1); },
+  actualizar(t) {
+    const c = this.c, B = this.bar, O = this.OFF, M = this.M, P = this.pais(t);
+    const vis = P === 'gancho' ? 'es' : P; for (const k in B) B[k].mundo.visible = k === vis; this.on.visible = vis === 'es'; const off = O[vis]; this.sol.position.set(off - 4, 9, 5); this.sol.target.position.set(off, 0, -2);
+    this.gente[vis].forEach((g, i) => { g.reset(); g.sentar(); g.respirar(t, i); if (Math.sin(t * 1.3 + i * 2) > 0.2) g.hablar(t + i); });
+    const sienta = (m, i = 1) => { m.reset(); m.sentar(); m.respirar(t, i); m.cejas.forEach(ce => (ce.rotation.z = 0)); };
+    const enfado = m => { m.cejas.forEach((ce, q) => (ce.rotation.z = (q ? 1 : -1) * 0.4)); m.boca.scale.set(1.3, 0.45, 0.5); };
+    // EE. UU.: comiendo; el camarero deja la cuenta antes de acabar
+    { const m = this.cli.us, k = this.camK.us, a = c.us - 0.12; sienta(m); const come = t < c.acabar + 0.1; m.bD.hombro.rotation.set(come ? -1.6 + Math.sin(t * 8) * 0.15 : -0.6, 0, 0.2); m.bD.codo.rotation.x = come ? -1.6 : -0.4; this.burger.position.set(M.x + (come ? 0.08 : 0), come ? 1.08 : 0.8, M.z + (come ? 0.45 : 0.3)); if (come) m.hablar(t, 0.6);
+      k.reset(); const qa = clamp((t - a - 0.3) / 0.7); k.g.position.set(lerp(M.x + 2.2, M.x + 0.75, qa), 0, M.z + 0.15); k.g.rotation.y = -Math.PI / 2; if (qa < 1) k.andar(t * 3.5, 1.1); else { k.bD.hombro.rotation.set(-0.9, 0, 0); k.boca.scale.set(1.5, 0.4, 0.5); }
+      this.carpeta.visible = t > c.acabar + 0.05; if (t > c.acabar + 0.1) { m.boca.scale.set(1, 1.3, 0.5); m.cabeza.rotation.set(0.2, 0.4, 0); } }
+    // Japón: deja una moneda; el camarero se la devuelve con reverencia
+    { const m = this.cli.jp, k = this.camK.jp; sienta(m); const q = clamp((t - c.ni) / 0.5); this.moneda.position.set(M.x + lerp(0.25, 0.05, q), 0.795, M.z + lerp(0.05, 0.42, q)); this.moneda.visible = t > c.jp + 0.4;
+      if (t < c.ni) { m.bD.hombro.rotation.set(-0.9, 0, 0.3); m.bD.codo.rotation.x = -0.5; } else { m.cejas.forEach((ce, qq) => (ce.rotation.z = (qq ? -1 : 1) * 0.3)); m.boca.scale.set(1, 1.2, 0.5); }
+      k.reset(); k.bandeja.visible = false; k.g.position.set(M.x + 0.95, 0, M.z + 0.1); k.g.rotation.y = -Math.PI / 2; k.raiz.rotation.x = 0.7 * Math.sin(Math.PI * clamp((t - c.ni + 0.1) / 0.9)); if (t > c.ni) { k.bD.hombro.rotation.set(-1.1, 0, 0); k.bD.codo.rotation.x = -0.3; } }
+    // Italia: el pan
+    { const m = this.cli.it, k = this.camK.it; sienta(m); if (t > c.pan - 0.3) { m.cabeza.rotation.set(0.35, -0.3, 0); m.boca.scale.set(1.1, 1.3, 0.5); m.cejas.forEach((ce, qq) => (ce.rotation.z = (qq ? -1 : 1) * 0.35)); m.bI.hombro.rotation.set(-1.2, 0, -0.5); m.bI.codo.rotation.x = -1.0; } k.reset(); k.g.position.set(M.x + 0.8, 0, M.z + 0.2); k.g.rotation.y = -Math.PI / 2; k.respirar(t, 2); k.bD.hombro.rotation.set(-1.0, 0, 0); }
+    // Alemania: ¿juntos o separados?, calculadora
+    { const m = this.cli.de, k = this.camK.de; sienta(m); this.alemanes.forEach((a, i) => { sienta(a, i + 2); a.cabeza.rotation.y = Math.sin(t * 2 + i) * 0.3; if (Math.sin(t * 3 + i) > 0.3) a.hablar(t + i, 0.6); });
+      k.reset(); k.g.position.set(M.x + 0.55, 0, M.z + 0.95); k.g.rotation.y = -2.3; k.respirar(t, 2); k.bD.hombro.rotation.set(-1.3, 0, 0.1); k.bD.codo.rotation.x = -1.0; k.cabeza.rotation.x = 0.35; if (t > c.de + 0.3 && t < c.centimo) k.hablar(t, 0.8); k.cejas.forEach((ce, qq) => (ce.rotation.z = (qq ? 1 : -1) * 0.2)); }
+    // España: firma en el aire, pelea por pagar, tarjeta
+    { const m = this.cli.es, k = this.camK.es, [a1, a2] = this.esA; sienta(m); sienta(a1, 2); sienta(a2, 3); this.carteras.forEach(cc => (cc.visible = false)); this.tjE.visible = P !== 'gancho'; k.reset(); k.bandeja.visible = true; k.bI.codo.rotation.x = -1.5; k.bI.hombro.rotation.x = -0.15; k.bandeja.rotation.set(1.65, 0, 0);
+      const firma = P === 'gancho' || entre(t, c.firmas - 0.1, c.luego - 0.08); if (firma) { this.manoFirma(m, t); enfado(m); }
+      if (t < c.luego - 0.08) { const qa = ((t * 0.35) % 1); k.g.position.set(lerp(-2.6, 2.6, qa), 0, M.z - 1.6); k.g.rotation.y = Math.PI / 2; k.andar(t * 2.4, 1); k.cabeza.rotation.y = 0.7; }
+      else if (t < c.treinta - 0.1) { k.g.position.set(M.x + 2.5, 0, M.z - 1.4); k.g.rotation.y = -1.2; k.respirar(t, 2); }
+      else { const qa = ease(clamp((t - c.treinta + 0.1) / 0.5)); k.g.position.set(lerp(M.x + 2.0, M.x + 0.55, qa), 0, lerp(M.z - 1.4, M.z + 0.85, qa)); k.g.rotation.y = qa < 1 ? -0.6 : -2.4; if (qa < 1) k.andar(t * 3, 1); else k.boca.scale.set(1.4, 0.4, 0.5); }
+      const pelea = entre(t, c.luego - 0.08, c.pero + 0.2) || (t > c.pagas && t < c.treinta + 0.6);
+      if (pelea) [m, a1, a2].forEach((p, j) => { const f = t * 9 + j * 2.1, congelado = t > c.pagas; this.carteras[j].visible = true; p.bD.hombro.rotation.set(congelado ? -1.6 : -1.45 + 0.25 * Math.sin(f), 0, (1 - j) * 0.25 * (j === 0 ? 0 : 1)); p.bD.codo.rotation.x = -0.1; if (!congelado) { p.bI.hombro.rotation.set(-0.9, 0, 0.3 * Math.sin(f + 1)); p.raiz.rotation.z = 0.08 * Math.sin(f * 0.5); p.hablar(t + j, 1); } enfado(p); if (congelado) { p.boca.scale.set(1, 1.3, 0.5); p.cejas.forEach(ce => (ce.rotation.z = 0)); p.cabeza.rotation.y = j === 0 ? 0.6 : j === 2 ? -0.9 : 0; } });
+      if (pelea && t > c.pagas) a1.bD.hombro.rotation.set(-0.3, 0, 0);
+      const toca = entre(t, c.pero - 0.05, c.treinta + 1.6); this.mv.visible = toca;
+      if (toca) { const q = prog(t, c.pero - 0.05, c.tap); const lejos = this.ph.clone().addScaledVector(this.nrm, 0.42).add(new THREE.Vector3(0, -0.04, 0)); this.mv.position.copy(lejos).lerp(this.ph, q); this.mv.lookAt(this.mv.position.clone().add(this.nrm));
+        this.mv.userData.pantalla(t < c.tap + 0.1 ? 'bloqueo' : t < c.pagas + 0.2 ? 'cuenta' : 'okVerde', t < c.tap + 0.1 ? { hora: '15:42', dia: 'domingo' } : { titulo: 'Pagado', sub: '28,50 € · Mesa 4', k: 1 }); a1.bD.hombro.rotation.set(-1.15, 0, 0.1); a1.bD.codo.rotation.x = -0.5; a1.cabeza.rotation.x = 0.25; }
+      this.on.userData.actualizar(t, toca && t > c.tap - 0.05 && t < c.tap + 0.6 ? 1 : 0, this.mv.getWorldPosition(new THREE.Vector3()), this.cen); }
+    // cámara
+    let n = 0; this.cortes.forEach((a, i) => { if (t >= a) n = i; }); const d = t - this.cortes[n]; let fov = 46; cam.up.set(0, 1, 0);
+    const pon = (px, py, pz, lx, ly, lz, f) => { cam.position.set(px + off, py, pz); cam.lookAt(lx + off, ly, lz); fov = f; };
+    const cz = M.z + 0.72;
+    switch (n) {
+      case 0: pon(M.x - 0.05 - d * 0.1, 1.4, M.z - 1.75 + d * 0.25, M.x - 0.28, 1.5, cz, 56); break;
+      case 1: pon(M.x + 1.4, 1.5, M.z - 1.3 - d * 0.1, M.x + 0.3, 1.1, M.z + 0.4, 50); break;
+      case 2: pon(M.x + 0.25, 1.35, M.z - 0.85, M.x, 1.15, M.z + 0.45, 46); break;
+      case 3: pon(M.x - 1.2, 1.5, M.z - 1.4 - d * 0.1, M.x + 0.35, 1.0, M.z + 0.3, 50); break;
+      case 4: pon(M.x - 0.8, 1.5, M.z - 1.9, M.x + 0.45, 1.0, M.z + 0.3, 52); break;
+      case 5: pon(M.x + 0.3, 1.45, M.z - 1.1 - d * 0.1, M.x, 1.2, cz, 48); break;
+      case 6: pon(M.x - 0.5, 1.2, M.z - 0.45, M.x - 0.1, 0.9, M.z + 0.3, 44); break;
+      case 7: pon(M.x - 1.6, 2.1, M.z - 1.8 - d * 0.1, M.x, 0.95, M.z, 52); break;
+      case 8: pon(M.x + 1.3, 1.7, M.z - 1.6, M.x - 0.1, 1.05, M.z + 0.2, 50); break;
+      case 9: pon(M.x - 0.05, 1.4, M.z - 1.5 - d * 0.1, M.x - 0.28, 1.5, cz, 54); break;
+      case 10: pon(M.x - 0.45, 1.3, M.z - 0.95, M.x - 0.3, 1.5, cz, 50); break;
+      case 11: pon(M.x + 0.2, 1.9, M.z - 1.7 - d * 0.15, M.x, 1.05, M.z + 0.1, 54); break;
+      case 12: { const q = this.cen, nn = this.nrm; pon(q.x + nn.x * 0.75, q.y + 0.42, q.z + nn.z * 0.75 + 0.25, q.x, q.y + 0.05, q.z, 46); break; }
+      case 13: { const q = this.cen, nn = this.nrm; pon(q.x + nn.x * 0.62, q.y + 0.38, q.z + nn.z * 0.62 + 0.2, q.x, q.y + 0.05, q.z, 46); break; }
+      case 14: pon(M.x + 0.5, 2.1, M.z - 2.4 + d * 0.2, M.x + 0.2, 1.0, M.z + 0.3, 56); break;
+    }
+    if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    this.desenfoque = n > 0 && d < 0.08 ? 10 * (1 - d / 0.08) : 0;
+    vigilarCamara(t, [this.cli[vis], this.camK[vis]]);
+  },
+  fx(t) { const c = this.c; let temblor = 0, zoom = 1, flash = 0; for (const g of [0.02, c.acabar + 0.1, c.pan, c.quince, c.luego, c.pelea, c.treinta]) { const d = t - g; if (d >= 0 && d < 0.3) { temblor = Math.max(temblor, (1 - d / 0.3) * 12); zoom = Math.max(zoom, 1 + 0.06 * (1 - d / 0.3)); } if (d >= 0 && d < 0.1) flash = Math.max(flash, 0.4 * (1 - d / 0.1)); }
+    if (entre(t, c.luego, c.pero)) temblor = Math.max(temblor, 4);
+    return { desenfoque: this.desenfoque, temblor, zoom, flash }; },
+  capa(t) {
+    const c = this.c, P = this.pais(t); const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const nombres = { us: 'EE. UU.', jp: 'JAPÓN', it: 'ITALIA', de: 'ALEMANIA', es: 'ESPAÑA' };
+    const papel = (w, h) => { C.beginPath(); C.moveTo(0, 0); C.lineTo(w, 0); C.lineTo(w, h); const n = Math.round(w / 24); for (let i = n; i >= 0; i--) C.lineTo(i * w / n, h + (i % 2 ? 12 : 0)); C.closePath(); C.fill(); };
+    // firma en el aire: estela de la mano
+    if (P === 'gancho' || entre(t, c.firmas - 0.1, c.luego - 0.1)) { const m = this.cli.es, pts = [], v = new THREE.Vector3(); for (let k = 0; k <= 14; k++) { this.manoFirma(m, t - k * 0.035); m.g.updateMatrixWorld(true); m.bD.mano.getWorldPosition(v); const [x, y, ok] = proyectar(v); if (ok) pts.push([x, y]); } this.manoFirma(m, t);
+      C.save(); C.strokeStyle = '#ffe680'; C.lineCap = 'round'; C.lineJoin = 'round'; C.shadowColor = '#ffb020'; C.shadowBlur = 28; for (let k = 1; k < pts.length; k++) { C.globalAlpha = 1 - k / (pts.length + 2); C.lineWidth = 26 - k * 1.2; C.beginPath(); C.moveTo(...pts[k - 1]); C.lineTo(...pts[k]); C.stroke(); } C.restore(); }
+    // gancho: título y 5 tickets con bandera que caen de la impresora
+    if (P === 'gancho') { const k = entra(t, -0.45); C.save(); C.translate(W / 2, 220); C.scale(k, k); C.textAlign = 'center'; C.textBaseline = 'middle'; C.font = `900 68px Inter, ${FUENTE}`;
+      [['¿CUÁNTO TARDAN', '#fff'], ['EN TRAERTE', '#fff'], ['LA CUENTA? 🧾', '#ffd34d']].forEach(([l, col], i) => { const w2 = C.measureText(l).width + 50; C.fillStyle = col; rr(C, -w2 / 2, i * 90 - 42, w2, 84, 14); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, i * 90 + 3); }); C.restore();
+      ['us', 'jp', 'it', 'de', 'es'].forEach((p, i) => { const t0 = -0.35 + i * 0.14; if (t < t0) return; const q = clamp((t - t0) / 0.35), x = W / 2 + (i - 2) * 200, sw = Math.sin(t * 5 + i) * 0.05 * (1 - q * 0.5); const h = 250 * ease(q);
+        C.save(); C.translate(x, 470); C.rotate(sw + (i - 2) * 0.03); C.translate(-85, 0); C.fillStyle = '#fbfaf5'; C.shadowColor = 'rgba(0,0,0,0.45)'; C.shadowBlur = 16; papel(170, h); C.shadowBlur = 0; C.save(); C.beginPath(); C.rect(0, 0, 170, h); C.clip();
+        pintaBandera(C, p, 25, 20, 120, 80); C.fillStyle = '#111'; C.font = `800 22px 'DejaVu Sans Mono', monospace`; C.textAlign = 'center'; C.fillText('CUENTA', 85, 130); C.strokeStyle = '#bbb'; C.setLineDash([6, 6]); C.beginPath(); C.moveTo(15, 150); C.lineTo(155, 150); C.stroke(); C.setLineDash([]);
+        const sp = Math.floor((t - t0) * [37, 29, 41, 23, 31][i] + i * 11); C.fillStyle = ['#16a34a', '#d97706', '#d62839'][(sp >> 2) % 3]; C.font = `800 40px 'DejaVu Sans Mono', monospace`; C.fillText(`${sp % 9}:${String((sp * 13) % 60).padStart(2, '0')}`, 85, 205); C.restore(); C.restore(); });
+      if (t > 0.5) { const k2 = entra(t, 0.5); C.save(); C.translate(W / 2, 820); C.scale(k2, k2); C.font = `900 54px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = '¿QUIÉN TARDA MÁS? ⏱'; const w2 = C.measureText(l).width + 48; C.fillStyle = '#d62839'; rr(C, -w2 / 2, -42, w2, 84, 42); C.fill(); C.fillStyle = '#fff'; C.fillText(l, 0, 3); C.restore(); } }
+    // ticket del país (arriba a la izquierda), se imprime
+    if (P !== 'gancho') { const a = c[P] - 0.12, q = ease(clamp((t - a) / 0.55)); const lineas = { us: [['Burger', '14,00'], ['Soda', '3,00']], jp: [['Ramen', '1.200 ¥'], ['Té', '0 ¥']], it: [['Pizza', '9,00'], ['Vino', '5,00']], de: [['Bier ×4', '18,00'], ['Wurst ×4', '31,48']], es: [['Cañas ×6', '15,00'], ['Bravas ×2', '13,50']] }[P];
+      let tiempo = this.T[P] * ease(clamp((t - a - 0.3) / 1.0)), extra = { us: ['PROPINA: 20 % 😬', '#d62839'], jp: ['PROPINA: ¡NO! 🙅', '#d62839'], it: ['PANE E COPERTO: 3,00 €', '#d62839'], de: ['4 × 12,37 € · ¡AL CÉNTIMO!', '#16a34a'], es: ['FIRMA EN EL AIRE ✍️', '#d62839'] }[P];
+      if (P === 'es') { tiempo = 900 * ease(clamp((t - c.firmas) / (c.quince + 0.3 - c.firmas))); if (t > c.luego - 0.1) extra = ['+ PELEA POR PAGAR 🥊', '#d62839']; if (t > c.pagas) { tiempo = lerp(900, 30, ease(clamp((t - c.pagas) / (c.treinta - c.pagas)))); extra = ['PAGADO DESDE EL MÓVIL ✓', '#16a34a']; } }
+      const mostrarExtra = P === 'us' ? t > c.acabar + 0.6 : P === 'jp' ? t > c.ni : P === 'it' ? t > c.pan - 0.3 : P === 'de' ? t > c.centimo - 0.3 : t > c.firmas;
+      const Wt = 470, Ht = 400; C.save(); C.translate(40, 250); C.rotate(-0.03); C.fillStyle = '#fbfaf5'; C.shadowColor = 'rgba(0,0,0,0.5)'; C.shadowBlur = 22; papel(Wt, Ht * q); C.shadowBlur = 0; C.save(); C.beginPath(); C.rect(0, 0, Wt, Ht * q); C.clip();
+      pintaBandera(C, P, 24, 22, 90, 60); C.fillStyle = '#111'; C.textBaseline = 'middle'; C.textAlign = 'left'; C.font = `900 44px Inter, ${FUENTE}`; C.fillText(nombres[P], 132, 54);
+      C.font = `700 28px 'DejaVu Sans Mono', monospace`; lineas.forEach(([l, v], i) => { C.textAlign = 'left'; C.fillText(l, 26, 122 + i * 40); C.textAlign = 'right'; C.fillText(v, Wt - 26, 122 + i * 40); });
+      C.strokeStyle = '#999'; C.setLineDash([8, 7]); C.beginPath(); C.moveTo(20, 196); C.lineTo(Wt - 20, 196); C.stroke(); C.setLineDash([]);
+      const rojo = P === 'es' && tiempo > 300; C.textAlign = 'left'; C.font = `800 30px Inter, ${FUENTE}`; C.fillText('⏱ TIEMPO', 26, 248); C.textAlign = 'right'; C.font = `900 64px 'DejaVu Sans Mono', monospace`; C.fillStyle = rojo ? '#d62839' : '#16a34a'; C.fillText(mmss(tiempo), Wt - 26, 248);
+      if (mostrarExtra) { const kk = entra(t, P === 'es' && t > c.pagas ? c.pagas : P === 'es' && t > c.luego - 0.1 ? c.luego - 0.1 : a + 0.6); C.save(); C.translate(Wt / 2, 330); C.scale(kk, kk); C.rotate(-0.04); C.font = `900 ${extra[0].length > 20 ? 30 : 36}px Inter, ${FUENTE}`; C.textAlign = 'center'; const w2 = C.measureText(extra[0]).width + 34; C.strokeStyle = extra[1]; C.lineWidth = 5; rr(C, -w2 / 2, -32, w2, 64, 10); C.stroke(); C.fillStyle = extra[1]; C.fillText(extra[0], 0, 2); C.restore(); }
+      C.restore(); C.restore();
+      if (P === 'es' && t > c.pagas + 0.1) { const kk = entra(t, c.pagas + 0.1); C.save(); C.translate(330, 700); C.rotate(-0.2); C.scale(kk * 0.9, kk * 0.9); C.strokeStyle = '#16a34a'; C.lineWidth = 8; C.font = `900 70px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; rr(C, -150, -50, 300, 100, 14); C.stroke(); C.fillStyle = '#16a34a'; C.fillText('PAGADO', 0, 4); C.restore(); } }
+    // ranking de tickets (arriba a la derecha)
+    if (P !== 'gancho') { const filas = []; const add = (k, v, a) => { if (t > a) filas.push([k, v]); }; add('us', 30, c.us + 1.0); add('jp', 60, c.jp + 1.0); add('it', 120, c.it + 1.0); add('de', 180, c.de + 1.0); add('es', t > c.treinta ? 30 : 900, c.quince + 0.3); filas.sort((x, y) => x[1] - y[1] || (x[0] === 'es' ? -1 : 1));
+      C.save(); C.translate(W - 40, 250); C.textAlign = 'right'; C.font = `900 26px Inter, ${FUENTE}`; C.fillStyle = 'rgba(255,255,255,0.9)'; C.shadowColor = '#000'; C.shadowBlur = 8; C.fillText('RANKING', 0, -14); C.shadowBlur = 0;
+      filas.forEach(([k, v], i) => { const y = i * 66; C.fillStyle = '#fbfaf5'; rr(C, -300, y, 300, 56, 8); C.fill(); C.fillStyle = '#111'; C.font = `900 28px Inter, ${FUENTE}`; C.textAlign = 'left'; C.textBaseline = 'middle'; C.fillText(`${i + 1}.`, -290, y + 29); pintaBandera(C, k, -248, y + 12, 48, 32); C.font = `800 32px 'DejaVu Sans Mono', monospace`; C.textAlign = 'right'; C.fillStyle = v > 300 ? '#d62839' : '#16a34a'; C.fillText(mmss(v), -14, y + 30); }); C.restore(); }
+    // bocadillos
+    const bocadillo = (txt, X, Y, a, b, col = '#fff', tam = 66) => { if (!entre(t, a, b)) return; const k = entra(t, a); C.save(); C.translate(X, Y); C.scale(k, k); C.rotate(-0.06); C.font = `900 ${tam}px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const w2 = C.measureText(txt).width + 60; C.fillStyle = col; rr(C, -w2 / 2, -tam * 0.85, w2, tam * 1.7, 40); C.fill(); C.fillStyle = '#111'; C.fillText(txt, 0, 4); C.restore(); };
+    bocadillo('¿ZUSAMMEN ODER GETRENNT?', W / 2, 900, c.de + 0.3, c.centimo + 0.2, '#ffd34d', 46);
+    bocadillo('¡QUE PAGO YO!', W / 2 - 150, 860, c.pelea - 0.1, c.pero - 0.1, '#ffd34d'); bocadillo('¡NI HABLAR!', W / 2 + 170, 1010, c.pelea + 0.25, c.pero - 0.1);
+    if (entre(t, c.ni + 0.35, c.it - 0.15)) { const [px, py] = proyectar(this.moneda.getWorldPosition(new THREE.Vector3())); pildora('🪙 ¡PROPINA DEVUELTA!', clamp(px, 300, W - 300), py - 160, entra(t, c.ni + 0.35), { tono: 'rojo', tam: 42 }); }
+    if (entre(t, c.tap + 0.15, c.pagas - 0.1)) { const [px, py] = proyectar(this.cen); pildora('PEDIR LA CUENTA ✓', px, py - 280, entra(t, c.tap + 0.15), { tono: 'verde', tam: 44 }); }
+    if (t > c.treinta) { confeti(t, c.treinta, 17); const k = entra(t, c.treinta + 0.1); C.save(); C.translate(W / 2, 900); C.scale(k, k); C.font = `900 56px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = '🏆 ESPAÑA 1.ª · ¡SIN PROPINA!'; const w2 = C.measureText(l).width + 60; C.fillStyle = '#3ddc84'; rr(C, -w2 / 2, -50, w2, 100, 22); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, 4); C.restore(); }
+    if (t > c.treinta + 0.6) { const k = entra(t, c.treinta + 0.6); C.save(); C.translate(W / 2, 1040); C.scale(k, k); C.font = `900 58px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = '¿Quién paga en tu grupo? 👇'; const w2 = C.measureText(l).width + 50; C.fillStyle = 'rgba(255,255,255,0.95)'; rr(C, -w2 / 2, -46, w2, 92, 16); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, 3); C.restore(); }
+    C.save(); C.font = `600 26px Inter, ${FUENTE}`; C.textAlign = 'right'; C.fillStyle = 'rgba(255,255,255,0.75)'; C.fillText('*en clave de humor', W - 50, H - 60); C.restore();
   },
 };
 

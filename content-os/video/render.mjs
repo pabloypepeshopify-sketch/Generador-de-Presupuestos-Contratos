@@ -52,6 +52,7 @@ const SFX = {
   cristales: ['anoisesrc=c=white:d=0.8:a=0.7', 'highpass=f=2500,afade=t=out:st=0.05:d=0.75:curve=exp,volume=0.9'],
   pip: ['aevalsrc=0.35*sgn(sin(2*PI*620*t))*exp(-6*t):d=0.3', 'lowpass=f=2500'],
   redoble: ['anoisesrc=c=white:d=0.85:a=0.6', 'bandpass=f=2200:w=2500,tremolo=f=28:d=0.9,afade=t=in:d=0.7:curve=exp,afade=t=out:st=0.8:d=0.05,volume=0.7'],
+  impresora: ['anoisesrc=c=white:d=0.6:a=0.5', 'bandpass=f=3000:w=2500,tremolo=f=38:d=0.95,afade=t=in:d=0.03,afade=t=out:st=0.5:d=0.1,volume=0.45'],
   riser: ['anoisesrc=c=white:d=1.0:a=0.35', 'highpass=f=600,afade=t=in:d=0.95:curve=exp,afade=t=out:st=0.95:d=0.05,volume=0.6'],
 };
 const dirSfx = path.join(DIR, '.sfx'); await mkdir(dirSfx, { recursive: true });

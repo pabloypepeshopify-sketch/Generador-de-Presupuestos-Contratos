@@ -234,6 +234,8 @@ def carrera2(cues):  # como «carrera» pero con el orden de países que diga el
             for i, t in enumerate(np.arange(t0, t1, 0.5)): P.pon(t, acordeon([[57, 61, 64], [55, 59, 62]][i % 2], 0.48))
         elif k == 'es':
             for i, t in enumerate(np.arange(t0, t1, 0.125)): P.pon(t, guitarra([52, 56, 59, 64][i % 4], 0.12, 0.2)); P.pon(t, clap(), 0.25 if i % 2 else 0)
+        elif k == 'de':
+            for i, t in enumerate(np.arange(t0, t1, 0.25)): P.pon(t, bajo([41, 36][(i // 2) % 2], 0.2, 500), 1.2) if i % 2 == 0 else P.pon(t, acordeon([[53, 57, 60], [52, 55, 60]][(i // 4) % 2], 0.2))
     src = P.x[int((ahora - 1.0) * SR):int(ahora * SR)].copy(); n = int(0.6 * SR); idx = np.cumsum(np.linspace(1.0, 0.05, n)).astype(int); idx = idx[idx < len(src)]; P.pon(ahora, 0.8 * src[idx])
     P.pon(pero - 0.2, riser(treinta - pero + 0.2, 0.35))
     for i, t in enumerate(np.arange(treinta, D, 0.125)):

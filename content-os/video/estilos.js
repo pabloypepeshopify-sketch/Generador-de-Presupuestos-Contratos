@@ -193,6 +193,9 @@ const ESTILOS = {
   // bocina: mano / bocina / tarjeta; subtítulos (Dani d blanco, camarero k naranja)
   bocina: { post: { brillo: 0.14, desenfoqueBrillo: 10, filtro: 'saturate(1.2) contrast(1.07)' },
     subs: { tam: 68, fuente: tam => `900 ${tam}px Inter, sans-serif`, pill: ['#ffd34d', '#ffb020'], texto: '#ffffff', textoClave: '#111111', sombra: 'rgba(0,0,0,0.9)', radio: 18, y: 1440, voces: { d: '#ffffff', k: '#ffb27a' } } },
+  // cuenta: tickets de caja; subtítulos blancos con clave verde
+  cuenta: { post: { brillo: 0.15, desenfoqueBrillo: 10, filtro: 'saturate(1.2) contrast(1.08)' },
+    subs: { tam: 68, fuente: tam => `900 ${tam}px Inter, sans-serif`, pill: ['#3ddc84', '#16a34a'], texto: '#ffffff', textoClave: '#0b2a17', sombra: 'rgba(0,0,0,0.9)', radio: 18, y: 1440 } },
   nocheIso: { post: { brillo: 0.4, desenfoqueBrillo: 16, filtro: 'saturate(1.25) contrast(1.08)' } },
   maquetaDoble: {
     aplicar(scene, mundo, saltar, renderer) {
