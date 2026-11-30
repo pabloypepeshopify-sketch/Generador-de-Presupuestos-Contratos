@@ -281,6 +281,33 @@ def bocina2(cues):  # v2: groove rápido → stab y tensión con la bocina → c
     f = cues['fin'] - 0.6; P.pon(f, kick(1.2)); P.pon(f, sum(guitarra(m + 12, 1.0, 0.1) for m in [53, 57, 60, 64, 69])); P.pon(f, pad([53, 60, 64, 69], 1.0, 2500, 0.02), 1.0)
     return P.x
 
+def chip(m, d, g=0.09, ciclo=0.25):  # onda cuadrada de pulso, sonido 8 bits
+    n = int(d * SR); t = np.arange(n) / SR; x = np.where((t * nota(m)) % 1 < ciclo, 1.0, -1.0); return g * x * env(n, 0.002, d * 0.7, 0.3, 0.02)
+def tri(m, d, g=0.18): n = int(d * SR); t = np.arange(n) / SR; ph = (t * nota(m)) % 1; return g * (4 * np.abs(ph - 0.5) - 1) * env(n, 0.002, d, 0.6, 0.02)
+def ruido8(d, g=0.12): n = int(d * SR); x = np.repeat(rng.choice([-1.0, 1.0], n // 40 + 1), 40)[:n]; return g * x * env(n, 0.001, d * 0.5, 0, 0.01)
+def juego(cues):  # «Si pedir en un bar fuera un videojuego»: chiptune por niveles, música de jefe, cofre y fanfarria
+    D = cues['fin'] + 0.5; P = Pista(D); n1, n2, n3, jefe, cofre, win = cues['n1'], cues['n2'], cues['n3'], cues['jefe'], cues['cofre'], cues['win']; b = 0.15
+    def nivel(t0, t1, mel, bajo_, tempo=b, g=1.0):
+        for i, t in enumerate(np.arange(t0, t1, tempo)):
+            P.pon(t, chip(mel[i % len(mel)], tempo * 0.9, 0.07 * g, 0.25 if i % 8 < 4 else 0.125))
+            if i % 2 == 0: P.pon(t, tri(bajo_[(i // 4) % len(bajo_)], tempo * 1.8, 0.16 * g))
+            if i % 4 == 0: P.pon(t, ruido8(0.05, 0.1)); 
+            if i % 4 == 2: P.pon(t, ruido8(0.1, 0.12))
+    for i, m in enumerate([72, 76, 79, 84]): P.pon(0.05 + i * 0.07, chip(m, 0.09, 0.08))
+    nivel(0.4, n1, [72, 0, 76, 79, 76, 72, 74, 76], [48, 43])
+    nivel(n1, n2, [76, 79, 84, 79, 81, 79, 76, 72], [48, 53, 55, 48])
+    nivel(n2, n3, [69, 72, 76, 72, 74, 71, 67, 71], [45, 50, 52, 45], 0.14)
+    nivel(n3, jefe, [64, 67, 70, 67, 63, 67, 70, 72], [40, 43, 46, 40], 0.13)
+    for i, t in enumerate(np.arange(jefe, cofre, 0.11)):
+        P.pon(t, chip([57, 60, 63, 60, 58, 61, 64, 61][i % 8], 0.1, 0.08, 0.5)); P.pon(t, tri([33, 33, 36, 34][(i // 4) % 4], 0.2, 0.2))
+        if i % 2 == 0: P.pon(t, ruido8(0.06, 0.13))
+        if i % 8 == 0: P.pon(t, chip(81 + (i // 8) % 2, 0.3, 0.05, 0.5))
+    for i in range(10): P.pon(cofre + i * 0.06, chip(72 + [0, 4, 7, 12, 16, 19, 24, 19, 24, 28][i], 0.1, 0.06))
+    nivel(cofre + 0.65, win, [79, 84, 88, 84, 86, 84, 79, 76], [48, 55, 53, 55], 0.12, 1.1)
+    for i, (m, d) in enumerate([(72, 0.12), (76, 0.12), (79, 0.12), (84, 0.3), (79, 0.12), (84, 0.6)]): P.pon(win + sum(x[1] for x in [(72, 0.12), (76, 0.12), (79, 0.12), (84, 0.3), (79, 0.12), (84, 0.6)][:i]), chip(m, d, 0.1))
+    P.pon(win, tri(48, 1.4, 0.2)); P.pon(win + 0.66, tri(43, 0.3, 0.2)); P.pon(win + 0.96, tri(48, 1.0, 0.22))
+    return P.x
+
 def guarda(x, dst):
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.9; d = int(0.011 * SR); L = x; R = np.concatenate([np.zeros(d), x[:-d]]) * 0.92 + x * 0.08
     pcm = (np.stack([L, R], 1) * 32767).astype(np.int16); tmp = dst + '.wav'
@@ -291,4 +318,4 @@ if __name__ == '__main__':
     tema, dst = sys.argv[1], sys.argv[2]
     if tema == 'thriller': guarda(thriller(), dst)
     else:
-        import json; q = json.loads(sys.argv[3]); guarda({'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2}.get(tema, intenso)(q), dst)
+        import json; q = json.loads(sys.argv[3]); guarda({'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego}.get(tema, intenso)(q), dst)

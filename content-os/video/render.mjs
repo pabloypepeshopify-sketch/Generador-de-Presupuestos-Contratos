@@ -53,6 +53,12 @@ const SFX = {
   pip: ['aevalsrc=0.35*sgn(sin(2*PI*620*t))*exp(-6*t):d=0.3', 'lowpass=f=2500'],
   redoble: ['anoisesrc=c=white:d=0.85:a=0.6', 'bandpass=f=2200:w=2500,tremolo=f=28:d=0.9,afade=t=in:d=0.7:curve=exp,afade=t=out:st=0.8:d=0.05,volume=0.7'],
   impresora: ['anoisesrc=c=white:d=0.6:a=0.5', 'bandpass=f=3000:w=2500,tremolo=f=38:d=0.95,afade=t=in:d=0.03,afade=t=out:st=0.5:d=0.1,volume=0.45'],
+  moneda: ['aevalsrc=0.3*sgn(sin(2*PI*(if(lt(t\\,0.07)\\,988\\,1319))*t))*exp(-4*t):d=0.45', 'lowpass=f=6000'],
+  miss: ['aevalsrc=0.3*sgn(sin(2*PI*(600-500*t)*t))*exp(-3*t):d=0.45', 'lowpass=f=4000'],
+  xp: ['aevalsrc=0.25*sgn(sin(2*PI*(523*pow(2\\,floor(t*20)/4))*t))*exp(-3*t):d=0.35', 'lowpass=f=6000'],
+  alarma: ['aevalsrc=0.28*sgn(sin(2*PI*(if(lt(mod(t\\,0.5)\\,0.25)\\,880\\,660))*t)):d=1.0', 'lowpass=f=3500,afade=t=out:st=0.8:d=0.2'],
+  cofre: ['aevalsrc=0.22*(sin(2*PI*1568*t)+sin(2*PI*2093*t)+sin(2*PI*2637*t))*exp(-2*t)*(0.6+0.4*sin(2*PI*14*t)):d=1.2', 'highpass=f=800'],
+  critico: ['anoisesrc=c=white:d=0.7:a=0.8', 'lowpass=f=1800,afade=t=out:st=0.05:d=0.65:curve=exp,volume=1.0'],
   riser: ['anoisesrc=c=white:d=1.0:a=0.35', 'highpass=f=600,afade=t=in:d=0.95:curve=exp,afade=t=out:st=0.95:d=0.05,volume=0.6'],
 };
 const dirSfx = path.join(DIR, '.sfx'); await mkdir(dirSfx, { recursive: true });

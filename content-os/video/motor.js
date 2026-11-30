@@ -6927,6 +6927,132 @@ V['cuenta'] = { ...comunCapa, estilo: 'cuenta',
   },
 };
 
+// ---------- «Si pedir en un bar fuera un videojuego»: niveles, vidas, jefe final (la cuenta un sábado) y objeto legendario (la tarjeta) ----------
+V['juego'] = { ...comunCapa, estilo: 'juego',
+  async montar() {
+    ['videojuego', 'facil', 'nada', 'tinto', 'verano', 'sabado', 'falla', 'cura', 'legendario', 'tarjeta', 'critico', 'completado'].forEach(w => CLAVES.add(w));
+    scene.background = new THREE.Color('#1a1512'); scene.fog = null; pared.visible = suelo.visible = bokeh.visible = false;
+    foco.intensity = relleno.intensity = lampara.intensity = contra.intensity = 0; hemi.color.set('#fff3e6'); hemi.groundColor.set('#5a4a40'); hemi.intensity = 1.75;
+    const sol = new THREE.DirectionalLight('#ffe8cc', 1.9); sol.position.set(-4, 9, 5); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 34 }); sol.shadow.bias = -0.0005; scene.add(sol);
+    renderer.toneMappingExposure = 1.1;
+    const r = construirRestaurante(scene, { pantalla3D, tpv, movil, tarjetaMenu, placaCuadrada, tema: 'clasico' }); Object.assign(this, r); r.placa.visible = false; r.tj.visible = false; r.pantBarra.visible = false; r.movCam.visible = false;
+    const p = poblar(r.mundo, r.mesas); this.gente = p.gente; this.k = p.camarero; this.cocinero = p.cocinero;
+    const M = this.M = r.mesas[0];
+    const yo = this.yo = muneco({ camisa: '#3f7dfb', pantalon: '#24324a', pelo: '#2a1a12', peinado: 'corto', piel: '#f0c29a' }); r.mundo.add(yo.g);
+    this.luzRoja = new THREE.PointLight('#ff2030', 0, 9, 1.2); this.luzRoja.position.set(0, 3, 0); r.mundo.add(this.luzRoja);
+    // tinto de verano (vaso rojo con hielo y limón)
+    const tinto = this.tinto = new THREE.Group(); tinto.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.15, 18), new THREE.MeshStandardMaterial({ color: '#b3132b', transparent: true, opacity: 0.85, roughness: 0.15 })), 0, 0.075, 0));
+    const lim = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.008, 18), matJ('#f4e04d', 0.6)); lim.rotation.x = Math.PI / 2; lim.position.set(0.04, 0.15, 0); tinto.add(lim); tinto.position.set(M.x + 0.05, 0.79, M.z + 0.32); tinto.visible = false; r.mundo.add(tinto);
+    // cofre dorado con la tarjeta dentro
+    const cofre = this.cofre = new THREE.Group(); const oro = new THREE.MeshStandardMaterial({ color: '#e8b830', metalness: 0.85, roughness: 0.25, emissive: '#5a3a00', emissiveIntensity: 0.4 }), madera = matJ('#7a3f22', 0.7);
+    cofre.add(enK(caja(0.34, 0.16, 0.22, '#7a3f22', 0.02), 0, 0.08, 0)); [-0.12, 0.12].forEach(x => cofre.add(enK(new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.17, 0.23), oro), x, 0.085, 0)));
+    const tapaC = this.tapaC = new THREE.Group(); tapaC.position.set(0, 0.16, -0.11); const tc = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.34, 20, 1, false, 0, Math.PI), madera); tc.rotation.z = Math.PI / 2; tc.position.z = 0.11; tapaC.add(tc); cofre.add(tapaC);
+    cofre.position.set(M.x - 0.05, 0.79, M.z + 0.05); cofre.rotation.y = Math.PI; cofre.visible = false; r.mundo.add(cofre); this.luzCofre = new THREE.PointLight('#ffd27a', 0, 3, 1.4); this.luzCofre.position.set(M.x, 1.2, M.z + 0.1); r.mundo.add(this.luzCofre);
+    const tj = this.tj2 = tarjetaMenu(); tj.scale.setScalar(0.3); tj.visible = false; r.mundo.add(tj); this.tjFin = new THREE.Vector3(M.x - 0.05, 0.79, M.z + 0.05);
+    this.nrm = new THREE.Vector3(0, 0, 1); this.mv = movil(); this.mv.scale.setScalar(0.34); this.mv.visible = false; r.mundo.add(this.mv); this.on = ondas();
+    this.cuentaK = caja(0.14, 0.015, 0.2, '#1d1b22', 0.004); this.cuentaK.position.set(0, -0.22, 0.12); this.k.bI.codo.add(this.cuentaK); this.cuentaK.visible = false;
+    const w = palabras, c = this.c = { n1: cue('nivel') - 0.1, n2: cue('nivel', 2) - 0.1, uno: cue('uno', 2), dos: cue('dos', 2), nada: cue('nada'), n3: cue('nivel', 3) - 0.1, tinto: cue('tinto'), jefe: cue('y', 2) - 0.1, mano: cue('mano'), jefe2: cue('jefe', 2), pero: cue('pero'), tarjeta: cue('tarjeta'), golpe: cue('golpe'), win: cue('nivel', 4) - 0.05 };
+    c.fin = w[w.length - 1].fin + 1.4; duracion = c.fin; c.cofre = c.pero - 0.05; c.tap = c.tarjeta + 0.2; c.chas = c.jefe2 + 0.5;
+    this.cortes = [0, c.n1, c.n1 + 1.1, c.n2, c.n3, c.tinto - 0.3, c.jefe, c.mano - 0.1, c.jefe2 - 0.1, c.chas - 0.05, c.cofre, c.golpe - 0.05, c.win];
+    efectos = [['moneda', 0.05], ['xp', c.n1 - 0.05], ['whoosh', c.n1 + 0.3], ['xp', c.n1 + 1.55], ['moneda', c.n1 + 1.6], ['xp', c.n2 - 0.05], ['miss', c.uno + 0.1], ['miss', c.dos + 0.1], ['miss', c.nada + 0.1], ['xp', c.n3 - 0.05], ['ding', c.tinto - 0.15], ['miss', c.tinto + 0.4],
+      ['alarma', c.jefe], ['hit', c.jefe + 0.05], ['miss', c.mano + 0.3], ['xp', c.jefe2 + 0.25], ['tap', c.chas], ['miss', c.chas + 0.2], ['hit', c.chas + 0.2], ['cofre', c.cofre], ['tap', c.tap], ['critico', c.golpe], ['hit', c.golpe], ['pop', c.golpe + 0.3], ['pop', c.golpe + 0.45], ['moneda', c.win + 0.1]];
+    this.musica = 'juego_8bit'; this.volMusica = 0.55;
+  },
+  vidas(t) { const c = this.c; let v = 6; for (const a of [c.uno + 0.1, c.dos + 0.1, c.nada + 0.1, c.tinto + 0.4, c.chas + 0.2]) if (t > a) v--; return t > c.win ? 6 : v; },
+  xp(t) { const c = this.c; let x = 0; for (const [a, v] of [[c.n1 + 1.55, 100], [c.tinto + 0.4, -50], [c.golpe, 9949]]) if (t > a) x += v * (a === c.golpe ? ease(clamp((t - a) / 0.8)) : 1); return Math.max(0, Math.round(x)); },
+  actualizar(t) {
+    const c = this.c, M = this.M, yo = this.yo, k = this.k;
+    this.gente.forEach((g, i) => { g.reset(); g.sentar(); g.respirar(t, i); if (Math.sin(t * 1.3 + i * 2) > 0.2) g.hablar(t + i); });
+    const jefeOn = entre(t, c.jefe, c.golpe + 0.5); this.luzRoja.intensity = jefeOn ? 14 + Math.sin(t * 12) * 6 : 0;
+    // jugador: corre a la mesa en el nivel 1; luego sentado
+    yo.reset(); yo.cejas.forEach(ce => (ce.rotation.z = 0));
+    if (t < c.n1 + 1.5) { const q = clamp((t - c.n1 - 0.2) / 1.3), x = lerp(2.6, M.x, q) + Math.sin(q * Math.PI * 3) * 0.6 * (1 - q), z = lerp(3.0, M.z + 0.95, q); yo.sentado = false; yo.g.position.set(x, 0, z); yo.g.rotation.y = Math.atan2(M.x - 2.6, M.z + 0.95 - 3.0) + Math.cos(q * Math.PI * 3) * 0.5 * (1 - q); if (q > 0 && q < 1) yo.andar(t * 4.5, 1.4); if (t < c.n1 + 0.2) { yo.g.rotation.y = Math.PI; yo.bD.hombro.rotation.set(-2.7, 0, -0.2); } }
+    else { yo.sentar(); yo.g.position.set(M.x, 0, M.z + 0.72); yo.g.rotation.y = Math.PI; yo.respirar(t, 1); }
+    if (entre(t, c.n2, c.n3)) { yo.bD.hombro.rotation.set(-2.85 - (t > c.dos ? 0.1 : 0), 0, -0.2 + Math.sin(t * 8) * 0.1); if (t > c.dos) { yo.cejas.forEach((ce, q) => (ce.rotation.z = (q ? 1 : -1) * 0.4)); yo.boca.scale.set(1.3, 0.45, 0.5); } }
+    if (entre(t, c.n3, c.jefe)) { if (t < c.tinto) yo.hablar(t, 0.7); else { yo.boca.scale.set(1.1, 1.3, 0.5); yo.cejas.forEach((ce, q) => (ce.rotation.z = (q ? -1 : 1) * 0.35)); yo.cabeza.rotation.x = 0.3; } }
+    this.tinto.visible = entre(t, c.tinto - 0.05, c.jefe);
+    if (entre(t, c.jefe, c.cofre)) { yo.cejas.forEach((ce, q) => (ce.rotation.z = (q ? 1 : -1) * 0.4)); yo.boca.scale.set(1.3, 0.45, 0.5);
+      if (entre(t, c.mano, c.jefe2)) yo.bD.hombro.rotation.set(-2.85, 0, -0.2); if (entre(t, c.jefe2, c.chas)) { yo.bD.hombro.rotation.set(-2.2, 0, -0.3); yo.hablar(t, 1); } if (entre(t, c.chas - 0.05, c.cofre)) { yo.bD.hombro.rotation.set(-1.9, 0, -0.5); yo.bD.codo.rotation.x = -0.8; yo.raiz.rotation.x = t > c.chas + 0.2 ? -0.15 : 0; } }
+    // cofre y tarjeta
+    this.cofre.visible = entre(t, c.cofre - 0.05, c.golpe + 0.6); const ab = ease(clamp((t - c.cofre - 0.1) / 0.4)); this.tapaC.rotation.x = -ab * 1.9; this.luzCofre.intensity = this.cofre.visible ? 6 * ab : 0;
+    const tj = this.tj2; tj.visible = t > c.cofre + 0.2; if (tj.visible) { const q = ease(clamp((t - c.cofre - 0.2) / 0.6)), baja = ease(clamp((t - c.tarjeta + 0.5) / 0.4)); tj.position.set(this.tjFin.x, lerp(lerp(0.85, 1.35, q), this.tjFin.y, baja), this.tjFin.z); tj.rotation.y = (1 - baja) * t * 5; this.cofre.position.x = M.x - 0.05 + baja * 0.5; this.cofre.scale.setScalar(1 - baja); }
+    if (t > c.tarjeta - 0.05) { this.mundo.updateMatrixWorld(true); this.cen = tj.userData.centro().clone(); this.ph = this.cen.clone().addScaledVector(this.nrm, 0.07); }
+    const toca = entre(t, c.tarjeta - 0.05, c.win); this.mv.visible = toca; if (toca) { const q = prog(t, c.tarjeta - 0.05, c.tap); const lejos = this.ph.clone().addScaledVector(this.nrm, 0.42).add(new THREE.Vector3(0, -0.04, 0)); this.mv.position.copy(lejos).lerp(this.ph, q); this.mv.lookAt(this.mv.position.clone().add(this.nrm)); this.mv.userData.pantalla(t > c.tap + 0.1 ? 'cuenta' : 'bloqueo', t > c.tap + 0.1 ? {} : { hora: '23:47', dia: 'sábado' }); yo.bD.hombro.rotation.set(-1.15, 0, 0.1); yo.bD.codo.rotation.x = -0.5; yo.cabeza.rotation.x = 0.25; }
+    this.on.userData.actualizar(t, toca && t > c.tap - 0.05 && t < c.tap + 0.6 ? 1 : 0, this.mv.getWorldPosition(new THREE.Vector3()), this.cen || new THREE.Vector3());
+    // camarero
+    k.reset(); k.cejas.forEach(ce => { ce.rotation.z = 0; ce.position.y = 0.1; }); k.bandeja.visible = true; k.bI.codo.rotation.x = -1.5; k.bI.hombro.rotation.x = -0.15; k.bandeja.rotation.set(1.65, 0, 0); k.g.scale.setScalar(1); this.cuentaK.visible = false;
+    const pasa = (t0, t1, x0, x1, z) => { const q = clamp((t - t0) / (t1 - t0)); k.g.position.set(lerp(x0, x1, q), 0, z); k.g.rotation.y = x1 > x0 ? Math.PI / 2 : -Math.PI / 2; k.andar(t * 3, 1.1); k.cabeza.rotation.y = (x1 > x0 ? 1 : -1) * 0.7; };
+    if (t < c.n2) pasa(-0.5, c.n2, -3.5, 3.5, M.z - 2.2);
+    else if (t < c.n3) { const ps = [[c.uno, -1, M.z + 1.7], [c.dos, 1, M.z + 1.5], [c.nada, -1, M.z + 1.7]]; let hecho = false; for (const [a0, s0, z0] of ps) if (entre(t, a0 - 0.26, a0 + 0.26)) { pasa(a0 - 0.26, a0 + 0.26, 1.4 * s0, -1.4 * s0, z0); k.andar(t * 5, 1.5); hecho = true; } if (!hecho) k.g.position.set(-6, 0, M.z + 1.7); }
+    else if (t < c.jefe) { const q = ease(clamp((t - c.n3 - 0.3) / 0.8)); k.g.position.set(lerp(2.5, M.x + 0.75, q), 0, lerp(-1.5, M.z + 0.3, q)); k.g.rotation.y = q < 1 ? -1.0 : -Math.PI / 2; if (q < 1) k.andar(t * 3, 1); else { k.bD.hombro.rotation.set(-0.8, 0, 0); k.boca.scale.set(1.4, 0.4, 0.5); } k.bandeja.visible = t < c.tinto - 0.05; }
+    else if (t < c.golpe + 0.15) { k.g.position.set(M.x + 0.15, 0, M.z - 1.0); k.g.rotation.y = 0; k.g.scale.setScalar(1.35); k.respirar(t, 2); k.bandeja.visible = false; k.cejas.forEach((ce, q) => { ce.rotation.z = (q ? 1 : -1) * 0.55; ce.position.y = 0.08; }); k.boca.scale.set(1.5, 0.3, 0.5); k.bI.hombro.rotation.set(-0.3, 0, 0.5); k.bI.codo.rotation.x = -1.8; k.bD.hombro.rotation.set(-0.3, 0, -0.5); k.bD.codo.rotation.x = -1.8;
+      if (entre(t, c.jefe2 + 0.2, c.chas)) { k.boca.scale.set(1.5, 0.45, 0.5); k.raiz.rotation.x = -0.1; } if (t > c.chas + 0.15) { k.raiz.rotation.x = 0.15; k.cabeza.rotation.x = 0.15; } }
+    else { const q = ease(clamp((t - c.golpe - 0.15) / 0.6)); k.g.position.set(M.x + lerp(0.15, 0.75, q), 0, M.z + lerp(-1.0, 0.25, q)); k.g.rotation.y = q < 1 ? 0.4 : -Math.PI / 2; k.g.scale.setScalar(lerp(1.35, 1, q)); if (q < 1) k.andar(t * 3, 1); k.bandeja.visible = false; this.cuentaK.visible = true; k.boca.scale.set(1.5, 0.4, 0.5); k.cejas.forEach(ce => (ce.position.y = 0.12)); if (q >= 1) k.bI.hombro.rotation.set(-1.0, 0, 0); }
+    this.cocinero.reset(); this.cocinero.respirar(t, 4);
+    // cámara
+    let n = 0; this.cortes.forEach((a, i) => { if (t >= a) n = i; }); const d = t - this.cortes[n]; let fov = 46; cam.up.set(0, 1, 0);
+    const pon = (px, py, pz, lx, ly, lz, f) => { cam.position.set(px, py, pz); cam.lookAt(lx, ly, lz); fov = f; };
+    const cara = m => { m.g.updateMatrixWorld(true); return m.cabeza.getWorldPosition(new THREE.Vector3()); };
+    const sh = jefeOn ? Math.sin(t * 40) * 0.015 : 0;
+    switch (n) {
+      case 0: pon(4.2 - d * 0.3, 4.4, 5.6 - d * 0.3, 0.4, 0.6, -0.6, 44); break;
+      case 1: { const p = yo.g.position; pon(p.x + 1.6, 2.4, p.z + 2.2, p.x, 0.9, p.z, 50); break; }
+      case 2: pon(M.x + 0.4, 1.5, M.z - 1.4 + d * 0.2, M.x, 1.25, M.z + 0.72, 50); break;
+      case 3: pon(M.x + 0.2, 1.5, M.z - 1.6, M.x, 1.3, M.z + 1.4, 56); break;
+      case 4: pon(M.x + 0.35, 1.3, M.z - 1.05 + d * 0.1, M.x, 1.25, M.z + 0.72, 48); break;
+      case 5: pon(M.x - 0.55, 1.2, M.z - 0.55, M.x + 0.05, 0.95, M.z + 0.35, 46); break;
+      case 6: { const hk = cara(k); pon(M.x - 0.1 + sh, 0.95 + sh, M.z + 0.55, hk.x, hk.y + 0.05, hk.z, 52); break; }
+      case 7: case 9: pon(M.x + 0.45 + sh, 1.35, M.z - 0.75, M.x, 1.3, M.z + 0.72, 50); break;
+      case 8: { const hk = cara(k); pon(M.x + 0.5 + sh, 1.3 + sh, M.z + 0.9, hk.x, hk.y - 0.1, hk.z, 50); break; }
+      case 10: pon(M.x + 0.15, 1.45 - d * 0.1, M.z - 0.7, M.x - 0.05, 0.95, M.z + 0.1, 50); break;
+      case 11: pon(M.x - 1.7 + sh, 2.0 + sh, M.z - 2.2, M.x + 0.3, 1.0, M.z + 0.1, 56); break;
+      case 12: pon(M.x + 0.2, 1.6, M.z - 1.9 + d * 0.15, M.x + 0.35, 1.1, M.z + 0.4, 52); break;
+    }
+    if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    this.desenfoque = n > 0 && d < 0.08 ? 10 * (1 - d / 0.08) : 0;
+    vigilarCamara(t, [k, yo]);
+  },
+  fx(t) { const c = this.c; let temblor = 0, zoom = 1, flash = 0; for (const [g, f] of [[c.jefe, 14], [c.chas + 0.2, 12], [c.golpe, 26], [c.win, 6]]) { const d = t - g; if (d >= 0 && d < 0.4) { temblor = Math.max(temblor, (1 - d / 0.4) * f); zoom = Math.max(zoom, 1 + 0.005 * f * (1 - d / 0.4)); } if (d >= 0 && d < 0.1) flash = Math.max(flash, 0.6 * (1 - d / 0.1)); }
+    return { desenfoque: this.desenfoque, temblor, zoom, flash }; },
+  capa(t) {
+    const c = this.c; const PX = `'DejaVu Sans Mono', monospace`;
+    const pixTexto = (txt, x, y, tam, col, borde = '#111', al = 'center') => { C.save(); C.font = `900 ${tam}px ${PX}`; C.textAlign = al; C.textBaseline = 'middle'; C.lineJoin = 'miter'; C.lineWidth = tam * 0.22; C.strokeStyle = borde; C.strokeText(txt, x, y); C.fillStyle = col; C.fillText(txt, x, y); C.restore(); };
+    // tinte rojo del jefe y viñeta
+    if (entre(t, c.jefe, c.golpe + 0.3)) { C.save(); C.fillStyle = `rgba(255,0,30,${0.10 + 0.06 * Math.sin(t * 12)})`; C.fillRect(0, 0, W, H); C.restore(); }
+    // pantalla de título
+    if (t < c.n1) { C.save(); C.fillStyle = 'rgba(10,8,30,0.45)'; C.fillRect(0, 0, W, H); C.restore(); const k = entra(t, -0.3); C.save(); C.translate(W / 2, 560); C.scale(k, k); pixTexto('🎮', 0, -170, 110, '#fff', 'rgba(0,0,0,0)'); pixTexto('PEDIR EN', 0, -30, 96, '#ffd34d'); pixTexto('UN BAR', 0, 80, 120, '#ffd34d'); C.restore();
+      if (Math.sin(t * 9) > -0.3) pixTexto('PRESS START ▶', W / 2, 820, 54, '#fff'); pixTexto('PLAYER 1: TÚ', W / 2, 920, 38, '#3ddc84'); }
+    // HUD: vidas y XP
+    if (t > c.n1) { const v = this.vidas(t); C.save(); C.translate(48, 190); pixTexto('PLAYER 1', 0, 0, 34, '#fff', '#111', 'left'); for (let i = 0; i < 6; i++) { const parpa = v === 1 && i === 0 && t < c.win && Math.sin(t * 20) < 0; C.font = `44px ${FUENTE}`; C.textBaseline = 'middle'; C.textAlign = 'left'; C.globalAlpha = parpa ? 0.3 : 1; C.fillText(i < v ? '❤️' : '🖤', i * 54, 56); C.globalAlpha = 1; } C.restore();
+      pixTexto(`XP ${String(this.xp(t)).padStart(4, '0')}`, W - 48, 190, 40, '#ffd34d', '#111', 'right'); }
+    // cartel de nivel
+    const cartel = (t0, nom, sub, col) => { if (!entre(t, t0, t0 + 1.2)) return; const k = entra(t, t0), sal = clamp((t - t0 - 0.95) / 0.25); C.save(); C.translate(W / 2 + sal * W, 560); C.scale(k, k); C.fillStyle = 'rgba(10,8,30,0.85)'; C.fillRect(-470, -120, 940, 240); C.strokeStyle = col; C.lineWidth = 10; C.strokeRect(-470, -120, 940, 240); pixTexto(nom, 0, -45, 84, col); pixTexto(sub, 0, 60, 42, '#fff'); C.restore(); };
+    cartel(c.n1, 'NIVEL 1', 'CONSEGUIR MESA ⭐', '#3ddc84'); cartel(c.n2, 'NIVEL 2', 'QUE TE MIRE ⭐⭐⭐', '#ffd34d'); cartel(c.n3, 'NIVEL 3', 'QUE NO SE EQUIVOQUE 💀', '#ff8a3d');
+    if (entre(t, c.jefe, c.jefe + 1.1)) { const k = entra(t, c.jefe); C.save(); C.translate(W / 2, 600); C.scale(k, k); pixTexto('⚠ JEFE FINAL ⚠', 0, -40, 86, '#ff3b4d'); pixTexto('LA CUENTA UN SÁBADO', 0, 60, 52, '#fff'); C.restore(); }
+    // barra de vida del jefe
+    if (entre(t, c.jefe + 0.3, c.golpe + 0.9)) { let hp = 1; if (t > c.jefe2 + 0.25) hp = Math.min(1.25, 1 + 0.25 * clamp((t - c.jefe2 - 0.25) / 0.4)); if (t > c.golpe) hp = Math.max(0, 1.25 * (1 - ease(clamp((t - c.golpe) / 0.6)))); const k = entra(t, c.jefe + 0.3); C.save(); C.translate(W / 2, 330); C.scale(k, k);
+      pixTexto('👹 CAMARERO DEL SÁBADO · LVL 99', 0, -38, 34, '#fff'); C.fillStyle = '#111'; C.fillRect(-440, -8, 880, 50); C.fillStyle = '#3a0a10'; C.fillRect(-432, 0, 864, 34); C.fillStyle = hp > 1 ? '#3ddc84' : '#ff3b4d'; C.fillRect(-432, 0, 864 * Math.min(1, hp), 34); if (hp > 1) { C.fillStyle = '#9dffb8'; C.fillRect(-432 + 864 * (2 - hp), 0, 864 * (hp - 1), 34); } C.restore(); }
+    // golpes
+    const pop = (txt, x, y, t0, col, tam = 80, dur = 0.8) => { if (!entre(t, t0, t0 + dur)) return; const q = (t - t0) / dur, k = entra(t, t0); C.save(); C.globalAlpha = 1 - Math.max(0, q - 0.7) / 0.3; C.translate(x, y - q * 80); C.rotate(-0.08); C.scale(k, k); pixTexto(txt, 0, 0, tam, col); C.restore(); };
+    pop('+100 XP', W / 2, 760, c.n1 + 1.55, '#3ddc84'); pop('MISS!', W / 2 + 180, 700, c.uno + 0.1, '#ff3b4d', 96); pop('MISS!', W / 2 - 180, 760, c.dos + 0.1, '#ff3b4d', 96); pop('MISS!', W / 2, 700, c.nada + 0.1, '#ff3b4d', 110);
+    if (entre(t, c.n3 + 0.1, c.tinto - 0.1)) { const k = entra(t, c.n3 + 0.1); C.save(); C.translate(W / 2 - 120, 780); C.scale(k, k); C.fillStyle = '#fff'; rr(C, -170, -55, 340, 110, 30); C.fill(); pixTexto('UNA CAÑA 🍺', 0, 2, 44, '#111', '#fff'); C.restore(); }
+    pop('🍷 ¿¡TINTO!?', W / 2, 700, c.tinto + 0.05, '#ff3b4d', 70, 1.1); pop('-50 HP', W / 2 + 150, 820, c.tinto + 0.4, '#ff3b4d', 72);
+    pop('MISS!', W / 2 - 160, 700, c.mano + 0.3, '#ff3b4d', 96); if (entre(t, c.jefe2 - 0.05, c.chas)) { const k = entra(t, c.jefe2 - 0.05); C.save(); C.translate(W / 2 - 100, 900); C.scale(k, k); C.fillStyle = '#ffd34d'; rr(C, -150, -55, 300, 110, 30); C.fill(); pixTexto('¡JEFE!', 0, 2, 60, '#111', '#ffd34d'); C.restore(); }
+    pop('+HP 💚', W / 2 + 200, 440, c.jefe2 + 0.25, '#3ddc84', 64); pop('*CHAS*', W / 2 - 200, 820, c.chas, '#fff', 64, 0.5); pop('-1 ❤️', W / 2 + 160, 760, c.chas + 0.2, '#ff3b4d', 80);
+    // objeto legendario
+    if (entre(t, c.cofre + 0.3, c.golpe)) { const k = entra(t, c.cofre + 0.3); C.save(); C.translate(W / 2, 560); C.scale(k, k); for (let i = 0; i < 12; i++) { C.save(); C.rotate(i * Math.PI / 6 + t * 0.8); C.fillStyle = 'rgba(255,211,77,0.18)'; C.beginPath(); C.moveTo(0, 0); C.lineTo(-60, -560); C.lineTo(60, -560); C.fill(); C.restore(); }
+      pixTexto('✨ OBJETO LEGENDARIO ✨', 0, -60, 52, '#ffd34d'); pixTexto('TARJETA DE LA MESA', 0, 20, 58, '#fff'); C.restore(); }
+    if (entre(t, c.golpe, c.golpe + 1.0)) { const k = entra(t, c.golpe), q = t - c.golpe; C.save(); C.translate(W / 2 + Math.sin(t * 60) * 10, 620); C.scale(k * 1.1, k * 1.1); C.rotate(-0.08); pixTexto('CRITICAL HIT', 0, -60, 88, '#ffd34d'); pixTexto('×999', 0, 60, 130, '#ff3b4d'); C.restore();
+      for (let i = 0; i < 40; i++) { const a = i * 2.39, r0 = q * (600 + (i % 7) * 90); C.fillStyle = ['#ff3b4d', '#ffd34d', '#fff', '#3ddc84'][i % 4]; C.globalAlpha = 1 - q; C.fillRect(W / 2 + Math.cos(a) * r0, 330 + Math.sin(a) * r0 * 0.6, 22, 22); C.globalAlpha = 1; } }
+    // nivel completado
+    if (t > c.win) { const k = entra(t, c.win); C.save(); C.fillStyle = 'rgba(10,8,30,0.55)'; C.fillRect(0, 0, W, H); C.translate(W / 2, 560); C.scale(k, k); pixTexto('LEVEL COMPLETE', 0, -150, 86, '#3ddc84'); pixTexto('🏆', 0, -40, 110, '#fff', 'rgba(0,0,0,0)');
+      [['TIEMPO', '0:30'], ['INTENTOS', '1'], ['XP', '9999']].forEach(([a, b], i) => { if (t < c.win + 0.3 + i * 0.2) return; pixTexto(a, -260, 80 + i * 70, 44, '#fff', '#111', 'left'); pixTexto(b, 260, 80 + i * 70, 44, '#ffd34d', '#111', 'right'); }); C.restore();
+      if (t > c.win + 1.0) { const k2 = entra(t, c.win + 1.0); C.save(); C.translate(W / 2, 1060); C.scale(k2, k2); C.font = `900 56px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = '¿En qué nivel te quedas tú? 👇'; const w2 = C.measureText(l).width + 50; C.fillStyle = '#fff'; rr(C, -w2 / 2, -46, w2, 92, 16); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, 3); C.restore(); } }
+    // líneas de pantalla retro
+    C.save(); C.fillStyle = 'rgba(0,0,0,0.06)'; for (let y = 0; y < H; y += 6) C.fillRect(0, y, W, 2); C.restore();
+  },
+};
+
 window.init = async (id, pal, dur) => {
   palabras = pal || []; duracion = dur || 0; efectos = [];
   cue = (p, n = 1) => { const q = norm(p); let k = 0; for (const w of palabras) if (norm(w.p) === q && ++k === n) return w.t; console.warn('cue no encontrado', p, n); return 9999; };
