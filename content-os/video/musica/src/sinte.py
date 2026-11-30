@@ -310,9 +310,9 @@ def juego(cues):  # «Si pedir en un bar fuera un videojuego»: chiptune por niv
 
 def formas(cues):  # «5 formas de pedir la cuenta»: suspense con tic-tac → concurso con golpe en cada tiempo → redoble → fanfarria
     D = cues['fin'] + 0.5; P = Pista(D); s = cues['s']; s5, treinta = cues['s5'], cues['treinta']; b = 0.18
-    P.pon(0, kick(1.1)); P.pon(0, pad([45, 52, 57, 60], s[0], 1500, 0.05), 1.0)
-    for i, t in enumerate(np.arange(0.0, s[0], 0.25)): P.pon(t, hat(), 0.9 if i % 2 == 0 else 0.5); P.pon(t, pluck(81 if i % 2 == 0 else 76, 0.05, 6000), 0.4)
-    P.pon(s[0] - 0.5, riser(0.5, 0.3))
+    P.pon(0, pad([45, 52, 57, 60], s[0], 900, 0.3), 0.35)
+    for i, t in enumerate(np.arange(0.0, s[0], 0.5)): P.pon(t, pluck(81 if i % 2 == 0 else 76, 0.04, 3000), 0.12)
+    P.pon(s[0] - 0.5, riser(0.5, 0.18))
     acordes = [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 56, 59]]; raiz = [45, 41, 43, 40]
     for i, t in enumerate(np.arange(s[0], s5 - 0.05, b)):
         k = (i // 8) % 4; P.pon(t, bajo(raiz[k] + (12 if i % 4 == 2 else 0), 0.16, 900), 0.9)

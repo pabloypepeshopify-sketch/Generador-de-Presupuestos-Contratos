@@ -7085,9 +7085,9 @@ V['formas'] = { ...comunCapa, estilo: 'formas',
     // [icono, nombre, segundos, momento en que se marca el tiempo]
     this.F = [['✍️', 'FIRMAR EN EL AIRE', 720, c.doce], ['🚶', 'IR A LA BARRA', 240, c.cuatro], ['☕', 'CON EL ÚLTIMO CAFÉ', 180, c.tres], ['🚻', 'EL TRUCO DEL ABUELO', 150, c.dos], ['📱', 'TARJETA DE LA MESA', 30, c.treinta]];
     this.cortes = [0, c.s1, c.s1 + 0.95, c.s2, c.pero - 0.12, c.s3, c.s4, c.paga - 0.15, c.dos - 0.15, c.s5, c.tocar - 0.12, c.treinta - 0.05, c.cual - 0.1];
-    efectos = [['hit', 0.02], ...[0, 1, 2, 3, 4].map(i => ['pop', 0.12 + i * 0.12]), ['whoosh', c.y - 0.1], ['buzz', c.y + 0.5], ...this.F.map(f => ['ding', f[3] + 0.05]), ...[c.s1, c.s2, c.s3, c.s4].map(a => ['whoosh', a - 0.08]),
+    efectos = [['ding', c.y + 0.05], ...this.F.map(f => ['ding', f[3] + 0.05]), ...[c.s1, c.s2, c.s3, c.s4].map(a => ['whoosh', a - 0.08]),
       ['tick', c.s1 + 0.5], ['tick', c.s1 + 0.8], ['buzz', c.doce + 0.2], ['pop', c.pero + 0.1], ['buzz', c.pero + 0.3], ['tap', c.cafe], ['pop', c.voy], ['clink', c.paga + 0.15], ['pop', c.dos - 0.1], ['redoble', c.s5 + 0.2], ['redoble', c.s5 + 1.0], ['tap', c.tap], ['ding', c.tap + 0.15], ['hit', c.treinta], ['pop', c.treinta + 0.05], ['whoosh', c.cual - 0.12], ...[0, 1, 2, 3, 4].map(i => ['pop', c.cual + i * 0.1])];
-    this.musica = 'formas_concurso'; this.volMusica = 0.45;
+    this.musica = 'formas_concurso'; this.volMusica = 0.4;
   },
   manoFirma(m, t) { m.bD.hombro.rotation.set(-2.25 + 0.13 * Math.sin(t * 15), 0, 0.45 + 0.14 * Math.sin(t * 7.5)); m.bD.codo.rotation.x = -0.55 + 0.1 * Math.sin(t * 15 + 1); },
   actualizar(t) {
@@ -7147,7 +7147,7 @@ V['formas'] = { ...comunCapa, estilo: 'formas',
     this.desenfoque = n > 0 && d < 0.08 ? 10 * (1 - d / 0.08) : 0;
     vigilarCamara(t, [yo, k, ab]);
   },
-  fx(t) { const c = this.c; let temblor = 0, zoom = 1, flash = 0; for (const [g, f] of [[0.02, 10], [c.y + 0.1, 8], ...this.F.map(x => [x[3], x[2] > 200 ? 12 : 8]), [c.pero, 10], [c.treinta, 18]]) { const d = t - g; if (d >= 0 && d < 0.35) { temblor = Math.max(temblor, (1 - d / 0.35) * f); zoom = Math.max(zoom, 1 + 0.005 * f * (1 - d / 0.35)); } if (d >= 0 && d < 0.1 && f > 9) flash = Math.max(flash, 0.45 * (1 - d / 0.1)); }
+  fx(t) { const c = this.c; let temblor = 0, zoom = 1, flash = 0; for (const [g, f] of [[c.y + 0.1, 8], ...this.F.map(x => [x[3], x[2] > 200 ? 12 : 8]), [c.pero, 10], [c.treinta, 18]]) { const d = t - g; if (d >= 0 && d < 0.35) { temblor = Math.max(temblor, (1 - d / 0.35) * f); zoom = Math.max(zoom, 1 + 0.005 * f * (1 - d / 0.35)); } if (d >= 0 && d < 0.1 && f > 9) flash = Math.max(flash, 0.45 * (1 - d / 0.1)); }
     if (entre(t, c.s5, c.treinta)) zoom = Math.max(zoom, 1 + 0.05 * prog(t, c.s5, c.treinta));
     return { desenfoque: this.desenfoque, temblor, zoom, flash }; },
   capa(t) {
