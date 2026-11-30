@@ -7053,6 +7053,137 @@ V['juego'] = { ...comunCapa, estilo: 'juego',
   },
 };
 
+// ---------- «Cronometramos 5 formas de pedir la cuenta: ¿cuál es la más rápida?»: fichas que se destapan, cronómetro gigante y ranking final ----------
+V['formas'] = { ...comunCapa, estilo: 'formas',
+  async montar() {
+    ['cronometrado', 'rapida', 'crees', 'doce', 'cuatro', 'sitio', 'truco', 'cafe', 'tres', 'abuelo', 'bano', 'medio', 'tarjeta', 'treinta'].forEach(w => CLAVES.add(w));
+    scene.background = new THREE.Color('#1a1512'); scene.fog = null; pared.visible = suelo.visible = bokeh.visible = false;
+    foco.intensity = relleno.intensity = lampara.intensity = contra.intensity = 0; hemi.color.set('#fff3e6'); hemi.groundColor.set('#5a4a40'); hemi.intensity = 1.75;
+    const sol = new THREE.DirectionalLight('#ffe8cc', 1.9); sol.position.set(-4, 9, 5); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 34 }); sol.shadow.bias = -0.0005; scene.add(sol);
+    renderer.toneMappingExposure = 1.1;
+    const r = construirRestaurante(scene, { pantalla3D, tpv, movil, tarjetaMenu, placaCuadrada, tema: 'taberna' }); Object.assign(this, r); r.placa.visible = false; r.tj.visible = false; r.pantBarra.visible = false; r.movCam.visible = false;
+    const p = poblar(r.mundo, r.mesas); this.gente = p.gente; this.k = p.camarero; this.cocinero = p.cocinero;
+    const M = this.M = r.mesas[0], A = this.A = r.mesas[3];
+    this.gente.forEach(g => { if (Math.abs(g.g.position.x - A.x) < 0.1 && Math.abs(g.g.position.z - A.z) < 1) g.g.visible = false; });
+    const yo = this.yo = muneco({ camisa: '#3f7dfb', pantalon: '#24324a', pelo: '#2a1a12', peinado: 'corto', piel: '#f0c29a' }); r.mundo.add(yo.g);
+    this.okupas = [muneco({ camisa: '#ff4d8d', pantalon: '#24324a', pelo: '#111', peinado: 'largo', piel: '#e9b48c' }), muneco({ camisa: '#ffb020', pantalon: '#2f3a56', pelo: '#7a3d1d', peinado: 'corto', piel: '#c98d63' })];
+    this.okupas.forEach((m, i) => { m.sentar(); m.g.position.set(M.x, 0, M.z + (i ? -0.72 : 0.72)); m.g.rotation.y = i ? 0 : Math.PI; r.mundo.add(m.g); });
+    // el abuelo y sus amigos (mesa 3)
+    const ab = this.abuelo = muneco({ camisa: '#8a7a5a', pantalon: '#3a3a3a', pelo: '#d9d9d9', peinado: 'corto', piel: '#e9b48c' }); bigote(ab, '#d9d9d9'); const boina = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 10), matJ('#2a2a30', 0.8)); boina.scale.set(1.05, 0.35, 1.05); boina.position.set(0.03, 0.2, 0); ab.cabeza.add(boina); r.mundo.add(ab.g);
+    this.colegas = [muneco({ camisa: '#5a6a8a', pantalon: '#333', pelo: '#bbbbbb', peinado: 'calvo', piel: '#f0c29a' }), muneco({ camisa: '#7a4a3a', pantalon: '#333', pelo: '#cccccc', peinado: 'corto', piel: '#d9a07a' })];
+    this.colegas.forEach((m, i) => { m.sentar(); m.g.position.set(A.x + (i ? 0.75 : -0.75), 0, A.z); m.g.rotation.y = i ? -Math.PI / 2 : Math.PI / 2; r.mundo.add(m.g); }); gafas(this.colegas[1]);
+    // café y cuenta
+    this.taza = tazaCafe(); this.taza.position.set(M.x + 0.08, 0.79, M.z + 0.35); this.taza.visible = false; r.mundo.add(this.taza);
+    this.carpeta = caja(0.14, 0.015, 0.2, '#1d1b22', 0.004); this.carpeta.position.set(M.x - 0.15, 0.8, M.z + 0.3); this.carpeta.visible = false; r.mundo.add(this.carpeta);
+    this.moneda = enK(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.006, 20), new THREE.MeshStandardMaterial({ color: '#e8b830', metalness: 0.9, roughness: 0.25 })), 0, 0, 0); this.moneda.rotation.x = Math.PI / 2; this.moneda.position.set(0, -0.1, 0.05); ab.bD.mano.add(this.moneda);
+    // tarjeta (solo al final) y móvil
+    const tj = this.tjM = tarjetaMenu(); tj.scale.setScalar(0.3); tj.position.set(M.x + 0.35, 0.79, M.z + 0.15); tj.rotation.y = 0.6; r.mundo.add(tj);
+    r.mundo.updateMatrixWorld(true); this.cen = tj.userData.centro().clone(); this.nrm = new THREE.Vector3(Math.sin(0.6), 0, Math.cos(0.6)); this.ph = this.cen.clone().addScaledVector(this.nrm, 0.07);
+    this.mv = movil(); this.mv.scale.setScalar(0.34); this.mv.visible = false; r.mundo.add(this.mv); this.on = ondas();
+    const w = palabras, c = this.c = { y: cue('y'), firmar: cue('firmar'), doce: cue('doce'), ir: cue('ir'), cuatro: cue('cuatro'), pero: cue('pero'), truco: cue('truco'), cafe: cue('cafe'), tres: cue('tres'), truco2: cue('truco', 2), voy: cue('voy'), paga: cue('paga'), dos: cue('dos'), numero: cue('numero'), tocar: cue('tocar'), tarjeta: cue('tarjeta'), treinta: cue('treinta'), cual: cue('cual') };
+    c.s1 = c.firmar - 0.12; c.s2 = c.ir - 0.12; c.s3 = c.truco - 0.1; c.s4 = c.truco2 - 0.3; c.s5 = c.numero - 0.3; c.tap = c.tarjeta + 0.3; c.fin = w[w.length - 1].fin + 1.2; duracion = c.fin;
+    // [icono, nombre, segundos, momento en que se marca el tiempo]
+    this.F = [['✍️', 'FIRMAR EN EL AIRE', 720, c.doce], ['🚶', 'IR A LA BARRA', 240, c.cuatro], ['☕', 'CON EL ÚLTIMO CAFÉ', 180, c.tres], ['🚻', 'EL TRUCO DEL ABUELO', 150, c.dos], ['📱', 'TARJETA DE LA MESA', 30, c.treinta]];
+    this.cortes = [0, c.s1, c.s1 + 0.95, c.s2, c.pero - 0.12, c.s3, c.s4, c.paga - 0.15, c.dos - 0.15, c.s5, c.tocar - 0.12, c.treinta - 0.05, c.cual - 0.1];
+    efectos = [['hit', 0.02], ...[0, 1, 2, 3, 4].map(i => ['pop', 0.12 + i * 0.12]), ['whoosh', c.y - 0.1], ['buzz', c.y + 0.5], ...this.F.map(f => ['ding', f[3] + 0.05]), ...[c.s1, c.s2, c.s3, c.s4].map(a => ['whoosh', a - 0.08]),
+      ['tick', c.s1 + 0.5], ['tick', c.s1 + 0.8], ['buzz', c.doce + 0.2], ['pop', c.pero + 0.1], ['buzz', c.pero + 0.3], ['tap', c.cafe], ['pop', c.voy], ['clink', c.paga + 0.15], ['pop', c.dos - 0.1], ['redoble', c.s5 + 0.2], ['redoble', c.s5 + 1.0], ['tap', c.tap], ['ding', c.tap + 0.15], ['hit', c.treinta], ['pop', c.treinta + 0.05], ['whoosh', c.cual - 0.12], ...[0, 1, 2, 3, 4].map(i => ['pop', c.cual + i * 0.1])];
+    this.musica = 'formas_concurso'; this.volMusica = 0.45;
+  },
+  manoFirma(m, t) { m.bD.hombro.rotation.set(-2.25 + 0.13 * Math.sin(t * 15), 0, 0.45 + 0.14 * Math.sin(t * 7.5)); m.bD.codo.rotation.x = -0.55 + 0.1 * Math.sin(t * 15 + 1); },
+  actualizar(t) {
+    const c = this.c, M = this.M, A = this.A, yo = this.yo, k = this.k, ab = this.abuelo;
+    this.gente.forEach((g, i) => { g.reset(); g.sentar(); g.respirar(t, i); if (Math.sin(t * 1.3 + i * 2) > 0.2) g.hablar(t + i); });
+    const enfado = m => { m.cejas.forEach((ce, q) => (ce.rotation.z = (q ? 1 : -1) * 0.4)); m.boca.scale.set(1.3, 0.45, 0.5); };
+    // cliente
+    yo.reset(); yo.cejas.forEach(ce => (ce.rotation.z = 0)); yo.sentado = true; yo.g.position.set(M.x, 0, M.z + 0.72); yo.g.rotation.y = Math.PI; yo.respirar(t, 1);
+    if (t < c.s1) { yo.bD.hombro.rotation.set(-2.85, 0, -0.2 + Math.sin(t * 8) * 0.1); enfado(yo); if (t > c.y) { yo.cabeza.rotation.set(0.05, -0.3, 0); yo.boca.scale.set(1.5, 0.35, 0.5); yo.cejas.forEach((ce, q) => (ce.rotation.z = (q ? -1 : 1) * 0.3)); } }
+    else if (t < c.s2) { this.manoFirma(yo, t); enfado(yo); }
+    else if (t < c.s3) { const ida = clamp((t - c.s2 - 0.15) / 0.9), vuelta = clamp((t - c.pero + 0.05) / 0.5); yo.sentado = false; if (t < c.pero - 0.12) { yo.g.position.set(M.x + ida * 1.2, 0, M.z + 0.72 - ida * 2.6); yo.g.rotation.y = Math.atan2(1.2, -2.6); if (ida > 0 && ida < 1) yo.andar(t * 3, 1); }
+      else { yo.g.position.set(M.x + 0.9 - vuelta * 0.4, 0, M.z + 1.6 - vuelta * 0.3); yo.g.rotation.y = Math.PI + 0.3; if (vuelta < 1) yo.andar(t * 3, 1); else { yo.bD.hombro.rotation.set(-1.0, 0, 1.1); yo.bI.hombro.rotation.set(-1.0, 0, -1.1); yo.boca.scale.set(1.1, 1.3, 0.5); yo.cejas.forEach((ce, q) => (ce.rotation.z = (q ? -1 : 1) * 0.3)); } } }
+    else if (t < c.s4) { if (t < c.cafe) { yo.hablar(t, 0.7); yo.bD.hombro.rotation.set(-1.6, 0, 0.2); yo.bD.codo.rotation.x = -0.8; } else { yo.boca.scale.set(1.4, 0.4, 0.5); yo.bI.hombro.rotation.set(-1.4, 0, -0.3); yo.bI.codo.rotation.x = -1.2; } }
+    else if (t > c.s5) { if (t < c.tocar - 0.1) { yo.cabeza.rotation.set(0.05, -0.3, 0); yo.boca.scale.set(1.5, 0.35, 0.5); } if (t > c.treinta) { yo.bD.hombro.rotation.set(-2.6, 0, -0.4); yo.boca.scale.set(1.5, 0.4, 0.5); } }
+    this.okupas.forEach((m, i) => { m.g.visible = entre(t, c.pero - 0.12, c.s3); if (m.g.visible) { m.reset(); m.sentar(); m.respirar(t, i + 5); m.hablar(t + i, 0.6); } });
+    // café y cuenta juntos
+    this.taza.visible = entre(t, c.cafe, c.s4); this.carpeta.visible = entre(t, c.cafe, c.s4);
+    // tarjeta: solo al final
+    this.tjM.visible = t > c.s5 - 0.1; const toca = entre(t, c.tocar - 0.15, c.fin); this.mv.visible = toca;
+    if (toca) { const q = prog(t, c.tocar - 0.15, c.tap); const lejos = this.ph.clone().addScaledVector(this.nrm, 0.42).add(new THREE.Vector3(0, -0.04, 0)); this.mv.position.copy(lejos).lerp(this.ph, q); this.mv.lookAt(this.mv.position.clone().add(this.nrm)); this.mv.userData.pantalla(t < c.tap + 0.1 ? 'bloqueo' : 'cuenta', { hora: '22:41', dia: 'viernes' }); if (t < c.treinta) { yo.bD.hombro.rotation.set(-1.15, 0, 0.1); yo.bD.codo.rotation.x = -0.5; yo.cabeza.rotation.x = 0.25; } }
+    this.on.userData.actualizar(t, toca && t > c.tap - 0.05 && t < c.tap + 0.6 ? 1 : 0, this.mv.getWorldPosition(new THREE.Vector3()), this.cen);
+    // camarero
+    k.reset(); k.bandeja.visible = true; k.bI.codo.rotation.x = -1.5; k.bI.hombro.rotation.x = -0.15; k.bandeja.rotation.set(1.65, 0, 0); k.cejas.forEach(ce => (ce.rotation.z = 0));
+    const pasa = (t0, t1, x0, x1, z) => { const q = clamp((t - t0) / (t1 - t0)); k.g.position.set(lerp(x0, x1, q), 0, z); k.g.rotation.y = x1 > x0 ? Math.PI / 2 : -Math.PI / 2; k.andar(t * 2.6, 1); k.cabeza.rotation.y = (x1 > x0 ? 1 : -1) * 0.7; };
+    if (t < c.s2) pasa(c.s1 - 0.3, c.s2 + 0.3, -3.0, 3.0, M.z - 1.4);
+    else if (t < c.s3) pasa(c.s2, c.s3 + 1, 3.0, -3.0, M.z - 2.6);
+    else if (t < c.s4) { const q = ease(clamp((t - c.s3 - 0.3) / 0.9)); k.g.position.set(lerp(2.2, M.x + 0.75, q), 0, lerp(-1.6, M.z + 0.3, q)); k.g.rotation.y = q < 1 ? -0.9 : -Math.PI / 2; if (q < 1) k.andar(t * 3, 1); else { k.bandeja.visible = false; k.bD.hombro.rotation.set(-0.6, 0, 0); k.boca.scale.set(1.4, 0.4, 0.5); } }
+    else if (t < c.s5) { k.g.position.set(A.x + 1.4, 0, A.z - 4.4); k.g.rotation.y = 0; k.respirar(t, 2); k.bandeja.visible = false; if (entre(t, c.paga - 0.15, c.dos - 0.15)) { k.bD.hombro.rotation.set(-1.2, 0, 0); k.boca.scale.set(1.4, 0.4, 0.5); } }
+    else { const q = ease(clamp((t - c.tap - 0.1) / 0.7)); k.g.position.set(lerp(2.4, M.x + 0.75, q), 0, lerp(-1.4, M.z + 0.3, q)); k.g.rotation.y = q < 1 ? -1.0 : -Math.PI / 2; if (q > 0 && q < 1) k.andar(t * 3.2, 1); k.bandeja.visible = false; if (q >= 1) { k.bD.hombro.rotation.set(-0.9, 0, 0); k.boca.scale.set(1.5, 0.4, 0.5); } }
+    // el abuelo: «voy al baño», paga en la barra y vuelve
+    ab.reset(); ab.cejas.forEach(ce => (ce.rotation.z = 0)); this.moneda.visible = false; this.colegas.forEach((m, i) => { m.reset(); m.sentar(); m.respirar(t, i + 7); m.cejas.forEach(ce => (ce.rotation.z = 0)); });
+    if (t < c.voy + 0.2 || t > c.dos - 0.15) { ab.sentar(); ab.sentado = true; ab.g.position.set(A.x, 0, A.z + 0.72); ab.g.rotation.y = Math.PI; ab.respirar(t, 9); if (entre(t, c.voy - 0.25, c.voy + 0.2)) { ab.hablar(t, 0.8); ab.bD.hombro.rotation.set(-1.2, 0, 0.6); } if (t > c.dos - 0.15) { ab.boca.scale.set(1.5, 0.35, 0.5); ab.cabeza.rotation.set(0.05, 0.4, 0); ab.cejas.forEach((ce, q) => (ce.rotation.z = (q ? -1 : 1) * 0.3)); ab.bD.hombro.rotation.set(-0.5, 0, 0.3); }
+      if (t > c.dos - 0.15) this.colegas.forEach((m, i) => { m.boca.scale.set(1.2, 1.4, 0.5); m.cabeza.rotation.y = (i ? 1 : -1) * 0.7; m.bD.hombro.rotation.set(-2.5, 0, (i ? 1 : -1) * 0.3); m.cejas.forEach((ce, q) => (ce.rotation.z = (q ? -1 : 1) * 0.35)); }); else this.colegas.forEach((m, i) => { if (Math.sin(t * 2 + i) > 0) m.hablar(t + i, 0.6); }); }
+    else if (t < c.paga - 0.15) { ab.sentado = false; const q = clamp((t - c.voy - 0.2) / 0.8); ab.g.position.set(A.x + q * 1.4, 0, A.z + 0.72 - q * 3.9); ab.g.rotation.y = Math.atan2(1.4, -3.9); ab.andar(t * 2, 0.8); ab.cabeza.rotation.y = 0.6; }
+    else { ab.sentado = false; ab.g.position.set(A.x + 1.4, 0, A.z - 3.4); ab.g.rotation.y = Math.PI; ab.respirar(t, 9); ab.bD.hombro.rotation.set(-1.3, 0, 0); ab.bD.codo.rotation.x = -0.3; this.moneda.visible = true; ab.boca.scale.set(1.4, 0.35, 0.5); }
+    // cámara
+    let n = 0; this.cortes.forEach((a, i) => { if (t >= a) n = i; }); const d = t - this.cortes[n]; let fov = 46; cam.up.set(0, 1, 0);
+    const pon = (px, py, pz, lx, ly, lz, f) => { cam.position.set(px, py, pz); cam.lookAt(lx, ly, lz); fov = f; };
+    const cz = M.z + 0.72, cara = m => { m.g.updateMatrixWorld(true); return m.cabeza.getWorldPosition(new THREE.Vector3()); };
+    switch (n) {
+      case 0: { const z = 1 - ease(clamp(t / 0.6)); pon(M.x - 0.05, 1.42, M.z - 1.5 - z * 0.7 + d * 0.08, M.x - 0.25, 1.5, cz, 54); break; }
+      case 1: pon(M.x - 0.05, 1.4, M.z - 1.45 + d * 0.15, M.x - 0.28, 1.5, cz, 54); break;
+      case 2: pon(M.x - 1.6, 1.7, M.z - 2.6, M.x + 0.2, 1.1, M.z + 0.2, 52); break;
+      case 3: pon(M.x - 1.8, 1.8, M.z + 0.4, M.x + 0.6, 1.0, M.z - 0.9, 56); break;
+      case 4: pon(M.x - 1.7, 1.6, M.z - 0.9, M.x + 0.6, 1.0, M.z + 1.0, 58); break;
+      case 5: pon(M.x - 1.3, 1.55, M.z - 1.3 - d * 0.08, M.x + 0.25, 1.0, M.z + 0.35, 50); break;
+      case 6: pon(A.x + 0.5, 1.6, A.z - 1.7 - d * 0.08, A.x, 1.05, A.z + 0.3, 52); break;
+      case 7: { const h = cara(ab); pon(h.x + 1.5, h.y + 0.15, h.z - 0.5, h.x, h.y - 0.1, h.z - 0.5, 48); break; }
+      case 8: pon(A.x + 0.4, 1.5, A.z - 1.5, A.x, 1.1, A.z + 0.5, 50); break;
+      case 9: pon(M.x - 0.05, 1.38, M.z - 0.95 + d * 0.06, M.x - 0.15, 1.45, cz, 46); break;
+      case 10: { const q = this.cen; pon(q.x + 0.6, q.y + 0.35, q.z + 0.55, q.x, q.y, q.z, 44); break; }
+      case 11: pon(M.x + 1.6, 1.6, M.z - 1.4, M.x + 0.2, 1.1, M.z + 0.3, 52); break;
+      case 12: pon(M.x + 0.4, 2.2, M.z - 2.6 + d * 0.15, M.x + 0.2, 1.0, M.z + 0.2, 56); break;
+    }
+    if (n === 10) { const q = this.cen; cam.position.set(q.x + 0.6, q.y + 0.35, q.z + 0.55); cam.lookAt(q); }
+    if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    this.desenfoque = n > 0 && d < 0.08 ? 10 * (1 - d / 0.08) : 0;
+    vigilarCamara(t, [yo, k, ab]);
+  },
+  fx(t) { const c = this.c; let temblor = 0, zoom = 1, flash = 0; for (const [g, f] of [[0.02, 10], [c.y + 0.1, 8], ...this.F.map(x => [x[3], x[2] > 200 ? 12 : 8]), [c.pero, 10], [c.treinta, 18]]) { const d = t - g; if (d >= 0 && d < 0.35) { temblor = Math.max(temblor, (1 - d / 0.35) * f); zoom = Math.max(zoom, 1 + 0.005 * f * (1 - d / 0.35)); } if (d >= 0 && d < 0.1 && f > 9) flash = Math.max(flash, 0.45 * (1 - d / 0.1)); }
+    if (entre(t, c.s5, c.treinta)) zoom = Math.max(zoom, 1 + 0.05 * prog(t, c.s5, c.treinta));
+    return { desenfoque: this.desenfoque, temblor, zoom, flash }; },
+  capa(t) {
+    const c = this.c, F = this.F; const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const seg = t < c.s1 ? -1 : t < c.s2 ? 0 : t < c.s3 ? 1 : t < c.s4 ? 2 : t < c.s5 ? 3 : 4, ini = [c.s1, c.s2, c.s3, c.s4, c.s5];
+    // estela de la firma en el aire
+    if (entre(t, c.s1, c.s2 - 0.05)) { const m = this.yo, pts = [], v = new THREE.Vector3(); for (let k = 0; k <= 14; k++) { this.manoFirma(m, t - k * 0.035); m.g.updateMatrixWorld(true); m.bD.mano.getWorldPosition(v); const [x, y, ok] = proyectar(v); if (ok) pts.push([x, y]); } this.manoFirma(m, t);
+      C.save(); C.strokeStyle = '#ffe680'; C.lineCap = 'round'; C.lineJoin = 'round'; C.shadowColor = '#ffb020'; C.shadowBlur = 28; for (let k = 1; k < pts.length; k++) { C.globalAlpha = 1 - k / (pts.length + 2); C.lineWidth = 26 - k * 1.2; C.beginPath(); C.moveTo(...pts[k - 1]); C.lineTo(...pts[k]); C.stroke(); } C.restore(); }
+    // gancho: título y promesa
+    if (t < c.s1) { const k = entra(t, -0.4); C.save(); C.translate(W / 2, 200); C.scale(k, k); C.textAlign = 'center'; C.textBaseline = 'middle'; C.font = `900 74px Inter, ${FUENTE}`;
+      [['5 FORMAS DE PEDIR', '#fff'], ['LA CUENTA 🧾', '#ffd34d']].forEach(([l, col], i) => { const w2 = C.measureText(l).width + 50; C.fillStyle = col; rr(C, -w2 / 2, i * 98 - 47, w2, 92, 16); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, i * 98 + 3); }); C.restore();
+      if (t > c.y - 0.05) { const k2 = entra(t, c.y - 0.05); C.save(); C.translate(W / 2, 900); C.rotate(-0.04); C.scale(k2, k2); C.font = `900 48px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = '⚠️ LA MÁS RÁPIDA NO ES LA QUE CREES'; const w2 = C.measureText(l).width + 50; C.fillStyle = '#d62839'; rr(C, -w2 / 2, -46, w2, 92, 46); C.fill(); C.fillStyle = '#fff'; C.fillText(l, 0, 3); C.restore(); } }
+    // fichas arriba: se destapan cuando se marca cada tiempo
+    if (t < c.cual - 0.1) F.forEach(([ico, , s, a], i) => { const t0 = -0.6 + i * 0.12; if (t < t0) return; const kk = entra(t, t0), x = W / 2 + (i - 2) * 200, y = t < c.s1 ? 470 : 250, acti = seg === i, dest = t > a, gira = clamp((t - a) / 0.25);
+      C.save(); C.translate(x, y + (acti ? Math.sin(t * 8) * 4 : 0)); C.scale(kk * (acti ? 1.1 : 1) * (dest ? 1 : 1), kk * (acti ? 1.1 : 1) * Math.abs(Math.cos(gira * Math.PI)) || 0.01); C.fillStyle = dest && gira > 0.5 ? (s > 300 ? '#d62839' : s > 100 ? '#ffb020' : '#3ddc84') : acti ? '#ffd34d' : '#ffffff'; C.shadowColor = 'rgba(0,0,0,0.45)'; C.shadowBlur = 16; rr(C, -88, -88, 176, 176, 26); C.fill(); C.shadowBlur = 0;
+      C.textAlign = 'center'; C.textBaseline = 'middle'; C.font = `78px ${FUENTE}`; C.fillStyle = '#111'; C.fillText(ico, 0, -22); C.font = `900 44px 'DejaVu Sans Mono', monospace`; C.fillText(dest && gira > 0.5 ? mmss(s) : '?', 0, 52); C.restore(); });
+    // cronómetro LED gigante durante cada forma
+    if (seg >= 0 && t < c.cual - 0.1) { const [, nom, s, a] = F[seg], t0 = ini[seg]; let val = s * ease(clamp((t - t0 - 0.25) / Math.max(0.4, a - t0 - 0.25))); if (seg === 4) val = t < c.tap ? 0 : s * clamp((t - c.tap) / (c.treinta - c.tap)); const listo = t >= a, col = listo ? (s > 300 ? '#ff3b4d' : s > 100 ? '#ffb020' : '#3ddc84') : '#ffffff';
+      const kk = entra(t, t0); C.save(); C.translate(W / 2, 560); C.scale(kk, kk); C.fillStyle = '#0a0a0a'; rr(C, -260, -95, 520, 190, 22); C.fill(); C.strokeStyle = col; C.lineWidth = 6; rr(C, -260, -95, 520, 190, 22); C.stroke(); C.font = `800 140px "DejaVu Sans Mono", monospace`; C.textAlign = 'center'; C.textBaseline = 'middle'; C.fillStyle = 'rgba(255,255,255,0.06)'; C.fillText('88:88', 0, 8); C.fillStyle = col; C.shadowColor = col; C.shadowBlur = 26; C.fillText(mmss(val).padStart(5, '0'), 0, 8); C.restore();
+      C.save(); C.translate(W / 2, 700); C.font = `900 50px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = `${seg + 1}. ${nom}`; const w2 = C.measureText(l).width + 46; C.fillStyle = 'rgba(0,0,0,0.75)'; rr(C, -w2 / 2, -40, w2, 80, 40); C.fill(); C.fillStyle = '#fff'; C.fillText(l, 0, 3); C.restore(); }
+    // pegatinas de cada forma
+    const pegatina = (txt, x, y, a, b, fondo, tinta = '#fff', rot = -0.08) => { if (!entre(t, a, b)) return; const k = entra(t, a); C.save(); C.translate(x, y); C.rotate(rot); C.scale(k, k); C.font = `900 54px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const w2 = C.measureText(txt).width + 50; C.fillStyle = fondo; rr(C, -w2 / 2, -44, w2, 88, 18); C.fill(); C.fillStyle = tinta; C.fillText(txt, 0, 3); C.restore(); };
+    pegatina('🐢 EL MÁS LENTO', W / 2, 860, c.doce + 0.5, c.s2 - 0.05, '#d62839'); pegatina('❌ SITIO PERDIDO', W / 2, 860, c.pero + 0.1, c.s3 - 0.05, '#d62839'); pegatina('💡 TRUCO', W / 2 - 220, 860, c.truco + 0.05, c.s4 - 0.05, '#ffd34d', '#111', 0.06);
+    pegatina('«…y la cuenta, porfa» ☕', W / 2 + 60, 990, c.s3 + 0.4, c.cafe + 0.2, '#ffffff', '#111', -0.04); pegatina('«Voy al baño» 🚻', W / 2, 990, c.voy - 0.2, c.paga - 0.15, '#ffffff', '#111', -0.04); pegatina('💶 PAGANDO A ESCONDIDAS', W / 2, 990, c.paga - 0.1, c.dos - 0.15, '#ffd34d', '#111');
+    pegatina('¡¿YA HAS PAGADO?!', W / 2, 990, c.dos - 0.1, c.s5 - 0.05, '#ff8a3d', '#111', 0.05);
+    if (entre(t, c.s5, c.tocar - 0.1)) { const k = entra(t, c.s5); C.save(); C.translate(W / 2, 900); C.scale(k, k); C.font = `900 64px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; C.fillStyle = '#ffd34d'; C.shadowColor = '#000'; C.shadowBlur = 16; C.fillText('🥁 Y LA N.º 1…', 0, 0); C.restore(); }
+    if (entre(t, c.tap + 0.15, c.treinta - 0.05)) { const [px, py] = proyectar(this.cen); pildora('PEDIR LA CUENTA ✓', px, py - 280, entra(t, c.tap + 0.15), { tono: 'verde', tam: 44 }); }
+    if (t > c.treinta) confeti(t, c.treinta, 23);
+    // ranking final
+    if (t > c.cual - 0.1) { C.save(); C.fillStyle = 'rgba(10,8,8,0.45)'; C.fillRect(0, 0, W, H); C.restore(); const k = entra(t, c.cual - 0.1); C.save(); C.translate(W / 2, 260); C.scale(k, k); C.font = `900 62px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = '🏆 RANKING FINAL'; const w2 = C.measureText(l).width + 50; C.fillStyle = '#ffd34d'; rr(C, -w2 / 2, -48, w2, 96, 18); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, 3); C.restore();
+      [...F].sort((a, b) => a[2] - b[2]).forEach(([ico, nom, s], i) => { const a = c.cual + i * 0.1; if (t < a) return; const kk = entra(t, a); C.save(); C.translate(W / 2, 410 + i * 120); C.scale(kk, kk); C.fillStyle = i === 0 ? '#3ddc84' : '#fbfaf5'; rr(C, -440, -50, 880, 100, 20); C.fill(); C.fillStyle = '#111'; C.textBaseline = 'middle'; C.textAlign = 'left'; C.font = `900 44px Inter, ${FUENTE}`; C.fillText(`${i + 1}. ${ico} ${nom}`, -410, 3); C.textAlign = 'right'; C.font = `900 48px 'DejaVu Sans Mono', monospace`; C.fillStyle = s > 300 ? '#d62839' : '#111'; C.fillText(mmss(s), 410, 4); C.restore(); });
+      if (t > c.cual + 0.6) { const k2 = entra(t, c.cual + 0.6); C.save(); C.translate(W / 2, 1060); C.scale(k2, k2); C.font = `900 58px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = '¿Cuál usas tú? 👇'; const w2 = C.measureText(l).width + 50; C.fillStyle = '#fff'; rr(C, -w2 / 2, -46, w2, 92, 16); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, 3); C.restore(); } }
+    C.save(); C.font = `600 26px Inter, ${FUENTE}`; C.textAlign = 'right'; C.fillStyle = 'rgba(255,255,255,0.75)'; C.fillText('*tiempos orientativos, en clave de humor', W - 50, H - 60); C.restore();
+  },
+};
+
 window.init = async (id, pal, dur) => {
   palabras = pal || []; duracion = dur || 0; efectos = [];
   cue = (p, n = 1) => { const q = norm(p); let k = 0; for (const w of palabras) if (norm(w.p) === q && ++k === n) return w.t; console.warn('cue no encontrado', p, n); return 9999; };
