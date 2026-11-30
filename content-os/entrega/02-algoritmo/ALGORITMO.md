@@ -145,3 +145,4 @@ Posibles causas (a confirmar con la curva de retención):
 - **«Viernes, 14:59»** (historia con insultos fuertes): no gustó.
 - **Decisión del usuario:** explotar el estilo «países» (comparativas entre países con contador y clasificación).
 - **«Llamar al camarero en 5 países»** (28 nov): **+30.000 en YouTube**, 2.700 en Instagram, 700 en TikTok. Confirma que el formato países es el que más tira en YouTube (TikTok no lo empuja). Seguir con «países» como serie.
+- **«La cuenta en 5 países»** (30 nov): **récord en TikTok (2.300)**, Instagram 3.100 (por encima de la media), YouTube unas 5.000 (menos de lo esperado tras los 30.000 del anterior). Gancho con firma en el aire y tickets; la pelea por pagar y el «¿Quién paga en tu grupo?» funcionan en TikTok.
