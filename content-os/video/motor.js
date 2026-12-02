@@ -7184,6 +7184,124 @@ V['formas'] = { ...comunCapa, estilo: 'formas',
   },
 };
 
+// ---------- «¿Cuál es la forma más rápida de llamar al camarero?»: fichas-semáforo, reloj de pared, medidor de la cara del camarero y ranking ----------
+V['rapida'] = { ...comunCapa, estilo: 'rapida',
+  async montar() {
+    ['rapida', 'nunca', 'seis', 'duerme', 'error', 'tres', 'ahora', 'truco', 'vacia', 'minuto', 'tarjeta', 'aviso', 'veinte'].forEach(w => CLAVES.add(w));
+    scene.background = new THREE.Color('#1a1512'); scene.fog = null; pared.visible = suelo.visible = bokeh.visible = false;
+    foco.intensity = relleno.intensity = lampara.intensity = contra.intensity = 0; hemi.color.set('#fff3e6'); hemi.groundColor.set('#5a4a40'); hemi.intensity = 1.75;
+    const sol = new THREE.DirectionalLight('#ffe8cc', 1.9); sol.position.set(-4, 9, 5); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 34 }); sol.shadow.bias = -0.0005; scene.add(sol);
+    renderer.toneMappingExposure = 1.1;
+    const r = construirRestaurante(scene, { pantalla3D, tpv, movil, tarjetaMenu, placaCuadrada, tema: 'clasico' }); Object.assign(this, r); r.placa.visible = false; r.tj.visible = false; r.pantBarra.visible = false; r.movCam.visible = false;
+    const p = poblar(r.mundo, r.mesas); this.gente = p.gente; this.k = p.camarero; this.cocinero = p.cocinero;
+    const M = this.M = r.mesas[0];
+    const yo = this.yo = muneco({ camisa: '#ff8a3d', pantalon: '#24324a', pelo: '#3a2418', peinado: 'corto', piel: '#f0c29a' }); yo.sentar(); yo.g.position.set(M.x, 0, M.z + 0.72); yo.g.rotation.y = Math.PI; r.mundo.add(yo.g);
+    this.vaso = cana(); this.vaso.position.set(0, -0.12, 0.04); this.vaso.rotation.x = Math.PI; yo.bD.mano.add(this.vaso); this.vaso.visible = false;
+    this.cana2 = cana(); this.cana2.position.set(M.x + 0.1, 0.79, M.z + 0.35); this.cana2.visible = false; r.mundo.add(this.cana2);
+    const tj = this.tjM = tarjetaMenu(); tj.scale.setScalar(0.3); tj.position.set(M.x + 0.35, 0.79, M.z + 0.15); tj.rotation.y = 0.6; r.mundo.add(tj);
+    r.mundo.updateMatrixWorld(true); this.cen = tj.userData.centro().clone(); this.nrm = new THREE.Vector3(Math.sin(0.6), 0, Math.cos(0.6)); this.ph = this.cen.clone().addScaledVector(this.nrm, 0.07);
+    this.mv = movil(); this.mv.scale.setScalar(0.34); this.mv.visible = false; r.mundo.add(this.mv); this.on = ondas();
+    const w = palabras, c = this.c = { una: cue('una'), levantar: cue('levantar'), seis: cue('seis'), duerme: cue('duerme'), silbar: cue('silbar'), error: cue('error'), visto: cue('visto'), perdona: cue('perdona'), tres: cue('tres'), ahora: cue('ahora'), truco: cue('truco'), levantar2: cue('levantar', 2), entiende: cue('entiende'), minuto: cue('minuto'), numero: cue('numero'), tocar: cue('tocar'), tarjeta: cue('tarjeta'), aviso: cue('aviso'), veinte: cue('veinte'), como: cue('como') };
+    c.s1 = c.levantar - 0.12; c.s2 = c.silbar - 0.12; c.s3 = c.perdona - 0.12; c.s4 = c.truco - 0.3; c.s5 = c.numero - 0.3; c.tap = c.tarjeta + 0.3; c.fin = w[w.length - 1].fin + 1.2; duracion = c.fin;
+    this.F = [['🙋', 'LEVANTAR LA MANO', 360, c.seis, '😐'], ['😗', 'SILBAR', Infinity, c.error, '😡'], ['🗣️', '«¡PERDONA!»', 180, c.tres, '🙂'], ['🍺', 'LA CAÑA VACÍA', 90, c.minuto, '😉'], ['📱', 'TARJETA DE LA MESA', 20, c.veinte, '😄']];
+    this.cortes = [0, c.una - 0.1, c.s1, c.s1 + 1.1, c.s2, c.error, c.s3, c.ahora - 0.15, c.s4, c.entiende - 0.1, c.s5, c.tocar - 0.12, c.aviso - 0.1, c.veinte - 0.05, c.como - 0.1];
+    efectos = [['ding', c.una], ...this.F.map(f => ['ding', f[3] + 0.05]), ...[c.s1, c.s3, c.s4].map(a => ['whoosh', a - 0.08]), ['whoosh', c.s1 + 0.3], ['whoosh', c.s1 + 1.3], ['pop', c.duerme + 0.1],
+      ['silbido', c.s2 + 0.05], ['rayado', c.error], ['hit', c.error + 0.05], ['whoosh', c.visto + 0.3], ['pop', c.perdona + 0.05], ['pop', c.ahora], ['clink', c.levantar2 + 0.2], ['clink', c.minuto - 0.1], ['redoble', c.s5 + 0.2], ['tap', c.tap], ['buzz', c.aviso], ['ding', c.aviso + 0.2], ['hit', c.veinte], ['pop', c.veinte + 0.05], ['whoosh', c.como - 0.12], ...[0, 1, 2, 3, 4].map(i => ['pop', c.como + i * 0.1])];
+    this.musica = 'rapida_concurso'; this.volMusica = 0.4;
+  },
+  actualizar(t) {
+    const c = this.c, M = this.M, yo = this.yo, k = this.k;
+    this.gente.forEach((g, i) => { g.reset(); g.sentar(); g.respirar(t, i); if (Math.sin(t * 1.3 + i * 2) > 0.2) g.hablar(t + i); if (entre(t, c.error, c.s3) && i % 2 === 0) { g.cabeza.rotation.y = (g.g.position.x > 0 ? 1 : -1) * 0.6; g.boca.scale.set(1.1, 1.2, 0.5); } });
+    const enfado = m => { m.cejas.forEach((ce, q) => (ce.rotation.z = (q ? 1 : -1) * 0.4)); m.boca.scale.set(1.3, 0.45, 0.5); };
+    // cliente
+    yo.reset(); yo.sentar(); yo.respirar(t, 1); yo.cejas.forEach(ce => (ce.rotation.z = 0)); this.vaso.visible = false;
+    if (t < c.s2) { const cansa = t > c.s1 ? clamp((t - c.duerme + 0.6) / 1.2) : 0; yo.bD.hombro.rotation.set(-2.85 + cansa * 1.0, 0, -0.2 + Math.sin(t * 8) * 0.1 * (1 - cansa)); yo.bD.codo.rotation.x = -cansa * 1.2; enfado(yo); if (cansa > 0.5) { yo.cabeza.rotation.z = 0.15; yo.cejas.forEach((ce, q) => (ce.rotation.z = (q ? -1 : 1) * 0.35)); yo.boca.scale.set(1.0, 0.8, 0.5); } }
+    else if (t < c.s3) { yo.boca.scale.set(0.45, 0.6, 0.5); yo.cejas.forEach(ce => (ce.position.y = 0.12)); if (t > c.error) { yo.boca.scale.set(1.1, 1.3, 0.5); yo.cabeza.rotation.x = 0.15; } }
+    else if (t < c.s4) { yo.bD.hombro.rotation.set(-1.9, 0, -0.2); yo.bD.codo.rotation.x = -0.4; if (entre(t, c.perdona, c.perdona + 0.6)) yo.hablar(t, 0.9); if (t > c.ahora) { yo.bD.hombro.rotation.set(-0.3, 0, 0); yo.cabeza.rotation.y = 0.5; yo.boca.scale.set(1.3, 0.4, 0.5); } }
+    else if (t < c.s5) { this.vaso.visible = t < c.minuto - 0.2; yo.bD.hombro.rotation.set(-2.2 + Math.sin(t * 6) * 0.08, 0, -0.3); yo.bD.codo.rotation.x = -0.6; yo.cejas.forEach((ce, q) => (ce.rotation.z = (q ? -1 : 1) * 0.25)); yo.boca.scale.set(1.4, 0.35, 0.5); this.cana2.visible = t > c.minuto - 0.2; if (t > c.minuto - 0.2) yo.bD.hombro.rotation.set(-0.5, 0, 0); }
+    else { this.cana2.visible = false; if (t < c.tocar - 0.15) { yo.cabeza.rotation.set(0.05, -0.3, 0); yo.boca.scale.set(1.5, 0.35, 0.5); } if (t > c.veinte) { yo.bD.hombro.rotation.set(-2.6, 0, -0.4); yo.boca.scale.set(1.5, 0.4, 0.5); } }
+    // tarjeta (solo al final)
+    this.tjM.visible = t > c.s5 - 0.1; const toca = entre(t, c.tocar - 0.15, c.fin); this.mv.visible = toca;
+    if (toca) { const q = prog(t, c.tocar - 0.15, c.tap); const lejos = this.ph.clone().addScaledVector(this.nrm, 0.42).add(new THREE.Vector3(0, -0.04, 0)); this.mv.position.copy(lejos).lerp(this.ph, q); this.mv.lookAt(this.mv.position.clone().add(this.nrm)); this.mv.userData.pantalla(t < c.tap + 0.1 ? 'bloqueo' : 'avisoEnviado', { hora: '13:58', dia: 'sábado' }); if (t < c.veinte) { yo.bD.hombro.rotation.set(-1.15, 0, 0.1); yo.bD.codo.rotation.x = -0.5; yo.cabeza.rotation.x = 0.25; } }
+    this.on.userData.actualizar(t, toca && t > c.tap - 0.05 && t < c.tap + 0.6 ? 1 : 0, this.mv.getWorldPosition(new THREE.Vector3()), this.cen);
+    // camarero
+    k.reset(); k.bandeja.visible = true; k.bI.codo.rotation.x = -1.5; k.bI.hombro.rotation.x = -0.15; k.bandeja.rotation.set(1.65, 0, 0); k.cejas.forEach(ce => { ce.rotation.z = 0; ce.position.y = 0.1; });
+    const pasa = (t0, t1, x0, x1, z, v = 2.6) => { const q = clamp((t - t0) / (t1 - t0)); k.g.position.set(lerp(x0, x1, q), 0, z); k.g.rotation.y = x1 > x0 ? Math.PI / 2 : -Math.PI / 2; k.andar(t * v, 1); k.cabeza.rotation.y = (x1 > x0 ? 1 : -1) * 0.7; };
+    if (t < c.s1) pasa(-0.2, c.s1 + 0.2, -3.2, 3.2, M.z + 1.8, 3.5);
+    else if (t < c.s2) { if (t < c.s1 + 1.1) pasa(c.s1, c.s1 + 1.1, 2.8, -2.8, M.z + 1.7, 3.2); else pasa(c.s1 + 1.1, c.s2 + 0.2, -2.8, 2.8, M.z + 1.8, 3.2); }
+    else if (t < c.s3) { const para = clamp((t - c.s2 - 0.35) / 0.25), gira = clamp((t - c.s2 - 0.5) / 0.4), vete = clamp((t - c.visto - 0.25) / 0.9); k.g.position.set(lerp(-2.4, -0.5, Math.min(1, (t - c.s2) / 0.5)) + vete * 3.0, 0, M.z + 1.7);
+      if (vete > 0) { k.g.rotation.y = Math.PI / 2; k.andar(t * 2.4, 1); k.cabeza.rotation.y = -0.4; } else { k.g.rotation.y = lerp(Math.PI / 2, Math.PI, gira); if (para < 1) k.andar(t * 2.6, 1); } if (gira > 0) { k.cejas.forEach((ce, q) => { ce.rotation.z = (q ? 1 : -1) * 0.55; ce.position.y = 0.08; }); k.boca.scale.set(1.5, 0.3, 0.5); } }
+    else if (t < c.s4) { const ida = clamp((t - c.ahora - 0.3) / 0.9); k.g.position.set(1.6 + ida * 1.5, 0, M.z + 1.3); k.g.rotation.y = ida > 0 ? Math.PI / 2 : -Math.PI / 2 - 0.4; if (ida > 0) k.andar(t * 2.6, 1); else { k.cabeza.rotation.y = 0.3; if (entre(t, c.ahora - 0.1, c.ahora + 0.5)) { k.hablar(t, 1); k.bD.hombro.rotation.set(-2.2, 0, 0.3); } } }
+    else if (t < c.s5) { const q = ease(clamp((t - c.entiende) / 0.9)); k.g.position.set(lerp(2.4, M.x + 0.75, q), 0, lerp(-1.8, M.z + 0.3, q)); k.g.rotation.y = q < 1 ? -0.9 : -Math.PI / 2; if (q > 0 && q < 1) k.andar(t * 3, 1); else if (q === 0) { k.cabeza.rotation.y = 0.6; } if (q >= 1) { k.bandeja.visible = false; k.bD.hombro.rotation.set(-0.8, 0, 0); k.boca.scale.set(1.4, 0.4, 0.5); } }
+    else { const q = ease(clamp((t - c.aviso - 0.1) / 0.8)); k.g.position.set(lerp(2.4, M.x + 0.75, q), 0, lerp(-1.4, M.z + 0.3, q)); k.g.rotation.y = q < 1 ? -1.0 : -Math.PI / 2; if (q > 0 && q < 1) k.andar(t * 3.4, 1.1); k.bandeja.visible = false; if (q === 0) { k.bD.hombro.rotation.set(-1.4, 0, 0.2); k.bD.codo.rotation.x = -1.2; k.cabeza.rotation.x = 0.3; } if (q >= 1) { k.bD.hombro.rotation.set(-0.9, 0, 0); k.boca.scale.set(1.5, 0.4, 0.5); } }
+    // cámara
+    let n = 0; this.cortes.forEach((a, i) => { if (t >= a) n = i; }); const d = t - this.cortes[n]; let fov = 46; cam.up.set(0, 1, 0);
+    const pon = (px, py, pz, lx, ly, lz, f) => { cam.position.set(px, py, pz); cam.lookAt(lx, ly, lz); fov = f; };
+    const cz = M.z + 0.72, cara = m => { m.g.updateMatrixWorld(true); return m.cabeza.getWorldPosition(new THREE.Vector3()); };
+    switch (n) {
+      case 0: { const z = 1 - ease(clamp(t / 0.6)); pon(M.x + 0.1, 1.45, M.z - 1.7 - z * 0.8 + d * 0.06, M.x, 1.45, cz + 0.4, 56); break; }
+      case 1: pon(M.x + 0.1, 1.42, M.z - 1.35 + d * 0.1, M.x, 1.45, cz, 52); break;
+      case 2: pon(M.x + 0.2, 1.5, M.z - 1.6, M.x, 1.3, M.z + 1.4, 56); break;
+      case 3: pon(M.x - 0.35, 1.35, M.z - 0.95 + d * 0.1, M.x - 0.1, 1.45, cz, 48); break;
+      case 4: pon(M.x + 0.15, 1.35, M.z - 0.85, M.x, 1.3, cz, 44); break;
+      case 5: { const h = cara(k); pon(h.x + 0.3, h.y + 0.3, h.z - 1.5 + d * 0.15, h.x, h.y + 0.42, h.z, 46); break; }
+      case 6: pon(M.x + 0.2, 1.5, M.z - 1.6, M.x + 0.4, 1.2, M.z + 1.2, 56); break;
+      case 7: { const h = cara(k); pon(h.x - 0.6, h.y + 0.1, h.z - 1.4, h.x - 0.2, h.y - 0.1, h.z, 48); break; }
+      case 8: pon(M.x - 0.4, 1.6, M.z - 1.35 - d * 0.06, M.x - 0.05, 1.75, cz, 54); break;
+      case 9: pon(M.x - 1.6, 1.7, M.z - 2.4, M.x + 0.6, 1.0, M.z - 0.2, 54); break;
+      case 10: pon(M.x + 0.05, 1.38, M.z - 0.95 + d * 0.06, M.x - 0.05, 1.45, cz, 46); break;
+      case 11: { const q = this.cen; pon(q.x + 0.6, q.y + 0.35, q.z + 0.55, q.x, q.y, q.z, 44); break; }
+      case 12: { const h = cara(k); pon(h.x - 1.4, h.y + 0.12, h.z + 0.95, h.x, h.y + 0.16, h.z, 50); break; }
+      case 13: pon(M.x + 1.6, 1.6, M.z - 1.4, M.x + 0.2, 1.1, M.z + 0.3, 52); break;
+      case 14: pon(M.x + 0.4, 2.2, M.z - 2.6 + d * 0.15, M.x + 0.2, 1.0, M.z + 0.2, 56); break;
+    }
+    if (n === 11) { const q = this.cen; cam.position.set(q.x + 0.6, q.y + 0.35, q.z + 0.55); cam.lookAt(q); }
+    if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    this.desenfoque = n > 0 && d < 0.08 ? 10 * (1 - d / 0.08) : 0;
+    vigilarCamara(t, [yo, k]);
+  },
+  fx(t) { const c = this.c; let temblor = 0, zoom = 1, flash = 0; for (const [g, f] of [[c.una, 8], ...this.F.map(x => [x[3], x[2] > 200 ? 12 : 8]), [c.error, 18], [c.veinte, 18]]) { const d = t - g; if (d >= 0 && d < 0.35) { temblor = Math.max(temblor, (1 - d / 0.35) * f); zoom = Math.max(zoom, 1 + 0.005 * f * (1 - d / 0.35)); } if (d >= 0 && d < 0.1 && f > 9) flash = Math.max(flash, 0.45 * (1 - d / 0.1)); }
+    if (entre(t, c.s5, c.veinte)) zoom = Math.max(zoom, 1 + 0.05 * prog(t, c.s5, c.veinte));
+    return { desenfoque: this.desenfoque, temblor, zoom, flash }; },
+  capa(t) {
+    const c = this.c, F = this.F; const mmss = s => s === Infinity ? '∞' : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const seg = t < c.s1 ? -1 : t < c.s2 ? 0 : t < c.s3 ? 1 : t < c.s4 ? 2 : t < c.s5 ? 3 : 4, ini = [c.s1, c.s2, c.s3, c.s4, c.s5];
+    const color = s => s === Infinity || s > 300 ? '#ff3b4d' : s > 100 ? '#ffb020' : '#3ddc84';
+    // notas del silbido
+    if (entre(t, c.s2, c.error + 0.3)) { const v = new THREE.Vector3(); this.yo.g.updateMatrixWorld(true); this.yo.cabeza.getWorldPosition(v); v.y -= 0.05; const [bx, by] = proyectar(v); for (let i = 0; i < 6; i++) { const q = ((t - c.s2) * 1.2 + i / 6) % 1; C.save(); C.globalAlpha = 1 - q; C.translate(bx + 60 + q * 260 + Math.sin(q * 9 + i) * 30, by - 40 - q * 260); C.rotate(Math.sin(t * 4 + i) * 0.3); C.font = `900 ${70 - q * 20}px ${FUENTE}`; C.fillStyle = i % 2 ? '#ffd34d' : '#ffffff'; C.textAlign = 'center'; C.fillText(i % 2 ? '♪' : '♫', 0, 0); C.restore(); } }
+    // gancho: título y promesa
+    if (t < c.s1) { const k = entra(t, -0.4); C.save(); C.translate(W / 2, 190); C.scale(k, k); C.textAlign = 'center'; C.textBaseline = 'middle'; C.font = `900 64px Inter, ${FUENTE}`;
+      [['¿LA FORMA MÁS RÁPIDA', '#fff'], ['DE LLAMAR AL CAMARERO?', '#ffd34d']].forEach(([l, col], i) => { const w2 = C.measureText(l).width + 46; C.fillStyle = col; rr(C, -w2 / 2, i * 88 - 42, w2, 84, 16); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, i * 88 + 3); }); C.restore();
+      if (t > c.una - 0.08) { const k2 = entra(t, c.una - 0.08); C.save(); C.translate(W / 2, 920); C.rotate(-0.04); C.scale(k2, k2); C.font = `900 50px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = '⚠️ UNA HACE QUE NO VENGA NUNCA'; const w2 = C.measureText(l).width + 50; C.fillStyle = '#d62839'; rr(C, -w2 / 2, -46, w2, 92, 46); C.fill(); C.fillStyle = '#fff'; C.fillText(l, 0, 3); C.restore(); } }
+    // fichas semáforo
+    if (t < c.como - 0.1) F.forEach(([ico, , s, a], i) => { const t0 = -0.6 + i * 0.12; if (t < t0) return; const kk = entra(t, t0), x = W / 2 + (i - 2) * 200, y = t < c.s1 ? 430 : 250, acti = seg === i, dest = t > a, gira = clamp((t - a) / 0.25);
+      C.save(); C.translate(x, y + (acti ? Math.sin(t * 8) * 4 : 0)); C.scale(kk * (acti ? 1.1 : 1), kk * (acti ? 1.1 : 1) * Math.max(0.02, Math.abs(Math.cos(gira * Math.PI)))); C.fillStyle = '#1d1d22'; C.shadowColor = 'rgba(0,0,0,0.5)'; C.shadowBlur = 16; rr(C, -86, -92, 172, 184, 30); C.fill(); C.shadowBlur = 0;
+      const luz = dest && gira > 0.5 ? color(s) : acti ? '#ffd34d' : '#3a3a44'; C.fillStyle = luz; C.shadowColor = luz; C.shadowBlur = dest || acti ? 26 : 0; C.beginPath(); C.arc(0, -22, 56, 0, 7); C.fill(); C.shadowBlur = 0;
+      C.textAlign = 'center'; C.textBaseline = 'middle'; C.font = `62px ${FUENTE}`; C.fillStyle = '#111'; C.fillText(ico, 0, -20); C.font = `900 40px 'DejaVu Sans Mono', monospace`; C.fillStyle = '#fff'; C.fillText(dest && gira > 0.5 ? mmss(s) : '?', 0, 62); C.restore(); });
+    // reloj de pared + medidor de la cara del camarero
+    if (seg >= 0 && t < c.como - 0.1) { const [, nom, s, a, cara] = F[seg], t0 = ini[seg]; let val; if (s === Infinity) val = t < a ? 600 * ease(clamp((t - t0 - 0.3) / (a - t0 - 0.3))) : Infinity; else if (seg === 4) val = t < c.tap ? 0 : s * clamp((t - c.tap) / (c.veinte - c.tap)); else val = s * ease(clamp((t - t0 - 0.25) / Math.max(0.4, a - t0 - 0.25)));
+      const listo = t >= a, col = listo ? color(s) : '#ffffff', kk = entra(t, t0), loco = s === Infinity && listo;
+      C.save(); C.translate(W / 2 - 90, 560); C.scale(kk, kk); C.fillStyle = '#fbf6ea'; C.strokeStyle = '#6b3a22'; C.lineWidth = 14; C.beginPath(); C.arc(0, 0, 120, 0, 7); C.fill(); C.stroke(); C.fillStyle = '#6b3a22'; for (let i = 0; i < 12; i++) { const an = i * Math.PI / 6; C.fillRect(Math.cos(an) * 96 - 4, Math.sin(an) * 96 - 4, 8, 8); }
+      const mins = val === Infinity ? t * 40 : val / 60, an = mins / 60 * Math.PI * 2 - Math.PI / 2, ah = (loco ? t * 31 : val / 3600 * Math.PI * 2 * 4) - Math.PI / 2; C.strokeStyle = '#111'; C.lineCap = 'round'; C.lineWidth = 10; C.beginPath(); C.moveTo(0, 0); C.lineTo(Math.cos(ah) * 55, Math.sin(ah) * 55); C.stroke(); C.lineWidth = 6; C.strokeStyle = loco ? '#ff3b4d' : '#111'; C.beginPath(); C.moveTo(0, 0); C.lineTo(Math.cos(loco ? t * 47 : an) * 88, Math.sin(loco ? t * 47 : an) * 88); C.stroke(); C.fillStyle = '#111'; C.beginPath(); C.arc(0, 0, 10, 0, 7); C.fill(); C.restore();
+      C.save(); C.translate(W / 2 + 150, 560); C.scale(kk, kk); C.fillStyle = '#0a0a0a'; rr(C, -120, -70, 240, 140, 20); C.fill(); C.font = `800 ${val === Infinity ? 120 : 76}px "DejaVu Sans Mono", monospace`; C.textAlign = 'center'; C.textBaseline = 'middle'; C.fillStyle = col; C.shadowColor = col; C.shadowBlur = 22; C.fillText(mmss(val), 0, 6); C.restore();
+      C.save(); C.translate(W / 2, 735); C.font = `900 46px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = `${seg + 1}. ${nom}`; const w2 = C.measureText(l).width + 46; C.fillStyle = 'rgba(0,0,0,0.75)'; rr(C, -w2 / 2, -38, w2, 76, 38); C.fill(); C.fillStyle = '#fff'; C.fillText(l, 0, 3); C.restore();
+      if (t > a - 0.05) { const k3 = entra(t, a - 0.05); C.save(); C.translate(W / 2 + 330, 430); C.scale(k3, k3); C.fillStyle = 'rgba(0,0,0,0.75)'; rr(C, -95, -95, 190, 190, 30); C.fill(); C.font = `92px ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; C.fillText(cara, 0, -12); C.font = `900 22px Inter, ${FUENTE}`; C.fillStyle = '#fff'; C.fillText('CAMARERO', 0, 66); C.restore(); } }
+    // pegatinas
+    const pegatina = (txt, x, y, a, b, fondo, tinta = '#fff', rot = -0.08) => { if (!entre(t, a, b)) return; const k = entra(t, a); C.save(); C.translate(x, y); C.rotate(rot); C.scale(k, k); C.font = `900 54px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const w2 = C.measureText(txt).width + 50; C.fillStyle = fondo; rr(C, -w2 / 2, -44, w2, 88, 18); C.fill(); C.fillStyle = tinta; C.fillText(txt, 0, 3); C.restore(); };
+    pegatina('💤 BRAZO DORMIDO', W / 2, 900, c.duerme, c.s2 - 0.05, '#7a5ad6'); pegatina('🚫 NO VIENE NUNCA', W / 2, 1270, c.error + 0.1, c.s3 - 0.05, '#d62839');
+    pegatina('¡Perdona! 🙋', W / 2 - 120, 1000, c.perdona - 0.05, c.ahora - 0.1, '#ffffff', '#111', -0.04); pegatina('«¡AHORA VOY!»', W / 2 + 80, 1000, c.ahora - 0.1, c.s4 - 0.05, '#ffd34d', '#111', 0.05);
+    pegatina('💡 TRUCO DE BAR', W / 2, 900, c.levantar2, c.s5 - 0.05, '#ffd34d', '#111'); pegatina('🍺 OTRA, ¡MARCHANDO!', W / 2, 1010, c.minuto - 0.2, c.s5 - 0.05, '#3ddc84', '#0b2a17', 0.05);
+    if (entre(t, c.s5, c.tocar - 0.1)) { const k = entra(t, c.s5); C.save(); C.translate(W / 2, 900); C.scale(k, k); C.font = `900 64px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; C.fillStyle = '#ffd34d'; C.shadowColor = '#000'; C.shadowBlur = 16; C.fillText('🥁 Y LA N.º 1…', 0, 0); C.restore(); }
+    if (entre(t, c.aviso - 0.05, c.veinte)) { const h = new THREE.Vector3(); this.k.g.updateMatrixWorld(true); this.k.cabeza.getWorldPosition(h); h.y += 0.4; const [px, py] = proyectar(h); pildora('📳 MESA 4 TE LLAMA', clamp(px, 300, W - 300), clamp(py, 840, 1200), entra(t, c.aviso - 0.05), { tono: 'verde', tam: 44 }); }
+    if (t > c.veinte) confeti(t, c.veinte, 29);
+    // ranking final
+    if (t > c.como - 0.1) { C.save(); C.fillStyle = 'rgba(10,8,8,0.45)'; C.fillRect(0, 0, W, H); C.restore(); const k = entra(t, c.como - 0.1); C.save(); C.translate(W / 2, 260); C.scale(k, k); C.font = `900 62px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = '🏆 RANKING FINAL'; const w2 = C.measureText(l).width + 50; C.fillStyle = '#ffd34d'; rr(C, -w2 / 2, -48, w2, 96, 18); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, 3); C.restore();
+      [...F].sort((a, b) => a[2] - b[2]).forEach(([ico, nom, s], i) => { const a = c.como + i * 0.1; if (t < a) return; const kk = entra(t, a); C.save(); C.translate(W / 2, 410 + i * 120); C.scale(kk, kk); C.fillStyle = i === 0 ? '#3ddc84' : '#fbfaf5'; rr(C, -440, -50, 880, 100, 20); C.fill(); C.fillStyle = '#111'; C.textBaseline = 'middle'; C.textAlign = 'left'; C.font = `900 44px Inter, ${FUENTE}`; C.fillText(`${i + 1}. ${ico} ${nom}`, -410, 3); C.textAlign = 'right'; C.font = `900 48px 'DejaVu Sans Mono', monospace`; C.fillStyle = s === Infinity || s > 300 ? '#d62839' : '#111'; C.fillText(mmss(s), 410, 4); C.restore(); });
+      if (t > c.como + 0.6) { const k2 = entra(t, c.como + 0.6); C.save(); C.translate(W / 2, 1060); C.scale(k2, k2); C.font = `900 58px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = '¿Cómo le llamas tú? 👇'; const w2 = C.measureText(l).width + 50; C.fillStyle = '#fff'; rr(C, -w2 / 2, -46, w2, 92, 16); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, 3); C.restore(); } }
+    C.save(); C.font = `600 26px Inter, ${FUENTE}`; C.textAlign = 'right'; C.fillStyle = 'rgba(255,255,255,0.75)'; C.fillText('*tiempos orientativos, en clave de humor', W - 50, H - 60); C.restore();
+  },
+};
+
 window.init = async (id, pal, dur) => {
   palabras = pal || []; duracion = dur || 0; efectos = [];
   cue = (p, n = 1) => { const q = norm(p); let k = 0; for (const w of palabras) if (norm(w.p) === q && ++k === n) return w.t; console.warn('cue no encontrado', p, n); return 9999; };
