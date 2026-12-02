@@ -7367,14 +7367,14 @@ V['carrera5'] = { ...comunCapa, estilo: 'carrera5',
         else if (t >= c.pero) { if (t < c.tap) cm.g.position.set(xs, 0, z + 0.1); else { const q = clamp((t - c.tap) / (lleg - c.tap)); cm.g.position.set(lerp(xs, xm, q), 0, z + 0.1); cm.g.rotation.y = -Math.PI / 2; if (q < 1) cm.andar(t * 6, 1.6); }
           if (t > lleg) { m.bD.hombro.rotation.set(-2.6, 0, -0.4); m.boca.scale.set(1.5, 0.4, 0.5); cm.boca.scale.set(1.5, 0.4, 0.5); } }
         else cm.g.position.set(xs, 0, z + 0.1); } }
-    const toca = entre(t, c.pero, c.fin); this.mv.visible = toca; const es = this.cli.es;
+    this.tj.visible = t > c.pero - 0.05; const toca = entre(t, c.pero, c.fin); this.mv.visible = toca; const es = this.cli.es;
     if (toca) { const q = prog(t, c.pero, c.tap); const lejos = this.ph.clone().addScaledVector(this.nrm, 0.42).add(new THREE.Vector3(0, -0.04, 0)); this.mv.position.copy(lejos).lerp(this.ph, q); this.mv.lookAt(this.mv.position.clone().add(this.nrm)); this.mv.userData.pantalla(t < c.tap + 0.1 ? 'bloqueo' : 'avisoEnviado', { hora: '10:30', dia: 'domingo' }); if (t < this.L.es[0]) { es.bD.hombro.rotation.set(-1.15, 0, 0.1); es.bD.codo.rotation.x = -0.5; es.cabeza.rotation.x = 0.25; } }
     this.on.userData.actualizar(t, toca && t > c.tap - 0.05 && t < c.tap + 0.6 ? 1 : 0, this.mv.getWorldPosition(new THREE.Vector3()), this.cen);
     // cámara: tablero y primeros planos
     let n = 0; this.cortes.forEach((a, i) => { if (t >= a) n = i; }); const d = t - this.cortes[n]; let fov = 50; cam.up.set(0, 1, 0);
     const pon = (px, py, pz, lx, ly, lz, f) => { cam.position.set(px, py, pz); cam.lookAt(lx, ly, lz); fov = f; };
-    const tablero = (dz = 0) => pon(0.15, 11.6 - dz, 5.6 - dz * 0.5, 0.15, 0, 0.55, 54);
-    const primer = (k, dx = 0) => { const z = Z[k]; pon(-0.75 + dx, 1.35, z + 0.85 - d * 0.04, -1.35 + dx * 0.2, 1.15, z - 0.5, 56); };
+    const tablero = (dz = 0) => pon(-0.1, 11.8 - dz, 5.6 - dz * 0.5, -0.1, 0, 0.15, 57);
+    const primer = (k, dx = 0) => { const z = Z[k]; pon(-2.05 + dx * 0.3, 1.4, z + 0.8 - d * 0.04, -1.1, 1.12, z - 0.35, 58); };
     switch (n) {
       case 0: tablero(-1.2 + ease(clamp(t / 3)) * 1.2); break;
       case 1: tablero(0); break;
