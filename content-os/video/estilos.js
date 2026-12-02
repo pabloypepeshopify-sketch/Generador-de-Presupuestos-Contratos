@@ -205,6 +205,9 @@ const ESTILOS = {
   // rapida: concurso con semáforos y reloj de pared
   rapida: { post: { brillo: 0.15, desenfoqueBrillo: 10, filtro: 'saturate(1.2) contrast(1.08)' },
     subs: { tam: 68, fuente: tam => `900 ${tam}px Inter, sans-serif`, pill: ['#3ddc84', '#16a34a'], texto: '#ffffff', textoClave: '#0b2a17', sombra: 'rgba(0,0,0,0.9)', radio: 18, y: 1440 } },
+  // carrera5: tablero de 5 carriles; subtítulos con clave verde
+  carrera5: { post: { brillo: 0.15, desenfoqueBrillo: 10, filtro: 'saturate(1.25) contrast(1.08)' },
+    subs: { tam: 68, fuente: tam => `900 ${tam}px Inter, sans-serif`, pill: ['#3ddc84', '#16a34a'], texto: '#ffffff', textoClave: '#0b2a17', sombra: 'rgba(0,0,0,0.9)', radio: 18, y: 1440 } },
   nocheIso: { post: { brillo: 0.4, desenfoqueBrillo: 16, filtro: 'saturate(1.25) contrast(1.08)' } },
   maquetaDoble: {
     aplicar(scene, mundo, saltar, renderer) {

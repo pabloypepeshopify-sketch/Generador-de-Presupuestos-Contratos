@@ -217,11 +217,13 @@ def viernes(cues):  # «Viernes, 14:59»: golpe + tensión, frenesí de cocina, 
 
 def carrera2(cues):  # como «carrera» pero con el orden de países que diga el vídeo: segs = [[t0, t1, país], ...]
     D = cues['fin'] + 0.5; P = Pista(D); b = 0.25; ahora, pero, treinta = cues['ahora'], cues['pero'], cues['treinta']; t_ini = cues['segs'][0][0]
+    suave = cues.get('suave', False)
     for i, t in enumerate(np.arange(0, ahora, b)):
+        if suave and t < t_ini: P.pon(t, hat(), 0.25); continue
         if i % 2 == 0: P.pon(t, kick(0.85))
         P.pon(t, hat(), 0.5)
         if i % 4 == 2: P.pon(t, clap(), 0.6)
-    for t in np.arange(0, t_ini, 0.125): P.pon(t, pluck(76, 0.1, 5000), 0.5)
+    for t in np.arange(0, t_ini, 0.5 if suave else 0.125): P.pon(t, pluck(76, 0.1, 5000), 0.2 if suave else 0.5)
     P.pon(t_ini - 0.6, riser(0.6, 0.35))
     for t0, t1, k in cues['segs']:
         if k == 'it':
