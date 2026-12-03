@@ -8,13 +8,13 @@
 export const site = {
   name: 'VISAX AI',
   legalName: 'VISAX AI',
-  // Lema de marca (sustituye a «Automatizamos. Inteligencia. Resultados.»)
+  // Lema de marca. VISAX AI se presenta como consultora tecnológica, no como empresa de IA.
   tagline: 'Tu socio tecnológico. Tu empresa, en constante evolución.',
   // Título corto para Google (title por defecto)
   seoTitle: 'Consultora tecnológica para pymes en Sanlúcar, Cádiz y Sevilla',
   // Unos 150 caracteres (lo que enseña Google)
   description:
-    'Nos encargamos de toda la tecnología de tu pyme por una cuota mensual: IA, automatización, webs y software. Primer mes de prueba sin coste. Cádiz y Sevilla.',
+    'Consultora tecnológica para pymes: nos encargamos de toda la tecnología de tu empresa por una cuota mensual. Primer mes de prueba sin coste. Cádiz y Sevilla.',
 
   // URL pública (dominio propio conectado en Vercel)
   url: 'https://visaxai.es',
