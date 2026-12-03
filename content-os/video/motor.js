@@ -7442,10 +7442,11 @@ V['sabado'] = { ...comunCapa, estilo: 'sabado',
     const r = construirRestaurante(scene, { pantalla3D, tpv, movil, tarjetaMenu, placaCuadrada, tema: 'taberna' }); Object.assign(this, r); r.placa.visible = false; r.tj.visible = false; r.pantBarra.visible = false; r.movCam.visible = false;
     const p = poblar(r.mundo, r.mesas); this.gente = p.gente; p.camarero.g.visible = false; this.cocinero = p.cocinero; this.mesas = r.mesas;
     const pers = (idx, a) => { const m = r.mesas[idx]; return this.gente.find(g => Math.abs(g.g.position.x - m.x) < 0.01 && (a ? g.g.position.z > m.z : g.g.position.z < m.z)); };
-    this.p3 = pers(1, 1); this.p5 = pers(2, 1); this.p8 = pers(4, 1); this.p2 = pers(3, 1); this.p9 = pers(5, 1);
+    this.p3 = pers(1, 0); this.p5 = pers(2, 0); [pers(1, 1), pers(2, 1)].forEach(m => m && (m.g.visible = false)); this.p8 = pers(4, 1); this.p2 = pers(3, 1); this.p9 = pers(5, 1);
     const sil = this.silbon = muneco({ camisa: '#7a5ad6', pantalon: '#24324a', pelo: '#2a1a12', peinado: 'corto', piel: '#e9b48c' }); sil.sentar(); sil.g.position.set(r.mesas[0].x, 0, r.mesas[0].z + 0.72); sil.g.rotation.y = Math.PI; r.mundo.add(sil.g);
     // manos del camarero: derecha con el móvil (pedidos), manga blanca
     this.mv = movil('#20232c'); const h = manosPOV(cam, this.mv, { manga: '#ffffff', piel: '#eab48a' }); this.D = h.D; this.I = h.I; this.colocarBrazo = h.colocarBrazo; this.I.visible = false;
+    this.cruzan = [muneco({ camisa: '#22b8cf', pantalon: '#2f3a56', pelo: '#111', peinado: 'corto', piel: '#d9a07a' }), muneco({ camisa: '#ffb020', pantalon: '#24324a', pelo: '#7a3d1d', peinado: 'largo', piel: '#f0c29a' })]; this.cruzan.forEach(m => r.mundo.add(m.g));
     this.M = { m3: r.mesas[1], m5: r.mesas[2], m7: r.mesas[0], m8: r.mesas[4], m2: r.mesas[3], m9: r.mesas[5] };
     const w = palabras, c = this.c = { tarde: cue('tarde'), mesa3: cue('mesa'), voy: cue('voy'), mesa5: cue('mesa', 2), mesa7: cue('mesa', 3), silbado: cue('silbado'), come: cue('come'), ocho: cue('ocho'), dos2: cue('dos', 2), nueve: cue('nueve'), manos: cue('manos'), pero: cue('pero'), movil: cue('movil'), orden: cue('ordenaditas'), canas: cue('canas'), hecho: cue('hecho'), cuenta2: cue('cuenta', 1), hecho2: cue('hecho', 2), asi: cue('asi') };
     c.fin = w[w.length - 1].fin + 0.4; duracion = c.fin; c.caos = c.ocho - 0.1; c.calma = c.pero + 0.35;
@@ -7465,13 +7466,23 @@ V['sabado'] = { ...comunCapa, estilo: 'sabado',
     if (t > c.caos && t < c.pero) [this.p8, this.p2, this.p9].forEach((m, i) => { if (m) { m.bD.hombro.rotation.set(-2.7, 0, -0.2 + Math.sin(t * 9 + i) * 0.15); m.hablar(t + i, 1); } });
     if (t > c.pero) [this.p3, this.p5, s, this.p8, this.p2, this.p9].forEach((m, i) => { if (m) { m.boca.scale.set(1.3, 0.4, 0.5); } });
     this.cocinero.reset(); this.cocinero.respirar(t, 4);
-    // cámara POV: desde el pase mirando al comedor, gira hacia cada mesa
-    const est = this.estres(t), sh = (est / 100) * (t < c.pero ? 1 : 0.2), tiembla = new THREE.Vector3(Math.sin(t * 23) * 0.02 * sh, Math.sin(t * 31) * 0.015 * sh, 0);
-    const base = new THREE.Vector3(4.4, 1.72, 2.6), mira = (m, y = 1.0) => new THREE.Vector3(m.x, y, m.z + 0.3);
-    const objetivos = [[0, new THREE.Vector3(-0.6, 0.95, -1.6)], [c.mesa3 - 0.15, mira(M.m3)], [c.mesa5 - 0.15, mira(M.m5)], [c.mesa7 - 0.15, mira(M.m7)], [c.caos, mira(M.m8)], [c.caos + 0.6, mira(M.m2)], [c.caos + 1.2, mira(M.m9, 0.9)], [c.caos + 1.8, new THREE.Vector3(-0.6, 0.9, -1.6)], [c.pero, new THREE.Vector3(-0.4, 0.8, -1.4)], [c.asi, new THREE.Vector3(-0.6, 0.95, -1.6)]];
-    let a = objetivos[0][1], b = a, q = 1; for (let i = 0; i < objetivos.length; i++) if (t >= objetivos[i][0]) { a = objetivos[Math.max(0, i - 1)][1]; b = objetivos[i][1]; q = ease(clamp((t - objetivos[i][0]) / (i >= 4 && i <= 7 ? 0.18 : 0.3))); }
-    const objetivo = a.clone().lerp(b, q); const zoom = t < c.tarde + 0.3 ? 1 - ease(clamp(t / 0.8)) : 0;
-    cam.position.copy(base).add(tiembla).add(new THREE.Vector3(0, 0, -zoom * 0.6)); cam.up.set(0, 1, 0); cam.lookAt(objetivo.add(tiembla)); const fov = t < c.pero ? 62 - (t > c.caos ? 6 * Math.sin(t * 7) * (est / 100) : 0) : 58; if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    // cámara POV: el camarero CAMINA por el bar; giros de cabeza bruscos hacia cada mesa, bote al andar y vueltas en el caos
+    const est = this.estres(t), sh = (est / 100) * (t < c.pero ? 1 : 0.2);
+    const P = [[0, [4.9, 1.74, 3.6]], [1.6, [3.3, 1.72, 1.7]], [c.mesa3 - 0.2, [2.6, 1.7, 0.9]], [c.mesa3 + 1.4, [1.3, 1.68, -0.9]], [c.mesa5 - 0.1, [1.5, 1.68, -1.3]], [c.mesa5 + 1.1, [2.6, 1.66, -0.9]], [c.mesa7 - 0.1, [2.6, 1.68, -1.0]], [c.mesa7 + 1.2, [1.5, 1.68, 0.9]],
+      [c.caos, [1.4, 1.68, 0.6]], [c.caos + 1.5, [0.9, 1.68, -1.6]], [c.pero, [1.1, 1.68, -1.7]], [c.fin, [1.25, 1.7, -1.5]]];
+    let pa = P[0][1], pb = P[0][1], pq = 0, ta = 0, tb = 1; for (let i = 0; i < P.length - 1; i++) if (t >= P[i][0]) { pa = P[i][1]; pb = P[i + 1][1]; ta = P[i][0]; tb = P[i + 1][0]; pq = clamp((t - ta) / (tb - ta)); }
+    const sm = pq * pq * (3 - 2 * pq), pos = new THREE.Vector3(...pa).lerp(new THREE.Vector3(...pb), sm), vel = new THREE.Vector3(...pb).distanceTo(new THREE.Vector3(...pa)) / Math.max(0.3, tb - ta), anda = Math.min(1, vel * 1.2) * (t < c.pero ? 1 : 0.15);
+    const paso = t * (8 + 6 * est / 100); pos.y += Math.abs(Math.sin(paso)) * 0.045 * anda; pos.x += Math.sin(paso * 0.5) * 0.025 * anda;
+    const tiembla = new THREE.Vector3(Math.sin(t * 23) * 0.025 * sh, Math.sin(t * 31) * 0.02 * sh, 0);
+    const mira = (m, y = 1.0) => new THREE.Vector3(m.x, y, m.z + 0.3);
+    const objetivos = [[0, new THREE.Vector3(-1.0, 0.95, -2.2)], [c.mesa3 - 0.15, mira(M.m3)], [c.mesa5 - 0.15, mira(M.m5)], [c.mesa7 - 0.15, mira(M.m7)], [c.caos, mira(M.m8)], [c.caos + 0.45, mira(M.m2)], [c.caos + 0.9, mira(M.m9, 0.9)], [c.caos + 1.35, mira(M.m3)], [c.caos + 1.8, mira(M.m5)], [c.caos + 2.25, mira(M.m7)], [c.caos + 2.7, mira(M.m8)], [c.caos + 3.15, mira(M.m2)], [c.caos + 3.6, mira(M.m9, 0.9)], [c.pero, new THREE.Vector3(-0.6, 0.8, -3.2)], [c.asi, new THREE.Vector3(-1.2, 0.95, -2.6)]];
+    let a = objetivos[0][1], b = a, q = 1; for (let i = 0; i < objetivos.length; i++) if (t >= objetivos[i][0]) { a = objetivos[Math.max(0, i - 1)][1]; b = objetivos[i][1]; q = ease(clamp((t - objetivos[i][0]) / (i >= 4 && i <= 12 ? 0.12 : 0.22))); }
+    const objetivo = a.clone().lerp(b, q);
+    cam.position.copy(pos).add(tiembla); const roll = t > c.caos && t < c.pero ? Math.sin(t * 5) * 0.08 * (est / 100) : Math.sin(paso * 0.5) * 0.012 * anda; cam.up.set(Math.sin(roll), Math.cos(roll), 0); cam.lookAt(objetivo.add(tiembla));
+    const punch = [c.mesa3, c.mesa5, c.mesa7, c.silbado].reduce((m, g0) => Math.max(m, t >= g0 && t < g0 + 0.35 ? 1 - (t - g0) / 0.35 : 0), 0);
+    const fov = t < c.pero ? 64 - 10 * punch - (t > c.caos ? 7 * Math.sin(t * 7) * (est / 100) : 0) : 58; if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    // clientes que cruzan por delante
+    this.cruzan.forEach((m, i) => { const per = 3.2 + i, f = ((t + i * 1.7) % per) / per; m.reset(); m.g.position.set(lerp(-3.5, 4.0, f), 0, [-5.0, 3.2][i]); m.g.rotation.y = Math.PI / 2; m.andar(t * 2.2, 1); m.g.visible = t < c.pero + 1; });
     // móvil en la mano: sube al vibrar
     const sube = ease(clamp((t - c.pero - 0.1) / 0.45)); this.D.visible = t > c.pero; this.D.position.set(0.06, lerp(-0.5, -0.11, sube) + Math.sin(t * 40) * 0.004 * (entre(t, c.pero, c.movil) ? 1 : 0), -0.42); this.D.rotation.set(0.12, -0.05, 0); this.colocarBrazo();
     const n = t < c.movil ? 1 : t < c.orden ? 2 : 3; this.mv.userData.pantalla('pedidosLista', { n });
@@ -7485,7 +7496,7 @@ V['sabado'] = { ...comunCapa, estilo: 'sabado',
     // viñeta roja con el estrés
     if (t < c.pero + 0.3) { const k = Math.max(0, (est - 40) / 60); const g = C.createRadialGradient(W / 2, H / 2, H * 0.25, W / 2, H / 2, H * 0.75); g.addColorStop(0, 'rgba(255,0,40,0)'); g.addColorStop(1, `rgba(200,0,30,${0.55 * k * (0.8 + 0.2 * Math.sin(t * 14))})`); C.save(); C.fillStyle = g; C.fillRect(0, 0, W, H); C.restore(); }
     // bocadillos sobre las mesas
-    const boc = (m, txt, a, b, urgente, dy = 0) => { if (!entre(t, a, b)) return; const [px, py, ok] = proyectar(new THREE.Vector3(m.x, 1.85 + dy, m.z + 0.3)); if (!ok) return; const k = entra(t, a), sal = b - t < 0.2 ? clamp((b - t) / 0.2) : 1; C.save(); C.translate(clamp(px, 190, W - 190), clamp(py, 330, 1250)); C.scale(k * sal, k * sal); C.rotate(Math.sin(t * 3 + px) * 0.04);
+    const boc = (m, txt, a, b, urgente, dy = 0) => { if (!entre(t, a, b)) return; const [px, py, ok] = proyectar(new THREE.Vector3(m.x, 1.85 + dy, m.z + 0.3)); if (!ok) return; const k = entra(t, a), sal = b - t < 0.2 ? clamp((b - t) / 0.2) : 1; const bote = 1 + 0.06 * Math.sin(t * 9 + px * 0.01) * (urgente ? 1 : 0.4); C.save(); C.translate(clamp(px, 190, W - 190), clamp(py, 330, 1250) + Math.sin(t * 6 + px) * 6); C.scale(k * sal * bote, k * sal * bote); C.rotate(Math.sin(t * 3 + px) * 0.06);
       C.font = `900 44px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const w2 = C.measureText(txt).width + 44; C.fillStyle = '#fff'; C.strokeStyle = urgente ? '#ff3b4d' : '#111'; C.lineWidth = 6; rr(C, -w2 / 2, -40, w2, 80, 24); C.fill(); C.stroke(); C.beginPath(); C.moveTo(-14, 38); C.lineTo(0, 62); C.lineTo(14, 38); C.fill(); C.fillStyle = '#111'; C.fillText(txt, 0, 3); C.restore(); };
     const finB = c.pero + 0.4, ap = [c.hecho, c.hecho2];
     boc(M.m9, '🍺 OTRA RONDA', 0.0, c.pero + 0.9, false, -0.2); boc(M.m2, '¿HAY WIFI?', 0.25, c.pero + 1.3, false);
