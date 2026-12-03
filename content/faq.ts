@@ -29,8 +29,7 @@ export const faqs: Faq[] = [
   },
   {
     q: '¿Cuánto cuesta?',
-    a: `El plan ${esencial.name} cuesta ${formatEuros(esencial.price)} al mes, el ${crecimiento.name} ${formatEuros(crecimiento.price)} y el ${integral.name} ${formatEuros(integral.price)}. Las cantidades de cada plan se concretan en el diagnóstico según el tamaño de tu empresa. Durante el lanzamiento, el alta no tiene coste.`,
-    pending: 'TODO: confirmar si los precios llevan IVA.',
+    a: `El plan ${esencial.name} cuesta ${formatEuros(esencial.price)} al mes, el ${crecimiento.name} ${formatEuros(crecimiento.price)} y el ${integral.name} ${formatEuros(integral.price)}. Los precios no incluyen el IVA. Las cantidades de cada plan se concretan en el diagnóstico según el tamaño de tu empresa. Durante el lanzamiento, el alta no tiene coste.`,
   },
   {
     q: '¿En qué se diferencian los planes?',

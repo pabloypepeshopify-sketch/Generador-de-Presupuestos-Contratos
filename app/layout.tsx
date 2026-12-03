@@ -112,7 +112,7 @@ const jsonLd = {
           closes: '19:00',
         },
       ],
-      priceRange: `${planes[0].price} € – ${planes[planes.length - 1].price} € al mes`,
+      priceRange: `${planes[0].price} € – ${planes[planes.length - 1].price} € al mes + IVA`,
       knowsAbout: areas.map((a) => a.title),
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -126,6 +126,7 @@ const jsonLd = {
             '@type': 'UnitPriceSpecification',
             price: p.price,
             priceCurrency: 'EUR',
+            valueAddedTaxIncluded: false,
             unitText: 'MONTH',
             referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
           },

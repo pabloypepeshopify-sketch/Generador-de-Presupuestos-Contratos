@@ -27,7 +27,6 @@ export const site = {
   legal: {
     holder: 'Manuel Villegas Rosa',
     nif: '79252530G',
-    // TODO: confirmar el domicilio del titular (es el que había con el titular anterior)
     address: 'C/ Juan de Arratia, 5, 11540 Sanlúcar de Barrameda (Cádiz)',
   },
 
@@ -91,7 +90,7 @@ export const site = {
 
   // ── REDES SOCIALES (deja vacío para ocultar) ────────────────
   social: {
-    instagram: '',
+    instagram: 'https://www.instagram.com/visax.ai/',
     linkedin: '',
     x: '',
     youtube: '',

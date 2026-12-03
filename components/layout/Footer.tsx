@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
 import { mensajes } from '@/content/home';
@@ -24,6 +24,8 @@ export function Footer() {
   const year = new Date().getFullYear();
   // Redes: solo salen las que tienen enlace en site.config
   const redes = (Object.keys(REDES) as Array<keyof typeof REDES>).filter((k) => site.social[k]);
+  // «@usuario» a partir del enlace (https://www.instagram.com/visax.ai/ → @visax.ai)
+  const usuario = (url: string) => '@' + url.replace(/\/+$/, '').split('/').pop()?.replace(/^@/, '');
 
   return (
     <footer className="relative overflow-hidden border-t border-ink-line pt-20">
@@ -55,8 +57,15 @@ export function Footer() {
               <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft" aria-label="Redes sociales">
                 {redes.map((k) => (
                   <li key={k}>
-                    <a href={site.social[k]} target="_blank" rel="noopener noreferrer" className="transition hover:text-ink">
-                      {REDES[k]}
+                    <a
+                      href={site.social[k]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${REDES[k]}: ${usuario(site.social[k])}`}
+                      className="inline-flex items-center gap-2 transition hover:text-ink"
+                    >
+                      {k === 'instagram' && <Instagram className="h-4 w-4 text-accent" aria-hidden="true" />}
+                      {usuario(site.social[k])}
                     </a>
                   </li>
                 ))}
@@ -138,7 +147,7 @@ export function Footer() {
           <Logo variant="word" className="mx-auto w-[92%]" />
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-ink-line py-8 text-xs text-ink-faint md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-ink-line pb-24 pt-8 text-xs text-ink-faint md:flex-row md:pb-8">
           <div className="flex flex-col items-center gap-1 text-center md:items-start md:text-left">
             <p>
               © <span suppressHydrationWarning>{year}</span> {site.name}
@@ -157,10 +166,12 @@ export function Footer() {
               href={site.nfcUrl}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center gap-1 transition hover:text-ink"
+              className="flex w-full flex-col items-center gap-0.5 text-center transition hover:text-ink md:w-auto md:flex-row md:gap-1.5"
             >
-              VISAX NFC <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-              <span className="ml-1 text-ink-faint">· Nuestra línea de tarjetas y cartas digitales NFC</span>
+              <span className="inline-flex items-center gap-1 font-medium text-ink-soft">
+                VISAX NFC <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </span>
+              <span>Nuestra línea de tarjetas y cartas digitales NFC</span>
             </a>
           </div>
         </div>

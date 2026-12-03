@@ -48,10 +48,11 @@ function Tarjeta({ plan, i }: { plan: Plan; i: number }) {
       <div className="mt-5">
         <p className="flex items-baseline gap-1.5">
           <span className={cn('font-semibold tracking-tightest', plan.recommended ? 'text-6xl' : 'text-5xl')}>{formatEuros(plan.price)}</span>
-          <span className="text-base text-ink-soft">/mes</span>
+          <span className="text-base text-ink-soft">
+            /mes{plan.priceNote && <span className="whitespace-nowrap"> {plan.priceNote}</span>}
+          </span>
         </p>
         <p className="mt-1 text-sm font-medium text-accent">{plan.perDay}</p>
-        {plan.priceNote && <p className="mt-1 text-xs text-ink-faint">{plan.priceNote}</p>}
       </div>
 
       <Button

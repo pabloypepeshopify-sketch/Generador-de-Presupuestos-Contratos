@@ -24,7 +24,7 @@ import {
  *  componentes.
  *
  *  - price: cuota mensual en euros.
- *  - priceNote: texto bajo el precio (por ejemplo «+ IVA»). null = nada.
+ *  - priceNote: texto que acompaña al precio («+ IVA»: los precios no llevan IVA).
  *  - Cada categoría lleva su lista completa. Las líneas marcadas con
  *    top('…') son las que se ven en la tarjeta antes de pulsar
  *    «Ver todo lo que incluye» (unas 8-10 por plan).
@@ -52,7 +52,7 @@ export type Plan = {
   perDay: string;
   /** Para quién es */
   forWho: string;
-  // TODO: confirmar si los precios llevan IVA (p. ej. priceNote: '+ IVA')
+  /** Los precios son sin IVA */
   priceNote: string | null;
   /** Plan destacado con la etiqueta «Recomendado» */
   recommended?: boolean;
@@ -68,7 +68,7 @@ export const planes: Plan[] = [
     price: 290,
     perDay: 'menos de 10 € al día',
     forWho: 'Tu primer paso hacia una empresa digital.',
-    priceNote: null,
+    priceNote: '+ IVA',
     categories: [
       {
         icon: ClipboardList,
@@ -122,7 +122,7 @@ export const planes: Plan[] = [
     price: 590,
     perDay: 'menos de 20 € al día',
     forWho: 'Moderniza tu empresa por completo, con software hecho para ti.',
-    priceNote: null,
+    priceNote: '+ IVA',
     recommended: true,
     inherits: 'Todo lo del plan Esencial, y además:',
     categories: [
@@ -189,7 +189,7 @@ export const planes: Plan[] = [
     price: 890,
     perDay: 'menos de 30 € al día',
     forWho: 'Tu departamento tecnológico externo. Nos encargamos de todo.',
-    priceNote: null,
+    priceNote: '+ IVA',
     inherits: 'Todo lo del plan Crecimiento, y además:',
     categories: [
       {
@@ -261,7 +261,10 @@ export type Celda = boolean | string | { si: string };
 export type Fila = { label: string; valores: [Celda, Celda, Celda] };
 
 export const comparativa: Fila[] = [
-  { label: 'Precio al mes', valores: planes.map((p) => formatEuros(p.price)) as Fila['valores'] },
+  {
+    label: 'Precio al mes',
+    valores: planes.map((p) => [formatEuros(p.price), p.priceNote].filter(Boolean).join(' ')) as Fila['valores'],
+  },
   { label: 'Auditoría y plan de digitalización', valores: [true, true, { si: 'plan anual' }] },
   { label: 'Mejoras nuevas al mes', valores: ['1', '3', 'Sin límite fijo'] },
   { label: 'Mejora de cómo ya trabajáis', valores: ['Herramientas actuales', 'Procesos principales', 'Todos los procesos'] },

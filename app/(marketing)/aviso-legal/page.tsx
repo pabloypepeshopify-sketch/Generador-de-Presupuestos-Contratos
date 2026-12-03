@@ -35,7 +35,6 @@ export default function AvisoLegalPage() {
           </li>
           <li>Zona de trabajo: provincias de Cádiz y Sevilla.</li>
         </ul>
-        <Pending>TODO: confirmar el domicilio del titular</Pending>
       </section>
       <section>
         <h2>2. Uso del sitio</h2>
