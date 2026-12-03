@@ -1,9 +1,10 @@
 import { CalendarDays, Mail, MessageCircle, Phone } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { DiagnosticoForm } from '@/components/sections/DiagnosticoForm';
-import { site } from '@/lib/site.config';
+import { Compromisos } from '@/components/sections/Compromisos';
+import { site, whatsappHref } from '@/lib/site.config';
 
-/** Contacto principal: solicitar el diagnóstico inicial (llega por correo vía n8n). */
+/** Contacto principal: solicitar el diagnóstico gratuito (llega por correo vía n8n). */
 export function Diagnostico() {
   // El segundo teléfono solo sale cuando se indica de quién es (site.callPhoneOwner)
   const telefonos = [
@@ -22,9 +23,9 @@ export function Diagnostico() {
             id="diagnostico-title"
             eyebrow="Empecemos"
             title="Solicita tu"
-            accent="diagnóstico inicial."
+            accent="diagnóstico gratuito."
             size="md"
-            intro="Cuéntanos un poco sobre tu empresa y qué te gustaría mejorar. Te contestamos para preparar el diagnóstico contigo."
+            intro="Cuéntanos un poco sobre tu empresa y qué te gustaría mejorar. Te llamamos en menos de 24 h laborables para preparar el diagnóstico contigo."
           />
 
           <ul className="mt-10 grid gap-3">
@@ -56,7 +57,7 @@ export function Diagnostico() {
             </a>
             {site.whatsapp && (
               <a
-                href={`https://wa.me/${site.whatsapp}`}
+                href={whatsappHref()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 rounded-card border border-ink-line bg-bg-soft/60 p-4 text-sm text-ink-soft transition hover:text-ink"
@@ -75,6 +76,8 @@ export function Diagnostico() {
               ¿Prefieres que vayamos a verte? <strong className="font-semibold text-ink">Reserva una visita</strong>
             </span>
           </a>
+
+          <Compromisos variant="lista" className="mt-8 border-t border-ink-line pt-8" />
         </div>
 
         <DiagnosticoForm />

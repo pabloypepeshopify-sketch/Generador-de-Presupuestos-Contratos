@@ -2,8 +2,9 @@ import Link from 'next/link';
 import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
+import { mensajes } from '@/content/home';
 import { nav } from '@/lib/nav';
-import { site } from '@/lib/site.config';
+import { site, whatsappHref } from '@/lib/site.config';
 
 const legal = [
   { label: 'Aviso legal', href: '/aviso-legal' },
@@ -30,7 +31,7 @@ export function Footer() {
             <span className="text-gradient">Tu empresa, en constante evolución.</span>
           </p>
           <Button href="/#diagnostico" variant="primary">
-            Solicita tu diagnóstico inicial
+            {mensajes.cta}
           </Button>
         </div>
 
@@ -89,7 +90,7 @@ export function Footer() {
               {site.whatsapp && (
                 <li>
                   <a
-                    href={`https://wa.me/${site.whatsapp}`}
+                    href={whatsappHref()}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 transition hover:text-ink"

@@ -2,14 +2,27 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { AlertCircle, ArrowRight, Check, Loader2 } from 'lucide-react';
+import { AlertCircle, ArrowRight, Check, Gift, Loader2, X } from 'lucide-react';
 import { Honeypot, PrivacyCheck, SelectField, TextArea, TextField } from '@/components/ui/Field';
 import { SECTOR_OPTIONS, limpiarDiagnostico, validarDiagnostico, type Diagnostico, type Errors } from '@/lib/forms';
 import { site } from '@/lib/site.config';
+import { mensajes } from '@/content/home';
+import { EVENTO_DIAGNOSTICO, type Intencion } from '@/lib/intencion';
 
-const VACIO: Diagnostico = { nombre: '', empresa: '', sector: '', email: '', telefono: '', mejorar: '', adicional: '', privacidad: false };
+const VACIO: Diagnostico = {
+  nombre: '',
+  empresa: '',
+  sector: '',
+  email: '',
+  telefono: '',
+  mejorar: '',
+  adicional: '',
+  plan: '',
+  mesPrueba: false,
+  privacidad: false,
+};
 
-/** Formulario de diagnóstico inicial. Envía a /api/diagnostico (que lo pasa a n8n → Gmail). */
+/** Formulario del diagnóstico gratuito. Envía a /api/diagnostico (que lo pasa a n8n → Gmail). */
 export function DiagnosticoForm() {
   const [d, setD] = useState<Diagnostico>(VACIO);
   const [errors, setErrors] = useState<Errors<Diagnostico>>({});
@@ -20,6 +33,17 @@ export function DiagnosticoForm() {
 
   useEffect(() => {
     pintado.current = Date.now();
+  }, []);
+
+  // Botones de los planes y del mes de prueba: dejan el formulario ya marcado
+  useEffect(() => {
+    const recibir = (e: Event) => {
+      const { plan, mesPrueba } = (e as CustomEvent<Intencion>).detail ?? {};
+      setEstado((s) => (s === 'ok' ? 'idle' : s));
+      setD((prev) => ({ ...prev, ...(plan ? { plan } : {}), ...(mesPrueba ? { mesPrueba: true } : {}) }));
+    };
+    window.addEventListener(EVENTO_DIAGNOSTICO, recibir);
+    return () => window.removeEventListener(EVENTO_DIAGNOSTICO, recibir);
   }, []);
 
   const set = <K extends keyof Diagnostico>(k: K, v: Diagnostico[K]) => {
@@ -69,10 +93,9 @@ export function DiagnosticoForm() {
         >
           <Check className="h-8 w-8" strokeWidth={3} aria-hidden="true" />
         </motion.span>
-        <h3 className="text-2xl tracking-tight">¡Solicitud recibida!</h3>
-        <p className="max-w-sm text-ink-soft">
-          Gracias. Te escribimos o te llamamos muy pronto para preparar tu diagnóstico inicial.
-        </p>
+        <h3 className="text-2xl tracking-tight">¡Recibido!</h3>
+        <p className="max-w-sm text-lg text-ink">Te llamamos en menos de 24 h laborables.</p>
+        <p className="max-w-sm text-sm text-ink-soft">Si no nos has dejado teléfono, te escribimos al correo.</p>
         <button
           type="button"
           onClick={() => setEstado('idle')}
@@ -90,6 +113,22 @@ export function DiagnosticoForm() {
         Cuéntanos sobre tu empresa
       </h3>
       <Honeypot value={trampa} onChange={setTrampa} />
+
+      {d.plan && (
+        <p className="flex items-center justify-between gap-3 rounded-xl border border-brand-blue/40 bg-brand-blue/10 px-4 py-2.5 text-sm">
+          <span>
+            Plan que te interesa: <strong className="font-semibold">{d.plan}</strong>
+          </span>
+          <button
+            type="button"
+            onClick={() => set('plan', '')}
+            aria-label="Quitar el plan elegido"
+            className="flex h-7 w-7 items-center justify-center rounded-full text-ink-soft transition hover:bg-white/10 hover:text-ink"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </p>
+      )}
 
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField label="Nombre" name="nombre" autoComplete="name" value={d.nombre} onChange={(e) => set('nombre', e.target.value)} error={errors.nombre} />
@@ -117,6 +156,25 @@ export function DiagnosticoForm() {
         value={d.adicional}
         onChange={(e) => set('adicional', e.target.value)}
       />
+      <label
+        htmlFor="f-mesPrueba"
+        className="flex cursor-pointer items-start gap-3 rounded-xl border border-ink-line bg-white/[0.03] p-4 text-sm transition hover:border-ink-strong"
+      >
+        <input
+          id="f-mesPrueba"
+          name="mesPrueba"
+          type="checkbox"
+          checked={d.mesPrueba}
+          onChange={(e) => set('mesPrueba', e.target.checked)}
+          className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-ink-line accent-[rgb(var(--c-brand-blue))]"
+        />
+        <span>
+          <span className="flex items-center gap-2 font-semibold text-ink">
+            <Gift className="h-4 w-4 text-accent" aria-hidden="true" /> Quiero el mes de prueba
+          </span>
+          <span className="mt-0.5 block text-ink-soft">30 días de mejoras reales sin coste. Opcional.</span>
+        </span>
+      </label>
       <PrivacyCheck checked={d.privacidad} onChange={(v) => set('privacidad', v)} error={errors.privacidad} />
 
       <AnimatePresence>
@@ -153,7 +211,7 @@ export function DiagnosticoForm() {
           </>
         ) : (
           <>
-            Solicitar diagnóstico <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {mensajes.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </>
         )}
       </button>

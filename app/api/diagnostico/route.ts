@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { limpiarDiagnostico, pareceSpam, validarDiagnostico } from '@/lib/forms';
+import { diagnosticoParaCorreo, limpiarDiagnostico, pareceSpam, validarDiagnostico } from '@/lib/forms';
 import { enviarAN8n, leerJson } from '@/lib/n8n';
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +16,7 @@ export async function POST(req: Request) {
   const errores = validarDiagnostico(datos);
   if (Object.keys(errores).length) return NextResponse.json({ ok: false, error: 'datos', errores }, { status: 400 });
 
-  const { status } = await enviarAN8n('diagnostico', { ...datos, origen: 'visaxai.es' });
+  const { status } = await enviarAN8n('diagnostico', { ...diagnosticoParaCorreo(datos), origen: 'visaxai.es' });
   if (status >= 200 && status < 300) return NextResponse.json({ ok: true });
   return NextResponse.json({ ok: false, error: 'envio' }, { status: 502 });
 }

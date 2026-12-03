@@ -54,7 +54,7 @@ export default function AccesoPage() {
 
           <p className="mt-8">
             <Link href="/#diagnostico" className="text-sm font-semibold text-accent hover:underline">
-              ¿Aún no eres cliente? Solicita tu diagnóstico inicial{' '}
+              ¿Aún no eres cliente? Solicita tu diagnóstico gratuito{' '}
               <ArrowRight className="inline h-4 w-4 align-[-3px]" aria-hidden="true" />
             </Link>
           </p>

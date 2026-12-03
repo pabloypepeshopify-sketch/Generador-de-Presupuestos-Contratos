@@ -3,11 +3,13 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ClipboardCheck, MessageCircle } from 'lucide-react';
-import { site } from '@/lib/site.config';
+import { mensajes } from '@/content/home';
+import { site, whatsappHref } from '@/lib/site.config';
 
 /**
- * Accesos flotantes (sobre todo para móvil): diagnóstico + WhatsApp.
- * Se esconden al llegar al formulario para no taparlo.
+ * Accesos flotantes (abajo a la derecha):
+ *  - WhatsApp con el mensaje ya escrito: siempre a mano.
+ *  - Diagnóstico: aparece al bajar y se esconde al llegar al formulario.
  */
 export function FloatingCTA() {
   const [show, setShow] = useState(false);
@@ -24,36 +26,35 @@ export function FloatingCTA() {
   }, []);
 
   return (
-    <AnimatePresence>
-      {show && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8, y: 20 }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-5 right-4 z-[9995] flex flex-col items-end gap-3"
-        >
-          {site.whatsapp && (
-            <a
-              href={`https://wa.me/${site.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Escríbenos por WhatsApp"
-              className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105"
-            >
-              <MessageCircle className="h-6 w-6" />
-            </a>
-          )}
-          <a
+    <div className="fixed bottom-5 right-4 z-[9995] flex flex-col items-end gap-3">
+      <AnimatePresence>
+        {show && (
+          <motion.a
+            key="diagnostico"
+            initial={{ opacity: 0, scale: 0.8, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8, y: 20 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             href="/#diagnostico"
-            aria-label="Solicita tu diagnóstico inicial"
+            aria-label={mensajes.cta}
             className="flex items-center gap-2 rounded-full bg-white px-5 py-3.5 text-sm font-semibold text-[#06060B] shadow-glow transition-transform hover:scale-[1.03]"
           >
-            <ClipboardCheck className="h-5 w-5" />
-            <span className="hidden sm:inline">Diagnóstico</span>
-          </a>
-        </motion.div>
+            <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
+            <span className="hidden sm:inline">{mensajes.ctaCorto}</span>
+          </motion.a>
+        )}
+      </AnimatePresence>
+      {site.whatsapp && (
+        <a
+          href={whatsappHref()}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Escríbenos por WhatsApp al ${site.phone}`}
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105"
+        >
+          <MessageCircle className="h-6 w-6" aria-hidden="true" />
+        </a>
       )}
-    </AnimatePresence>
+    </div>
   );
 }

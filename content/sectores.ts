@@ -31,9 +31,9 @@ export const sectores: Sector[] = [
     icon: Calculator,
     pain: 'Papeles que llegan por todas partes, plazos que vigilar y las mismas preguntas cada trimestre.',
     examples: [
-      'Las facturas de los clientes se recogen, se clasifican y se pasan al sistema contable automáticamente.',
-      'Cada cliente recibe un aviso con lo que falta antes de cada vencimiento.',
-      'Las consultas habituales se contestan al momento y las complicadas llegan ordenadas a la persona adecuada.',
+      'Los clientes envían sus documentos por WhatsApp o correo y se recogen y ordenan solos en su carpeta.',
+      'La IA lee las facturas y extrae los datos para que nadie tenga que teclearlos.',
+      'Cada cliente recibe un aviso antes de cada plazo fiscal con los documentos que aún faltan.',
     ],
   },
   {
@@ -42,9 +42,9 @@ export const sectores: Sector[] = [
     icon: Stethoscope,
     pain: 'Una recepción que no da abasto entre llamadas, citas, cambios y cancelaciones.',
     examples: [
-      'Las citas y recordatorios se gestionan por WhatsApp sin saturar la recepción.',
-      'Los huecos que deja una cancelación se ofrecen a los pacientes que esperaban cita.',
-      'Los formularios y consentimientos se rellenan antes de la consulta y quedan en la ficha del paciente.',
+      'Los pacientes reciben el recordatorio de su cita por WhatsApp y pueden confirmarla o cambiarla.',
+      'Un asistente responde al momento las preguntas frecuentes: horarios, precios, preparación de pruebas.',
+      'La IA atiende las llamadas que la recepción no puede coger y toma nota de cada cita.',
     ],
   },
   {
@@ -53,9 +53,9 @@ export const sectores: Sector[] = [
     icon: Store,
     pain: 'Tienda física, web y redes a la vez, con el mismo equipo de siempre.',
     examples: [
-      'El stock de la tienda y el de la web se actualizan a la vez.',
-      'Los clientes habituales reciben novedades pensadas para lo que suelen comprar.',
-      'Las preguntas de siempre (horarios, envíos, disponibilidad) se responden solas a cualquier hora.',
+      'Las preguntas de WhatsApp e Instagram reciben respuesta automática a cualquier hora.',
+      'El stock se descuenta solo con cada venta y te avisa antes de quedarte sin producto.',
+      'Después de cada compra, el cliente recibe un enlace para dejar su reseña en Google.',
     ],
   },
   {
@@ -64,9 +64,9 @@ export const sectores: Sector[] = [
     icon: HardHat,
     pain: 'Presupuestos que se hacen de noche, obras repartidas y facturas que se cobran tarde.',
     examples: [
-      'Los presupuestos salen en minutos a partir de tus plantillas, con tus precios y tu imagen.',
-      'Cada obra tiene su parte diario con fotos desde el móvil, y la oficina lo ve al momento.',
-      'Las facturas pendientes se reclaman con recordatorios automáticos y educados.',
+      'Los presupuestos salen en minutos con tus precios, tus plantillas y tu imagen.',
+      'Cada cliente ve cómo va su obra, con fotos y avances, sin tener que llamarte.',
+      'Las horas del equipo y los materiales de cada obra quedan registrados desde el móvil.',
     ],
   },
   {
@@ -75,9 +75,9 @@ export const sectores: Sector[] = [
     icon: UtensilsCrossed,
     pain: 'Reservas por teléfono, web y redes, una carta que cambia y reseñas que importan.',
     examples: [
-      'Las reservas del teléfono, la web y las redes acaban en un único calendario.',
-      'La carta digital se actualiza en un minuto y los pedidos se pueden hacer desde la mesa.',
-      'Después de cada visita, los clientes contentos reciben un enlace para dejar su reseña.',
+      'La IA toma las reservas por teléfono y por la web, y todas acaban en un único calendario.',
+      'La carta digital se abre acercando el móvil a una tarjeta NFC en la mesa y se actualiza en un minuto.',
+      'Los clientes reciben un recordatorio de su reserva y, después, un enlace para dejar su reseña.',
     ],
   },
 ];

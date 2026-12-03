@@ -3,6 +3,7 @@
  * solicitud de diagnóstico y reserva de visita.
  */
 import { sectores } from '@/content/sectores';
+import { planes } from '@/config/planes';
 
 export const SECTOR_OPTIONS = [...sectores.map((s) => s.name), 'Otro'];
 
@@ -23,8 +24,15 @@ export type Diagnostico = {
   telefono: string;
   mejorar: string;
   adicional: string;
+  /** Plan que le interesa (si llega desde el botón de un plan) */
+  plan: string;
+  /** Casilla «Quiero el mes de prueba» */
+  mesPrueba: boolean;
   privacidad: boolean;
 };
+
+const PLANES_VALIDOS = planes.map((p) => p.name);
+const siNo = (v: unknown) => v === true || v === 'true' || v === 'on';
 
 export function limpiarDiagnostico(raw: Record<string, unknown>): Diagnostico {
   return {
@@ -35,8 +43,21 @@ export function limpiarDiagnostico(raw: Record<string, unknown>): Diagnostico {
     telefono: txt(raw.telefono, 30),
     mejorar: txt(raw.mejorar, 3000),
     adicional: txt(raw.adicional, 3000),
-    privacidad: raw.privacidad === true || raw.privacidad === 'true' || raw.privacidad === 'on',
+    plan: PLANES_VALIDOS.includes(txt(raw.plan, 40)) ? txt(raw.plan, 40) : '',
+    mesPrueba: siNo(raw.mesPrueba),
+    privacidad: siNo(raw.privacidad),
   };
+}
+
+/**
+ * Lo que se manda a n8n. El flujo de n8n solo reenvía los campos de siempre,
+ * así que el plan y el mes de prueba van también al principio de «adicional»
+ * para que lleguen en el correo sin tocar el flujo.
+ */
+export function diagnosticoParaCorreo(d: Diagnostico) {
+  const notas = [d.mesPrueba && 'QUIERE EL MES DE PRUEBA', d.plan && `Plan que le interesa: ${d.plan}`].filter(Boolean);
+  const adicional = notas.length ? [notas.join(' · '), d.adicional].filter(Boolean).join('\n\n') : d.adicional;
+  return { ...d, adicional };
 }
 
 export function validarDiagnostico(d: Diagnostico): Errors<Diagnostico> {

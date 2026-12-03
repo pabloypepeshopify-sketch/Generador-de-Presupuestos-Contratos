@@ -11,9 +11,10 @@ export const site = {
   // Lema de marca (sustituye a «Automatizamos. Inteligencia. Resultados.»)
   tagline: 'Tu socio tecnológico. Tu empresa, en constante evolución.',
   // Título corto para Google (title por defecto)
-  seoTitle: 'Socio tecnológico para pymes en Cádiz y Sevilla',
+  seoTitle: 'Consultora tecnológica para pymes en Sanlúcar, Cádiz y Sevilla',
+  // Unos 150 caracteres (lo que enseña Google)
   description:
-    'VISAX AI es el socio tecnológico de tu empresa: analizamos cómo trabaja tu negocio, detectamos qué mejorar y lo ponemos en marcha con inteligencia artificial, automatización y tecnología, mes a mes. Desde Sanlúcar de Barrameda, para toda la provincia de Cádiz y Sevilla.',
+    'Nos encargamos de toda la tecnología de tu pyme por una cuota mensual: IA, automatización, webs y software. Primer mes de prueba sin coste. Cádiz y Sevilla.',
 
   // URL pública (dominio propio conectado en Vercel)
   url: 'https://visaxai.es',
@@ -24,8 +25,9 @@ export const site = {
   // ── TITULAR (aviso legal y privacidad) ─────────────────────
   // VISAX es el nombre comercial; el titular legal es la persona dada de alta.
   legal: {
-    holder: 'Pablo Villegas Becerra',
-    nif: '49851130X',
+    holder: 'Manuel Villegas Rosa',
+    nif: '79252530G',
+    // TODO: confirmar el domicilio del titular (es el que había con el titular anterior)
     address: 'C/ Juan de Arratia, 5, 11540 Sanlúcar de Barrameda (Cádiz)',
   },
 
@@ -45,9 +47,21 @@ export const site = {
   },
 
   // ── FUNDADORES (sección "Quiénes somos") ───────────────────
+  // photo: ruta en /public (p. ej. '/equipo/pablo.jpg'). La sección «Quiénes somos»
+  // no se muestra hasta que los dos tengan foto real.
   founders: [
-    { name: 'Pepe Sánchez Ortiz', initials: 'PS', role: 'Cofundador' },
-    { name: 'Pablo Villegas Becerra', initials: 'PV', role: 'Cofundador' },
+    {
+      name: 'Pablo Villegas Becerra',
+      initials: 'PV',
+      role: 'Cofundador · Software, automatizaciones e IA para empresas',
+      photo: null as string | null,
+    },
+    {
+      name: 'Pepe Sánchez Ortiz',
+      initials: 'PS',
+      role: 'Cofundador · Soluciones digitales y NFC',
+      photo: null as string | null,
+    },
   ],
 
   // ── CONTACTO ────────────────────────────────────────────────
@@ -61,6 +75,8 @@ export const site = {
   callPhoneOwner: null as string | null,
   // Número de WhatsApp en formato internacional sin signos (déjalo vacío para ocultar el botón)
   whatsapp: '34656999241',
+  // Mensaje que aparece ya escrito al abrir WhatsApp desde la web
+  whatsappMensaje: 'Hola, quiero información sobre VISAX AI',
 
   // Horario de atención
   schedule: {
@@ -87,3 +103,6 @@ export const site = {
 } as const;
 
 export type SiteConfig = typeof site;
+
+/** Enlace a WhatsApp con el mensaje ya escrito */
+export const whatsappHref = () => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappMensaje)}`;

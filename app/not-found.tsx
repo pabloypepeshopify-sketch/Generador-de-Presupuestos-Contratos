@@ -23,7 +23,7 @@ export default function NotFound() {
             href="/#diagnostico"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-ink-line px-7 py-3.5 text-sm font-semibold text-ink-soft transition hover:text-ink"
           >
-            <ClipboardCheck className="h-4 w-4" aria-hidden="true" /> Solicitar diagnóstico
+            <ClipboardCheck className="h-4 w-4" aria-hidden="true" /> Solicita tu diagnóstico gratuito
           </Link>
         </div>
       </div>
