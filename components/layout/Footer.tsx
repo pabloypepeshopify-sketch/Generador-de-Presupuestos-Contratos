@@ -12,8 +12,18 @@ const legal = [
   { label: 'Cookies', href: '/cookies' },
 ];
 
+const REDES: Record<keyof typeof site.social, string> = {
+  instagram: 'Instagram',
+  linkedin: 'LinkedIn',
+  x: 'X',
+  youtube: 'YouTube',
+  tiktok: 'TikTok',
+};
+
 export function Footer() {
   const year = new Date().getFullYear();
+  // Redes: solo salen las que tienen enlace en site.config
+  const redes = (Object.keys(REDES) as Array<keyof typeof REDES>).filter((k) => site.social[k]);
 
   return (
     <footer className="relative overflow-hidden border-t border-ink-line pt-20">
@@ -26,9 +36,9 @@ export function Footer() {
         {/* Cierre */}
         <div className="flex flex-col items-start justify-between gap-8 pb-16 md:flex-row md:items-center">
           <p className="max-w-xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-            Tu socio tecnológico.
+            {mensajes.heroTitle}
             <br />
-            <span className="text-gradient">Tu empresa, en constante evolución.</span>
+            <span className="text-gradient">Empecemos por un diagnóstico gratuito.</span>
           </p>
           <Button href="/#diagnostico" variant="primary">
             {mensajes.cta}
@@ -39,9 +49,19 @@ export function Footer() {
           <div className="flex flex-col gap-5 sm:col-span-2 md:col-span-1">
             <Logo className="h-7" />
             <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
-              Analizamos, modernizamos y optimizamos empresas con inteligencia artificial y tecnología. Desde{' '}
-              {site.zona.base}, para toda la provincia de Cádiz y Sevilla.
+              {mensajes.queSomos} {mensajes.apoyo}
             </p>
+            {redes.length > 0 && (
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft" aria-label="Redes sociales">
+                {redes.map((k) => (
+                  <li key={k}>
+                    <a href={site.social[k]} target="_blank" rel="noopener noreferrer" className="transition hover:text-ink">
+                      {REDES[k]}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <nav aria-label="Pie de página">
@@ -101,7 +121,10 @@ export function Footer() {
               )}
               <li className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                {site.zona.base} (Cádiz)
+                <span>
+                  {site.zona.base} (Cádiz)
+                  <span className="block text-ink-faint">Trabajamos en las provincias de Cádiz y Sevilla</span>
+                </span>
               </li>
             </ul>
           </div>
@@ -116,9 +139,14 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-ink-line py-8 text-xs text-ink-faint md:flex-row">
-          <p>
-            © <span suppressHydrationWarning>{year}</span> {site.name} · {site.tagline}
-          </p>
+          <div className="flex flex-col items-center gap-1 text-center md:items-start md:text-left">
+            <p>
+              © <span suppressHydrationWarning>{year}</span> {site.name}
+            </p>
+            <p>
+              Titular: {site.legal.holder} · NIF {site.legal.nif} · {site.zona.base} (Cádiz)
+            </p>
+          </div>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             {legal.map((l) => (
               <Link key={l.href} href={l.href} className="transition hover:text-ink">

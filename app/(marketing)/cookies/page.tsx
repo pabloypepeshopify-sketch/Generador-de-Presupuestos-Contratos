@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function CookiesPage() {
   return (
-    <LegalPage title="Política de cookies" updated="noviembre de 2026">
+    <LegalPage title="Política de cookies" updated="diciembre de 2026">
       <Pending>TODO: confirmar · si algún día se añade analítica o publicidad, actualizar esta página y poner aviso de cookies</Pending>
       <section>
         <h2>1. ¿Usamos cookies?</h2>

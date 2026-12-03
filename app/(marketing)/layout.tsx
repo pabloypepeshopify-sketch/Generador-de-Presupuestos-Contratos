@@ -2,6 +2,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingCTA } from '@/components/layout/FloatingCTA';
 import { ScrollProgress } from '@/components/layout/ScrollProgress';
+import { CookieBanner } from '@/components/layout/CookieBanner';
 
 /** Web pública: cabecera, pie y botones flotantes. */
 export default function MarketingLayout({ children }: { children: React.ReactNode }) {
@@ -19,6 +20,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       <main id="contenido">{children}</main>
       <Footer />
       <FloatingCTA />
+      <CookieBanner />
     </>
   );
 }

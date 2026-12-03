@@ -15,7 +15,7 @@ export default function PrivacidadPage() {
   const { holder, nif, address } = site.legal;
   const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
   return (
-    <LegalPage title="Política de privacidad" updated="noviembre de 2026">
+    <LegalPage title="Política de privacidad" updated="diciembre de 2026">
       <Pending>TODO: confirmar · revisar los textos legales con vuestra asesoría</Pending>
       <section>
         <h2>1. Responsable del tratamiento</h2>
@@ -27,8 +27,9 @@ export default function PrivacidadPage() {
         <h2>2. Qué datos tratamos y para qué</h2>
         <ul>
           <li>
-            Solicitud de diagnóstico: nombre, empresa, sector, email, teléfono y lo que nos cuentes sobre tu empresa, para
-            contactarte, preparar el diagnóstico y, si lo pides, una propuesta.
+            Solicitud de diagnóstico gratuito: nombre, empresa, sector, email, teléfono, lo que nos cuentes sobre tu empresa
+            y, si lo indicas, el plan que te interesa y si quieres el mes de prueba. Los usamos para contactarte, preparar el
+            diagnóstico y, si lo pides, una propuesta.
           </li>
           <li>
             Reserva de una visita: nombre, empresa, email, teléfono, dirección, localidad, día y hora elegidos y tus

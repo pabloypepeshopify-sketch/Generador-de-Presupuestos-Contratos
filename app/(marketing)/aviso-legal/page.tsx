@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function AvisoLegalPage() {
   const { holder, nif, address } = site.legal;
   return (
-    <LegalPage title="Aviso legal" updated="noviembre de 2026">
+    <LegalPage title="Aviso legal" updated="diciembre de 2026">
       <Pending>TODO: confirmar · revisar los textos legales con vuestra asesoría</Pending>
       <section>
         <h2>1. Datos identificativos</h2>
@@ -30,10 +30,12 @@ export default function AvisoLegalPage() {
           </li>
           <li>Nombre comercial: {site.name}</li>
           <li>
-            Actividad: análisis, modernización y optimización de empresas mediante inteligencia artificial, automatización y
-            tecnología.
+            Actividad: consultoría tecnológica para pymes (automatización e inteligencia artificial, webs y software a medida,
+            sistemas conectados, seguimiento y mejora continua).
           </li>
+          <li>Zona de trabajo: provincias de Cádiz y Sevilla.</li>
         </ul>
+        <Pending>TODO: confirmar el domicilio del titular</Pending>
       </section>
       <section>
         <h2>2. Uso del sitio</h2>
