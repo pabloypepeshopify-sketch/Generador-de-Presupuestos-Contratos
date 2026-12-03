@@ -236,6 +236,9 @@ def carrera2(cues):  # como «carrera» pero con el orden de países que diga el
             for i, t in enumerate(np.arange(t0, t1, 0.5)): P.pon(t, acordeon([[57, 61, 64], [55, 59, 62]][i % 2], 0.48))
         elif k == 'es':
             for i, t in enumerate(np.arange(t0, t1, 0.125)): P.pon(t, guitarra([52, 56, 59, 64][i % 4], 0.12, 0.2)); P.pon(t, clap(), 0.25 if i % 2 else 0)
+        elif k == 'mx':
+            for i, t in enumerate(np.arange(t0, t1, 0.2)): P.pon(t, sum(guitarra(m, 0.18, 0.08) for m in [[55, 59, 62], [50, 54, 57], [55, 59, 62]][(i // 3) % 3]) if i % 3 else bajo([43, 38][(i // 6) % 2], 0.18, 600), 1.0)
+            for i, t in enumerate(np.arange(t0, t1, 0.4)): P.pon(t, 0.5 * np.tanh(3 * sum(sq(nota(m), int(0.35 * SR)) * env(int(0.35 * SR), 0.01, 0.3, 0.4, 0.05) for m in [[74, 71], [76, 72], [74, 71], [79, 74]][i % 4])) * 0.06)
         elif k == 'de':
             for i, t in enumerate(np.arange(t0, t1, 0.25)): P.pon(t, bajo([41, 36][(i // 2) % 2], 0.2, 500), 1.2) if i % 2 == 0 else P.pon(t, acordeon([[53, 57, 60], [52, 55, 60]][(i // 4) % 2], 0.2))
     src = P.x[int((ahora - 1.0) * SR):int(ahora * SR)].copy(); n = int(0.6 * SR); idx = np.cumsum(np.linspace(1.0, 0.05, n)).astype(int); idx = idx[idx < len(src)]; P.pon(ahora, 0.8 * src[idx])
