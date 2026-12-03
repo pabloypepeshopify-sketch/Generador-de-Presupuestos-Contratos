@@ -26,10 +26,11 @@ Requisitos: Node 18.17+.
 
 | Qué | Archivo |
 |---|---|
-| Teléfonos, email, zona, fundadores, lema, datos legales | `lib/site.config.ts` |
-| **Planes y precios** (`price: null` = «Precio a medida») | `config/plans.ts` |
-| Secciones ocultas (testimonios) y marcas «TODO: confirmar» | `config/flags.ts` |
-| Textos de la portada (mensajes clave, problema, capacidades, fases, por qué) | `content/home.ts` |
+| Teléfonos, email, WhatsApp, zona, fundadores (fotos), redes, datos legales | `lib/site.config.ts` |
+| **Planes, precios, lo que incluye cada uno y tabla comparativa** (una sola fuente) | `config/planes.ts` |
+| Secciones ocultas (testimonios, aviso de cookies) y marcas «TODO: confirmar» | `config/flags.ts` |
+| Logos de clientes y casos de éxito (ocultos: `mostrar: false`) | `content/confianza.ts` |
+| Textos de la portada (mensajes, 4 áreas, 4 pasos, compromisos, mes de prueba, tecnologías) | `content/home.ts` |
 | Sectores y ejemplos | `content/sectores.ts` |
 | Preguntas frecuentes (`a: null` + `pending` = sin respuesta confirmada) | `content/faq.ts` |
 | Colores, radios, sombras (design tokens) | `styles/tokens.css` |

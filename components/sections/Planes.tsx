@@ -25,7 +25,7 @@ function Tarjeta({ plan, i }: { plan: Plan; i: number }) {
       aria-labelledby={`plan-${plan.id}`}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0 }}
       transition={{ duration: 0.7, ease: EASE, delay: i * 0.1 }}
       className={cn(
         'relative flex w-[86%] shrink-0 snap-center flex-col rounded-card-lg p-6 sm:w-[62%] sm:p-8 lg:w-auto',
@@ -58,7 +58,7 @@ function Tarjeta({ plan, i }: { plan: Plan; i: number }) {
         href="/#diagnostico"
         onClick={() => pedirDiagnostico({ plan: plan.name })}
         variant={plan.recommended ? 'primary' : 'secondary'}
-        className="mt-6 w-full"
+        className="mt-6 w-full !px-4"
         ariaLabel={`${mensajes.cta} (plan ${plan.name})`}
       >
         {mensajes.cta}
@@ -136,18 +136,18 @@ function Comparativa() {
       <h3 className="text-center text-2xl tracking-tight sm:text-3xl">{T.tablaTitulo}</h3>
       <p className="mt-2 text-center text-sm text-ink-faint md:hidden">Desliza la tabla para ver los tres planes.</p>
       <div className="mt-8 overflow-x-auto rounded-card-lg border border-ink-line bg-bg-soft/60" tabIndex={0} role="region" aria-label={T.tablaTitulo}>
-        <table className="w-full min-w-[620px] border-collapse text-sm">
+        <table className="w-full min-w-[560px] table-fixed border-collapse text-sm">
           <caption className="sr-only">Qué incluye cada plan</caption>
           <thead>
             <tr className="border-b border-ink-line">
-              <th scope="col" className="sticky left-0 z-10 w-[34%] bg-bg-soft p-4 text-left font-semibold text-ink-soft">
+              <th scope="col" className="sticky left-0 z-10 w-[30%] bg-bg-soft p-3 text-left font-semibold text-ink-soft sm:p-4">
                 Qué incluye
               </th>
               {planes.map((p) => (
                 <th
                   key={p.id}
                   scope="col"
-                  className={cn('p-4 text-center align-bottom', p.recommended && 'bg-brand-blue/[0.08]')}
+                  className={cn('w-[23%] p-3 text-center align-bottom sm:p-4', p.recommended && 'bg-brand-blue/[0.08]')}
                 >
                   {p.recommended && (
                     <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.16em] text-accent">{T.recommended}</span>
@@ -160,13 +160,13 @@ function Comparativa() {
           <tbody>
             {comparativa.map((f, r) => (
               <tr key={f.label} className={cn('border-b border-ink-line last:border-0', r === 0 && 'text-base font-semibold')}>
-                <th scope="row" className="sticky left-0 z-10 bg-bg-soft p-4 text-left font-medium text-ink">
+                <th scope="row" className="sticky left-0 z-10 bg-bg-soft p-3 text-left font-medium text-ink sm:p-4">
                   {f.label}
                 </th>
                 {f.valores.map((v, c) => (
                   <td
                     key={c}
-                    className={cn('p-4 text-center text-ink-soft', planes[c].recommended && 'bg-brand-blue/[0.08] text-ink')}
+                    className={cn('p-3 text-center text-ink-soft sm:p-4', planes[c].recommended && 'bg-brand-blue/[0.08] text-ink')}
                   >
                     <ValorCelda v={v} />
                   </td>

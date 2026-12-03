@@ -4,6 +4,8 @@ import '@/styles/tokens.css';
 import './globals.css';
 import { site } from '@/lib/site.config';
 import { Motion } from '@/components/providers/Motion';
+import { planes } from '@/config/planes';
+import { areas } from '@/content/home';
 
 // Geist (OFL), servida desde el propio repo: sin depender de Google Fonts al compilar.
 const sans = localFont({
@@ -29,16 +31,15 @@ export const metadata: Metadata = {
   },
   description: site.description,
   keywords: [
-    'socio tecnológico',
-    'socio tecnológico para empresas',
-    'transformación digital pymes',
-    'inteligencia artificial para empresas',
-    'departamento tecnológico externo',
-    'automatización de procesos',
+    'consultora tecnológica para pymes',
     'consultoría tecnológica Cádiz',
-    'transformación digital Cádiz',
-    'inteligencia artificial Sanlúcar de Barrameda',
-    'tecnología para pymes Sevilla',
+    'consultoría tecnológica Sevilla',
+    'inteligencia artificial para empresas',
+    'automatización de procesos',
+    'software a medida',
+    'diseño web Sanlúcar de Barrameda',
+    'departamento tecnológico externo',
+    'transformación digital pymes',
     'VISAX AI',
   ],
   authors: [{ name: site.name }],
@@ -48,12 +49,12 @@ export const metadata: Metadata = {
     locale: 'es_ES',
     url: site.url,
     siteName: site.name,
-    title: `${site.name} · ${site.tagline}`,
+    title: `${site.name} · ${site.seoTitle}`,
     description: site.description,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${site.name} · ${site.tagline}`,
+    title: `${site.name} · ${site.seoTitle}`,
     description: site.description,
   },
   robots: {
@@ -84,10 +85,10 @@ const jsonLd = {
       telephone: site.phoneRaw,
       slogan: site.tagline,
       founder: site.founders.map((f) => ({ '@type': 'Person', name: f.name })),
-      sameAs: [site.nfcUrl],
+      sameAs: [site.nfcUrl, ...Object.values(site.social).filter(Boolean)],
     },
     {
-      '@type': 'ProfessionalService',
+      '@type': ['ProfessionalService', 'LocalBusiness'],
       '@id': `${site.url}/#negocio`,
       name: site.name,
       description: site.description,
@@ -111,7 +112,25 @@ const jsonLd = {
           closes: '19:00',
         },
       ],
-      knowsAbout: ['Inteligencia artificial', 'Automatización de procesos', 'Transformación digital', 'Desarrollo web', 'Software a medida'],
+      priceRange: `${planes[0].price} € – ${planes[planes.length - 1].price} € al mes`,
+      knowsAbout: areas.map((a) => a.title),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Planes de suscripción',
+        itemListElement: planes.map((p) => ({
+          '@type': 'Offer',
+          name: `Plan ${p.name}`,
+          description: p.forWho,
+          url: `${site.url}/#planes`,
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: p.price,
+            priceCurrency: 'EUR',
+            unitText: 'MONTH',
+            referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: 'MON' },
+          },
+        })),
+      },
     },
   ],
 };

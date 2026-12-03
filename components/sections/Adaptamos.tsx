@@ -33,12 +33,12 @@ export function Adaptamos() {
           size="md"
         />
 
-        <SpotlightGroup className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <SpotlightGroup className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {/* Zona */}
           <motion.article
             {...aparece(0)}
             id="zona"
-            className="spot relative flex flex-col overflow-hidden rounded-card-lg border border-ink-line bg-bg-soft/70 md:col-span-2 lg:row-span-2"
+            className="spot relative col-span-2 flex flex-col overflow-hidden rounded-card-lg border border-ink-line bg-bg-soft/70 lg:row-span-2"
           >
             <div className="relative h-72 sm:h-80 lg:h-auto lg:flex-1">
               <ZonaMap />
@@ -58,7 +58,7 @@ export function Adaptamos() {
           {alcance && (
             <motion.article
               {...aparece(1)}
-              className="spot ring-brand relative flex flex-col gap-5 overflow-hidden rounded-card-lg bg-[linear-gradient(135deg,rgba(51,198,244,0.1),rgba(124,92,255,0.12))] p-6 sm:p-7 md:col-span-2"
+              className="spot ring-brand relative flex flex-col gap-5 overflow-hidden rounded-card-lg bg-[linear-gradient(135deg,rgba(51,198,244,0.1),rgba(124,92,255,0.12))] col-span-2 p-6 sm:p-7"
             >
               <h3 className="text-xl leading-snug tracking-tight sm:text-2xl">Cuanto más completo es el plan, más procesos revisamos y mejoramos.</h3>
               <ul className="flex flex-col gap-3">
@@ -88,13 +88,13 @@ export function Adaptamos() {
             <motion.article
               key={r.title}
               {...aparece(i + 2)}
-              className="spot relative flex flex-col gap-4 overflow-hidden rounded-card-lg border border-ink-line bg-bg-soft/70 p-6"
+              className="spot relative flex flex-col gap-3 overflow-hidden rounded-card-lg border border-ink-line bg-bg-soft/70 p-4 sm:gap-4 sm:p-6"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-gradient-soft text-accent">
                 <r.icon className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <h3 className="text-lg leading-snug tracking-tight">{r.title}</h3>
+                <h3 className="text-base leading-snug tracking-tight sm:text-lg">{r.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{r.text}</p>
               </div>
             </motion.article>
