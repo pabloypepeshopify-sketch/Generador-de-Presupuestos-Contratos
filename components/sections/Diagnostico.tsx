@@ -5,9 +5,10 @@ import { site } from '@/lib/site.config';
 
 /** Contacto principal: solicitar el diagnóstico inicial (llega por correo vía n8n). */
 export function Diagnostico() {
+  // El segundo teléfono solo sale cuando se indica de quién es (site.callPhoneOwner)
   const telefonos = [
     { label: 'Llámanos', num: site.phone, raw: site.phoneRaw },
-    { label: 'O también al', num: site.callPhone, raw: site.callPhoneRaw },
+    ...(site.callPhoneOwner ? [{ label: site.callPhoneOwner, num: site.callPhone, raw: site.callPhoneRaw }] : []),
   ];
   return (
     <section id="diagnostico" aria-labelledby="diagnostico-title" className="section relative overflow-hidden">

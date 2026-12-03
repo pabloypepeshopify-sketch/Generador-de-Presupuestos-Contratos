@@ -135,10 +135,6 @@ export function DiagnosticoForm() {
               No hemos podido enviar tu solicitud. Vuelve a intentarlo o llámanos al{' '}
               <a href={`tel:${site.phoneRaw}`} className="whitespace-nowrap font-semibold underline">
                 {site.phone}
-              </a>{' '}
-              o al{' '}
-              <a href={`tel:${site.callPhoneRaw}`} className="whitespace-nowrap font-semibold underline">
-                {site.callPhone}
               </a>
               .
             </span>

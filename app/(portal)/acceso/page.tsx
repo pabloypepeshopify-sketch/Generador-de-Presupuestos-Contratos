@@ -45,12 +45,6 @@ export default function AccesoPage() {
               <Phone className="h-4 w-4" aria-hidden="true" /> {site.phone}
             </a>
             <a
-              href={`tel:${site.callPhoneRaw}`}
-              className="inline-flex items-center justify-center gap-2 rounded-full border border-ink-line px-6 py-3.5 text-sm font-semibold transition hover:border-ink-strong"
-            >
-              <Phone className="h-4 w-4" aria-hidden="true" /> {site.callPhone}
-            </a>
-            <a
               href={`mailto:${site.email}`}
               className="inline-flex items-center justify-center gap-2 rounded-full border border-ink-line px-6 py-3.5 text-sm font-semibold transition hover:border-ink-strong"
             >

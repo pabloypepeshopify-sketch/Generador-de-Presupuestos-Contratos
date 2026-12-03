@@ -1,21 +1,28 @@
 import {
-  BrainCircuit,
+  BadgeCheck,
+  Bot,
+  CalendarCheck,
+  ClipboardCheck,
   Clock,
+  Code2,
   Compass,
   FileClock,
+  FileText,
+  Gift,
   Handshake,
   Layers,
   LifeBuoy,
   MessageSquareText,
-  MonitorSmartphone,
+  Network,
   RefreshCw,
   Repeat,
   Route,
   Search,
+  ShieldCheck,
   Sparkles,
+  Unlock,
   Unplug,
   Wrench,
-  Workflow,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -24,16 +31,20 @@ import {
 export const mensajes = {
   heroTitle: 'Tu empresa puede funcionar mejor.',
   heroTitleAccent: 'Nosotros nos encargamos de conseguirlo.',
-  heroSubtitle:
-    'Analizamos, modernizamos y optimizamos empresas mediante inteligencia artificial y tecnología. Nos encargamos de identificar qué necesita tu negocio y llevarlo a cabo.',
+  queSomos:
+    'Consultora tecnológica para pymes. Nos encargamos de toda la tecnología de tu empresa por una cuota mensual.',
+  apoyo: 'Como tu asesoría, pero de tecnología.',
   sinSaber: 'No necesitas saber qué tecnología necesita tu empresa. Nosotros nos encargamos de encontrarla y aplicarla.',
-  ctaPrincipal: 'Solicita tu diagnóstico inicial',
-  ctaSecundario: 'Cómo trabajamos',
+  /** Botón principal único en toda la web */
+  cta: 'Solicita tu diagnóstico gratuito',
+  /** Versión corta del mismo botón (cabecera y botón flotante) */
+  ctaCorto: 'Diagnóstico gratuito',
+  ctaSecundario: 'Ver planes',
 } as const;
 
 export type Item = { icon: LucideIcon; title: string; text: string };
 
-/** El problema: el día a día del empresario */
+/** Problemas que resolvemos: el día a día del empresario */
 export const problemas: Item[] = [
   {
     icon: Repeat,
@@ -42,8 +53,8 @@ export const problemas: Item[] = [
   },
   {
     icon: Unplug,
-    title: 'Herramientas que no se hablan',
-    text: 'Correo, hojas de cálculo y programa de gestión por separado. La información se pierde por el camino.',
+    title: 'Programas que no se hablan',
+    text: 'Correo, agenda, facturación y hojas de cálculo por separado. La información se pierde por el camino.',
   },
   {
     icon: Compass,
@@ -57,91 +68,129 @@ export const problemas: Item[] = [
   },
 ];
 
-/** Qué hacemos: capacidades, no productos */
-export const capacidades: Item[] = [
+/**
+ * Las cuatro áreas. Estos nombres son los únicos que se usan en toda la web
+ * (portada, planes, menú, imagen para redes…).
+ */
+export const areas: Item[] = [
   {
-    icon: Workflow,
-    title: 'Procesos inteligentes',
-    text: 'Las tareas repetitivas pasan solas de un sitio a otro, sin copiar ni pegar.',
+    icon: Bot,
+    title: 'Automatización e IA',
+    text: 'Tareas que se hacen solas y asistentes que responden, ordenan y resumen.',
   },
   {
-    icon: BrainCircuit,
-    title: 'Inteligencia artificial',
-    text: 'La IA dentro de tu día a día: atender, ordenar, redactar y resumir.',
+    icon: Code2,
+    title: 'Webs y software a medida',
+    text: 'Tu web, herramientas internas y aplicaciones hechas para tu negocio.',
   },
   {
-    icon: MonitorSmartphone,
-    title: 'Modernización digital',
-    text: 'Webs, herramientas y sistemas al día y conectados entre sí.',
+    icon: Network,
+    title: 'Sistemas conectados',
+    text: 'Que tus programas (correo, agenda, facturación, CRM) se hablen entre sí.',
+  },
+  {
+    icon: RefreshCw,
+    title: 'Seguimiento y mejora continua',
+    text: 'Mantenimiento, seguridad, formación y nuevas mejoras cada mes.',
+  },
+];
+
+/** Cómo trabajamos: cuatro pasos, numerados del 1 al 4 */
+export const pasos: Item[] = [
+  {
+    icon: ClipboardCheck,
+    title: 'Diagnóstico gratuito',
+    text: 'Nos sentamos contigo (en tu negocio o por videollamada) y vemos cómo trabajáis.',
+  },
+  {
+    icon: FileText,
+    title: 'Plan de mejora',
+    text: 'Te entregamos por escrito qué vamos a mejorar y en qué orden.',
+  },
+  {
+    icon: Wrench,
+    title: 'Implantación',
+    text: 'Automatizamos, conectamos y desarrollamos lo que tu empresa necesita.',
   },
   {
     icon: RefreshCw,
     title: 'Mejora continua',
-    text: 'Cada mes revisamos, mantenemos y buscamos la siguiente mejora.',
+    text: 'Cada mes revisamos resultados y añadimos nuevas mejoras.',
   },
 ];
 
-/** Cómo trabajamos: paso 0 + cuatro fases */
-export const diagnostico = {
-  title: 'Diagnóstico inicial',
-  text: 'La puerta de entrada. Conocemos tu empresa, en tu negocio o por videollamada, y te contamos qué se puede mejorar y por dónde empezar.',
+/** Bloque «Nos adaptamos a cómo trabajáis» */
+export const adaptamos = {
+  title: 'Nos adaptamos a cómo trabajáis',
+  text: 'No te obligamos a cambiar tu forma de trabajar ni tus programas. Partimos de cómo trabajáis hoy, mejoramos lo que ya funciona y añadimos tecnología donde de verdad ahorra tiempo. Cuanto más completo es el plan, más procesos de tu empresa revisamos y mejoramos.',
 };
 
-export const fases: Item[] = [
-  {
-    icon: Search,
-    title: 'Analizamos',
-    text: 'Estudiamos cómo funciona tu empresa por dentro: procesos, herramientas, equipo y clientes.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Detectamos',
-    text: 'Encontramos dónde se pierde tiempo u oportunidades y decidimos qué conviene hacer primero.',
-  },
-  {
-    icon: Wrench,
-    title: 'Implementamos',
-    text: 'Ponemos en marcha las soluciones: automatización, IA, web o sistemas. Nos encargamos de todo.',
-  },
-  {
-    icon: RefreshCw,
-    title: 'Seguimos mejorando',
-    text: 'Mantenemos lo que funciona, lo revisamos y proponemos nuevas mejoras mes a mes.',
-  },
-];
-
-/** Por qué VISAX AI */
+/** Ventajas de trabajar con nosotros (apoyan el bloque anterior) */
 export const razones: Item[] = [
   {
     icon: MessageSquareText,
-    title: 'No necesitas conocimientos técnicos',
+    title: 'Sin conocimientos técnicos',
     text: 'Te hablamos claro. La parte técnica es cosa nuestra.',
   },
   {
     icon: Layers,
-    title: 'No tienes que buscar herramientas',
+    title: 'Sin buscar herramientas',
     text: 'Elegimos y conectamos lo que encaja contigo.',
   },
   {
     icon: Route,
-    title: 'Partimos de tus necesidades reales',
-    text: 'Primero tu negocio, después la tecnología. Nunca al revés.',
+    title: 'Primero tu negocio',
+    text: 'Después la tecnología. Nunca al revés.',
   },
   {
     icon: Sparkles,
-    title: 'Soluciones a medida',
+    title: 'Hecho a tu medida',
     text: 'Se adapta a tu empresa, no a una plantilla.',
   },
   {
     icon: Handshake,
-    title: 'Un único socio para todo',
-    text: 'Automatización, IA, web y sistemas con un solo equipo.',
+    title: 'Un único socio',
+    text: 'Automatización, IA, webs y sistemas con un solo equipo.',
   },
   {
     icon: LifeBuoy,
-    title: 'Mejora continua',
+    title: 'Siempre al día',
     text: 'No entregamos y desaparecemos: seguimos contigo mes a mes.',
   },
+];
+
+/** Compromisos visibles (cerca de los planes y del formulario) */
+export const compromisos: Item[] = [
+  { icon: Unlock, title: 'Sin permanencia', text: 'Te quedas porque te compensa, no porque te obligue un contrato.' },
+  { icon: ShieldCheck, title: 'Tus datos son tuyos y confidenciales', text: 'Solo accedemos a lo necesario para cada mejora.' },
+  { icon: Gift, title: 'Primer mes de prueba sin coste', text: 'Mejoras reales durante 30 días antes de pagar nada.' },
+  { icon: BadgeCheck, title: 'Trato directo con los fundadores', text: 'Hablas siempre con quien hace el trabajo.' },
+];
+
+/** Bloque del mes de prueba (después de los planes) */
+export const mesPrueba = {
+  title: 'Prueba VISAX un mes sin coste.',
+  text: 'Implantamos mejoras reales en tu empresa durante 30 días. Si te convence, sigues con tu plan. Si no, lo retiramos todo y no pagas nada.',
+  aviso: 'Plazas limitadas cada mes.',
+  cta: 'Quiero mi mes de prueba',
+};
+
+/**
+ * Tecnología con la que trabajamos. Solo nombres (sin logos de marcas) y sin
+ * dar a entender ninguna colaboración oficial.
+ */
+export const tecnologias = [
+  'Inteligencia artificial',
+  'Automatización',
+  'WhatsApp Business',
+  'Google Workspace',
+  'CRM',
+  'Webs',
+  'n8n',
+  'Make',
+  'Supabase',
+  'Vercel',
+  'GitHub',
 ];
 
 /** Portal de clientes (próximamente) */
@@ -151,6 +200,6 @@ export const portal = {
     { icon: LifeBuoy, title: 'Incidencias', text: 'Avísanos de un problema y sigue cómo se resuelve.' },
     { icon: FileClock, title: 'Historial de mejoras', text: 'Todo lo que hemos hecho en tu empresa, mes a mes.' },
     { icon: Search, title: 'Informes', text: 'Los informes de seguimiento, siempre a mano.' },
-    { icon: MessageSquareText, title: 'Solicitudes', text: 'Pide una mejora o una visita desde tu espacio.' },
+    { icon: CalendarCheck, title: 'Solicitudes', text: 'Pide una mejora o una visita desde tu espacio.' },
   ],
 };

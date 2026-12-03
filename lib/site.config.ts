@@ -54,9 +54,11 @@ export const site = {
   phone: '656 999 241',
   phoneRaw: '+34656999241', // formato para enlaces tel:
   email: 'contactovisaxai@gmail.com',
-  // Segundo teléfono (también se muestra en contacto)
-  callPhone: '622 293 436',
+  // Segundo teléfono. Solo se muestra cuando se indica de quién es (callPhoneOwner).
+  // TODO: confirmar a nombre de quién está para mostrarlo.
+  callPhone: '622 29 34 36',
   callPhoneRaw: '+34622293436',
+  callPhoneOwner: null as string | null,
   // Número de WhatsApp en formato internacional sin signos (déjalo vacío para ocultar el botón)
   whatsapp: '34656999241',
 

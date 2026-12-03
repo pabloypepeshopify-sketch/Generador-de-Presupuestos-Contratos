@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { CheckCircle2, Mail, Sheet, Sparkles } from 'lucide-react';
+import { CalendarDays, Mail, Receipt, Sparkles } from 'lucide-react';
 
 /* Mini visuales animados de cada capacidad. Decorativos (aria-hidden). */
 
@@ -9,9 +9,9 @@ import { CheckCircle2, Mail, Sheet, Sparkles } from 'lucide-react';
 export function FlowVisual() {
   const path = 'M60 60 C 130 10, 170 110, 240 60 S 350 10, 420 60';
   const nodes = [
-    { x: '12.5%', icon: Mail, label: 'Llega un correo' },
-    { x: '50%', icon: Sheet, label: 'Se registra' },
-    { x: '87.5%', icon: CheckCircle2, label: 'Se avisa' },
+    { x: '12.5%', icon: Mail, label: 'Correo' },
+    { x: '50%', icon: CalendarDays, label: 'Agenda' },
+    { x: '87.5%', icon: Receipt, label: 'Facturación' },
   ];
   return (
     <div className="relative h-full w-full" aria-hidden="true">
@@ -64,7 +64,7 @@ export function ChatVisual() {
   );
 }
 
-/** Modernización: web y móvil conectados. */
+/** Webs y software a medida: web y móvil. */
 export function DevicesVisual() {
   return (
     <div className="relative h-full w-full" aria-hidden="true">
@@ -98,7 +98,7 @@ export function DevicesVisual() {
   );
 }
 
-/** Mejora continua: una curva que se dibuja al entrar en pantalla. */
+/** Seguimiento y mejora continua: una curva que se dibuja al entrar en pantalla. */
 export function GrowthVisual() {
   const curva = 'M0 100 C 60 95, 90 80, 140 72 S 230 60, 280 42 S 380 20, 460 10';
   return (

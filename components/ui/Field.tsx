@@ -138,11 +138,16 @@ export function PrivacyCheck({ name = 'privacidad', checked, onChange, error }: 
 /** Campo trampa antispam: invisible para personas (y para lectores de pantalla). */
 export function Honeypot({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
-    <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-      <label>
-        No rellenes este campo
-        <input type="text" name="web" tabIndex={-1} autoComplete="off" value={value} onChange={(e) => onChange(e.target.value)} />
-      </label>
+    <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+      <input
+        type="text"
+        name="web"
+        aria-label="web"
+        tabIndex={-1}
+        autoComplete="off"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      />
     </div>
   );
 }

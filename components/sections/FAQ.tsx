@@ -37,10 +37,6 @@ export function FAQ() {
               ¿Otra duda? Llámanos al{' '}
               <a href={`tel:${site.phoneRaw}`} className="whitespace-nowrap text-ink underline-offset-4 hover:underline">
                 {site.phone}
-              </a>{' '}
-              o al{' '}
-              <a href={`tel:${site.callPhoneRaw}`} className="whitespace-nowrap text-ink underline-offset-4 hover:underline">
-                {site.callPhone}
               </a>
               .
             </>

@@ -2,26 +2,24 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { ArrowRight, ClipboardCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SpotlightGroup } from '@/components/ui/Spotlight';
 import { Button } from '@/components/ui/Button';
 import { ChatVisual, DevicesVisual, FlowVisual, GrowthVisual } from '@/components/visuals/Capacidades';
 import { PhaseRing } from '@/components/visuals/PhaseRing';
-import { capacidades, diagnostico, fases } from '@/content/home';
+import { areas, mensajes, pasos } from '@/content/home';
 import { cn } from '@/lib/utils';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-// Bento: visual y tamaño de cada capacidad (orden de content/home.ts)
+// Bento: visual y tamaño de cada área (mismo orden que content/home.ts)
 const BENTO = [
+  { visual: ChatVisual, span: 'lg:col-span-3' },
+  { visual: DevicesVisual, span: 'lg:col-span-3' },
   { visual: FlowVisual, span: 'lg:col-span-4' },
-  { visual: ChatVisual, span: 'lg:col-span-2' },
-  { visual: DevicesVisual, span: 'lg:col-span-2' },
-  { visual: GrowthVisual, span: 'lg:col-span-4' },
+  { visual: GrowthVisual, span: 'lg:col-span-2' },
 ];
-
-const PASOS = [{ ...diagnostico, icon: ClipboardCheck }, ...fases];
 
 /** Qué hacemos (bento animado) y cómo trabajamos (método guiado por el scroll), juntos. */
 export function Metodo() {
@@ -63,7 +61,7 @@ export function Metodo() {
         </div>
 
         <SpotlightGroup className="mt-12 grid gap-4 lg:grid-cols-6">
-          {capacidades.map((c, i) => {
+          {areas.map((c, i) => {
             const B = BENTO[i];
             return (
               <motion.article
@@ -97,7 +95,7 @@ export function Metodo() {
             eyebrow="Cómo trabajamos"
             title="Un método claro."
             accent="Una mejora que no se detiene."
-            intro="Empezamos conociendo tu empresa y, a partir de ahí, trabajamos en un ciclo que se repite cada mes."
+            intro="Cuatro pasos claros. El último se repite cada mes, para que tu empresa no se quede atrás."
             size="md"
           />
 
@@ -116,7 +114,7 @@ export function Metodo() {
                 className="absolute bottom-6 left-[23px] top-6 w-px origin-top bg-gradient-to-b from-brand-cyan via-brand-blue to-brand-violet lg:left-[27px]"
                 aria-hidden="true"
               />
-              {PASOS.map((p, i) => {
+              {pasos.map((p, i) => {
                 const on = activo === i;
                 return (
                   <li key={p.title} data-paso={i} className="relative flex gap-5 lg:min-h-[42vh] lg:items-center">
@@ -130,13 +128,13 @@ export function Metodo() {
                     </span>
                     <div className={cn('pb-2 transition-opacity duration-500 lg:opacity-40', on && 'lg:opacity-100')}>
                       <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-                        {i === 0 ? 'Paso 0 · La puerta de entrada' : `Fase ${i}`}
+                        Paso {i + 1}
                       </p>
                       <h3 className="mt-1.5 text-2xl tracking-tight sm:text-3xl">{p.title}</h3>
                       <p className="mt-2 max-w-md leading-relaxed text-ink-soft">{p.text}</p>
                       {i === 0 && (
                         <Button href="/#diagnostico" variant="secondary" size="sm" className="mt-5">
-                          Solicitar el diagnóstico <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                          {mensajes.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                         </Button>
                       )}
                     </div>

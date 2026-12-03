@@ -8,6 +8,7 @@ import { Logo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
 import { site } from '@/lib/site.config';
 import { nav } from '@/lib/nav';
+import { mensajes } from '@/content/home';
 import { cn } from '@/lib/utils';
 
 
@@ -63,13 +64,13 @@ export function Header() {
                 href="/acceso"
                 className="hidden items-center gap-2 whitespace-nowrap rounded-full border border-ink-line px-4 py-2.5 text-sm font-medium text-ink-soft transition hover:border-ink-strong hover:text-ink md:inline-flex"
               >
-                <LogIn className="h-4 w-4" />
-                <span className="lg:hidden xl:inline">Acceso clientes</span>
-                <span className="hidden lg:inline xl:hidden">Acceso</span>
+                <LogIn className="h-4 w-4" aria-hidden="true" />
+                {/* Un solo texto: en pantallas medianas queda solo el icono (el texto sigue para lectores) */}
+                <span className="lg:sr-only xl:not-sr-only">Acceso clientes</span>
               </Link>
               <div className="hidden sm:block">
                 <Button href="/#diagnostico" variant="primary" size="sm" className="whitespace-nowrap">
-                  Diagnóstico
+                  {mensajes.ctaCorto}
                 </Button>
               </div>
               <button
@@ -126,7 +127,7 @@ export function Header() {
             </nav>
             <div className="container-x mb-10 mt-8 flex flex-col gap-3">
               <Button href="/#diagnostico" variant="primary" className="w-full" onClick={() => setOpen(false)}>
-                Solicita tu diagnóstico inicial
+                {mensajes.cta}
               </Button>
               <Link
                 href="/acceso"
@@ -139,9 +140,11 @@ export function Header() {
                 <a href={`tel:${site.phoneRaw}`} className="flex items-center gap-3">
                   <Phone className="h-5 w-5 text-accent" /> {site.phone}
                 </a>
-                <a href={`tel:${site.callPhoneRaw}`} className="flex items-center gap-3">
-                  <Phone className="h-5 w-5 text-accent" /> {site.callPhone}
-                </a>
+                {site.callPhoneOwner && (
+                  <a href={`tel:${site.callPhoneRaw}`} className="flex items-center gap-3">
+                    <Phone className="h-5 w-5 text-accent" /> {site.callPhone} · {site.callPhoneOwner}
+                  </a>
+                )}
                 <a href="/#visita" onClick={() => setOpen(false)} className="flex items-center gap-3">
                   <CalendarDays className="h-5 w-5 text-accent" /> Reservar una visita
                 </a>

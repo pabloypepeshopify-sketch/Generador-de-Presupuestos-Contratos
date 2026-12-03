@@ -1,5 +1,4 @@
-import Link from 'next/link';
-import { ArrowRight, Clock3 } from 'lucide-react';
+import { Clock3 } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { TiltOnScroll } from '@/components/ui/TiltOnScroll';
 import { portal } from '@/content/home';
@@ -31,9 +30,6 @@ export function PortalPreview() {
               </li>
             ))}
           </ul>
-          <Link href="/acceso" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline">
-            Ver acceso clientes <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
         </div>
 
         {/* Maqueta (decorativa). Sin datos: solo la estructura del futuro panel. */}

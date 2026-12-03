@@ -2,15 +2,17 @@
 
 import { useEffect, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { BrainCircuit, MonitorSmartphone, RefreshCw, Workflow } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
+import { areas } from '@/content/home';
 
-const CHIPS = [
-  { icon: Workflow, label: 'Procesos', pos: 'left-[2%] top-[22%]', delay: '0s' },
-  { icon: BrainCircuit, label: 'Inteligencia artificial', pos: 'right-[0%] top-[12%]', delay: '1.2s' },
-  { icon: MonitorSmartphone, label: 'Webs y sistemas', pos: 'left-[6%] bottom-[14%]', delay: '2.1s' },
-  { icon: RefreshCw, label: 'Mejora continua', pos: 'right-[4%] bottom-[22%]', delay: '0.6s' },
+// Las cuatro áreas alrededor del orbe (mismos nombres que en toda la web)
+const POS = [
+  { pos: 'left-0 top-[16%]', delay: '0s' },
+  { pos: 'right-0 top-[6%]', delay: '1.2s' },
+  { pos: 'left-[2%] bottom-[10%]', delay: '2.1s' },
+  { pos: 'right-0 bottom-[20%]', delay: '0.6s' },
 ];
+const CHIPS = areas.map((a, i) => ({ icon: a.icon, label: a.title, ...POS[i] }));
 
 /**
  * Orbe del hero: anillos en 3D, partículas en órbita y el isotipo en el centro.
@@ -67,7 +69,7 @@ export function HeroOrb() {
 
       {/* Etiquetas flotantes */}
       {CHIPS.map((c) => (
-        <div key={c.label} className={`absolute ${c.pos}`}>
+        <div key={c.label} className={`absolute hidden sm:block ${c.pos}`}>
           <div
             className="float-y flex items-center gap-2 rounded-full border border-white/10 bg-bg-raise/70 py-1.5 pl-1.5 pr-3.5 text-[clamp(0.68rem,1.4vw,0.85rem)] font-medium shadow-card backdrop-blur-md"
             style={{ '--delay': c.delay } as React.CSSProperties}

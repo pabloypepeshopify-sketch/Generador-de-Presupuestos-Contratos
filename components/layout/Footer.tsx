@@ -74,11 +74,13 @@ export function Footer() {
                   <Phone className="h-4 w-4 text-accent" aria-hidden="true" /> {site.phone}
                 </a>
               </li>
-              <li>
-                <a href={`tel:${site.callPhoneRaw}`} className="flex items-center gap-2 transition hover:text-ink">
-                  <Phone className="h-4 w-4 text-accent" aria-hidden="true" /> {site.callPhone}
-                </a>
-              </li>
+              {site.callPhoneOwner && (
+                <li>
+                  <a href={`tel:${site.callPhoneRaw}`} className="flex items-center gap-2 transition hover:text-ink">
+                    <Phone className="h-4 w-4 text-accent" aria-hidden="true" /> {site.callPhone} · {site.callPhoneOwner}
+                  </a>
+                </li>
+              )}
               <li>
                 <a href={`mailto:${site.email}`} className="flex items-center gap-2 break-all transition hover:text-ink">
                   <Mail className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" /> {site.email}
@@ -129,6 +131,7 @@ export function Footer() {
               className="inline-flex items-center gap-1 transition hover:text-ink"
             >
               VISAX NFC <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              <span className="ml-1 text-ink-faint">· Nuestra línea de tarjetas y cartas digitales NFC</span>
             </a>
           </div>
         </div>

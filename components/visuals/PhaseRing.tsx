@@ -1,8 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { ClipboardCheck } from 'lucide-react';
-import { fases } from '@/content/home';
+import { pasos } from '@/content/home';
 import { cn } from '@/lib/utils';
 
 // Posición de cada fase en la órbita (en %, lienzo cuadrado).
@@ -16,12 +15,12 @@ const R = 41; // radio en % del lienzo
 const CIRC = 2 * Math.PI * R;
 
 /**
- * Anillo del método: el paso activo (0 = diagnóstico, 1-4 = fases) se ilumina
- * y el arco de progreso avanza. Lo controla el scroll desde Metodo.
+ * Anillo del método: el paso activo (del 1 al 4) se ilumina y el arco de
+ * progreso avanza. Lo controla el scroll desde Metodo.
  */
 export function PhaseRing({ active }: { active: number }) {
-  const progreso = Math.max(0, active) / fases.length;
-  const paso = active === 0 ? { title: 'Diagnóstico inicial', icon: ClipboardCheck } : fases[active - 1];
+  const progreso = (active + 1) / pasos.length;
+  const paso = pasos[active] ?? pasos[0];
 
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[460px]" aria-hidden="true">
@@ -60,7 +59,7 @@ export function PhaseRing({ active }: { active: number }) {
             transition={{ duration: 0.35 }}
             className="flex flex-col items-center gap-2 px-4"
           >
-            <span className="font-mono text-xs text-accent">{active === 0 ? 'Paso 0' : `Fase ${active}`}</span>
+            <span className="font-mono text-xs text-accent">Paso {active + 1}</span>
             <paso.icon className="h-8 w-8 text-white" />
             <span className="text-lg font-semibold leading-tight">{paso.title}</span>
           </motion.div>
@@ -68,9 +67,9 @@ export function PhaseRing({ active }: { active: number }) {
       </div>
 
       {/* Nodos */}
-      {fases.map((f, i) => {
-        const on = active === i + 1;
-        const hecho = active > i + 1;
+      {pasos.map((f, i) => {
+        const on = active === i;
+        const hecho = active > i;
         return (
           <div key={f.title} className="absolute -translate-x-1/2 -translate-y-1/2" style={POS[i]}>
             <span
