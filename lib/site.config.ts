@@ -77,6 +77,12 @@ export const site = {
   // Mensaje que aparece ya escrito al abrir WhatsApp desde la web
   whatsappMensaje: 'Hola, quiero información sobre VISAX AI',
 
+  // ── ANALÍTICA ───────────────────────────────────────────────
+  // Contenedor de Google Tag Manager (Google Analytics se configura dentro).
+  // Solo se carga en visaxai.es y después de que la persona acepte las cookies.
+  // Déjalo vacío para quitar la analítica y el aviso de cookies.
+  gtmId: 'GTM-MVFN4M5P',
+
   // Horario de atención
   schedule: {
     weekdays: 'Lunes a Viernes',

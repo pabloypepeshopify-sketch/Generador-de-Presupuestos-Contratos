@@ -4,6 +4,8 @@ import '@/styles/tokens.css';
 import './globals.css';
 import { site } from '@/lib/site.config';
 import { Motion } from '@/components/providers/Motion';
+import { Analitica } from '@/components/layout/Analitica';
+import { analiticaActiva } from '@/lib/analitica';
 import { planes } from '@/config/planes';
 import { areas } from '@/content/home';
 
@@ -150,6 +152,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <Motion>{children}</Motion>
+        {/* Google Tag Manager / Analytics: solo en visaxai.es y con consentimiento previo */}
+        {analiticaActiva() && <Analitica gtmId={site.gtmId} />}
       </body>
     </html>
   );

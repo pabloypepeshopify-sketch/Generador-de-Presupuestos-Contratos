@@ -36,12 +36,16 @@ export default function PrivacidadPage() {
             comentarios, para apuntar la visita en nuestro calendario y llamarte para confirmarla.
           </li>
           <li>Consultas por WhatsApp, email o teléfono: los datos que nos envíes, para atenderte.</li>
+          <li>
+            Analítica de la web (solo si aceptas las cookies de analítica): datos estadísticos de navegación, como páginas
+            vistas, tipo de dispositivo y ubicación aproximada, para saber cómo se usa la web y mejorarla.
+          </li>
         </ul>
       </section>
       <section>
         <h2>3. Base legal</h2>
         <p>
-          Tu consentimiento al enviarnos el formulario o reservar una visita, y la aplicación de medidas precontractuales a
+          Tu consentimiento al enviarnos el formulario, reservar una visita o aceptar las cookies de analítica, y la aplicación de medidas precontractuales a
           tu petición. Si contratas un servicio, la ejecución del contrato y el cumplimiento de obligaciones legales, como la
           facturación.
         </p>
@@ -50,8 +54,8 @@ export default function PrivacidadPage() {
         <h2>4. Destinatarios</h2>
         <p>
           No vendemos ni cedemos tus datos. Los tratan, como encargados y solo para prestarnos su servicio: n8n (plataforma
-          de automatización que recibe el formulario y las reservas), Google (correo electrónico y calendario) y Vercel
-          (alojamiento de la web). Algunos pueden tratar datos fuera del Espacio Económico Europeo con las garantías que
+          de automatización que recibe el formulario y las reservas), Google (correo electrónico, calendario y, si aceptas
+          las cookies, Google Analytics) y Vercel (alojamiento de la web). Algunos pueden tratar datos fuera del Espacio Económico Europeo con las garantías que
           exige el RGPD (cláusulas contractuales tipo o Marco de Privacidad de Datos UE-EE. UU.).
         </p>
       </section>
@@ -74,8 +78,8 @@ export default function PrivacidadPage() {
       <section>
         <h2>7. Cookies</h2>
         <p>
-          Esta web no usa cookies de publicidad ni de analítica. Tienes el detalle en la <Link href="/cookies">política de
-          cookies</Link>.
+          Solo usamos cookies de analítica (Google Analytics) si las aceptas, y nunca de publicidad. Tienes el detalle y la
+          opción de cambiar tu elección en la <Link href="/cookies">política de cookies</Link>.
         </p>
       </section>
     </LegalPage>

@@ -28,7 +28,8 @@ Requisitos: Node 18.17+.
 |---|---|
 | Teléfonos, email, WhatsApp, zona, fundadores (fotos), redes, datos legales | `lib/site.config.ts` |
 | **Planes, precios, lo que incluye cada uno y tabla comparativa** (una sola fuente) | `config/planes.ts` |
-| Secciones ocultas (testimonios, aviso de cookies) y marcas «TODO: confirmar» | `config/flags.ts` |
+| Secciones ocultas (testimonios) y marcas «TODO: confirmar» | `config/flags.ts` |
+| Analítica: contenedor de Google Tag Manager (`gtmId`). Solo en visaxai.es y tras aceptar cookies | `lib/site.config.ts` · `components/layout/Analitica.tsx` |
 | Logos de clientes y casos de éxito (ocultos: `mostrar: false`) | `content/confianza.ts` |
 | Textos de la portada (mensajes, 4 áreas, 4 pasos, compromisos, mes de prueba, tecnologías) | `content/home.ts` |
 | Sectores y ejemplos | `content/sectores.ts` |

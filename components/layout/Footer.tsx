@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/Button';
 import { mensajes } from '@/content/home';
 import { nav } from '@/lib/nav';
 import { site, whatsappHref } from '@/lib/site.config';
+import { analiticaActiva } from '@/lib/analitica';
+import { BotonCookies } from '@/components/layout/BotonCookies';
 
 const legal = [
   { label: 'Aviso legal', href: '/aviso-legal' },
@@ -162,6 +164,7 @@ export function Footer() {
                 {l.label}
               </Link>
             ))}
+            {analiticaActiva() && <BotonCookies className="transition hover:text-ink" />}
             <a
               href={site.nfcUrl}
               target="_blank"
