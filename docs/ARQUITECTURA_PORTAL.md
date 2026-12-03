@@ -62,7 +62,7 @@ Todas las tablas llevan `id uuid`, `creado_en` y `actualizado_en`. Las que perte
 
 - **empresas**: `nombre`, `cif`, `sector`, `direccion`, `localidad`, `telefono`, `email`, `notas_internas`, `stripe_customer_id`.
 - **perfiles** (uno por usuario de `auth.users`): `id` (= `auth.users.id`), `empresa_id` (null para admins), `nombre`, `email`, `telefono`, `rol` (`client` | `admin`), `activo`.
-- **planes**: `codigo` (`esencial` | `crecimiento` | `integral`), `nombre`, `precio_mensual` (null = a medida), `cuota_alta` (null = consultar), `activo`, `stripe_price_id`. Es el equivalente en base de datos de `config/planes.ts`; cuando exista, la web puede leer de aquí.
+- **planes**: `codigo` (`esencial` | `profesional` | `premium`), `nombre`, `precio_mensual` (null = a medida), `cuota_alta` (null = consultar), `activo`, `stripe_price_id`. Es el equivalente en base de datos de `config/planes.ts`; cuando exista, la web puede leer de aquí.
 - **suscripciones**: `empresa_id`, `plan_id`, `estado` (`prueba` | `activa` | `pausada` | `impagada` | `cancelada`), `inicio`, `fin`, `proxima_renovacion`, `stripe_subscription_id`, `precio_pactado` (si se negocia).
 
 ### Trabajo y seguimiento

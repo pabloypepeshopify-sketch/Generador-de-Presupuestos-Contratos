@@ -34,7 +34,7 @@ import {
 const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 export const formatEuros = (n: number) => eur.format(n);
 
-export type PlanId = 'esencial' | 'crecimiento' | 'integral';
+export type PlanId = 'esencial' | 'profesional' | 'premium';
 
 type Linea = string | { t: string; top: true };
 const top = (t: string): Linea => ({ t, top: true });
@@ -50,12 +50,12 @@ export type Plan = {
   price: number;
   /** Texto bajo el precio: el coste por día */
   perDay: string;
-  /** Para quién es */
-  forWho: string;
   /** Los precios son sin IVA */
   priceNote: string | null;
   /** Plan destacado con la etiqueta «Recomendado» */
   recommended?: boolean;
+  /** Acabado especial (nombre en degradado, borde de marca y joya) */
+  premium?: boolean;
   /** Frase que abre la lista en los planes superiores */
   inherits?: string;
   categories: Categoria[];
@@ -67,7 +67,6 @@ export const planes: Plan[] = [
     name: 'Esencial',
     price: 290,
     perDay: 'menos de 10 € al día',
-    forWho: 'Tu primer paso hacia una empresa digital.',
     priceNote: '+ IVA',
     categories: [
       {
@@ -117,11 +116,10 @@ export const planes: Plan[] = [
     ],
   },
   {
-    id: 'crecimiento',
-    name: 'Crecimiento',
+    id: 'profesional',
+    name: 'Profesional',
     price: 590,
     perDay: 'menos de 20 € al día',
-    forWho: 'Moderniza tu empresa por completo, con software hecho para ti.',
     priceNote: '+ IVA',
     recommended: true,
     inherits: 'Todo lo del plan Esencial, y además:',
@@ -184,13 +182,13 @@ export const planes: Plan[] = [
     ],
   },
   {
-    id: 'integral',
-    name: 'Integral',
+    id: 'premium',
+    name: 'Premium',
     price: 890,
     perDay: 'menos de 30 € al día',
-    forWho: 'Tu departamento tecnológico externo. Nos encargamos de todo.',
     priceNote: '+ IVA',
-    inherits: 'Todo lo del plan Crecimiento, y además:',
+    premium: true,
+    inherits: 'Todo lo del plan Profesional, y además:',
     categories: [
       {
         icon: Compass,

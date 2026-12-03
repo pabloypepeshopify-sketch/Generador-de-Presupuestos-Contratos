@@ -8,7 +8,7 @@ import { planes, formatEuros } from '@/config/planes';
  */
 export type Faq = { q: string; a: string | null; pending?: string };
 
-const [esencial, crecimiento, integral] = planes;
+const [esencial, profesional, premium] = planes;
 
 export const faqs: Faq[] = [
   {
@@ -29,7 +29,7 @@ export const faqs: Faq[] = [
   },
   {
     q: '¿Cuánto cuesta?',
-    a: `El plan ${esencial.name} cuesta ${formatEuros(esencial.price)} al mes, el ${crecimiento.name} ${formatEuros(crecimiento.price)} y el ${integral.name} ${formatEuros(integral.price)}. Los precios no incluyen el IVA. Las cantidades de cada plan se concretan en el diagnóstico según el tamaño de tu empresa. Durante el lanzamiento, el alta no tiene coste.`,
+    a: `El plan ${esencial.name} cuesta ${formatEuros(esencial.price)} al mes, el ${profesional.name} ${formatEuros(profesional.price)} y el ${premium.name} ${formatEuros(premium.price)}. Los precios no incluyen el IVA. Las cantidades de cada plan se concretan en el diagnóstico según el tamaño de tu empresa. Durante el lanzamiento, el alta no tiene coste.`,
   },
   {
     q: '¿En qué se diferencian los planes?',

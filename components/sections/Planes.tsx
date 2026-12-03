@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, ChevronDown, Minus } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, Gem, Minus } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Button } from '@/components/ui/Button';
 import { Compromisos } from '@/components/sections/Compromisos';
@@ -31,7 +31,9 @@ function Tarjeta({ plan, i }: { plan: Plan; i: number }) {
         'relative flex w-[86%] shrink-0 snap-center flex-col rounded-card-lg p-6 sm:w-[62%] sm:p-8 lg:w-auto',
         plan.recommended
           ? 'ring-spin bg-[linear-gradient(180deg,rgba(63,125,251,0.14),rgba(17,17,27,0.92)_35%)] shadow-[0_30px_100px_-30px_rgba(124,92,255,0.55)] lg:-mt-5 lg:px-9 lg:pb-10 lg:pt-12'
-          : 'border border-ink-line bg-bg-soft/80',
+          : plan.premium
+            ? 'ring-brand bg-[linear-gradient(160deg,rgba(124,92,255,0.16),rgba(11,11,19,0.96)_45%)] shadow-[0_30px_90px_-40px_rgba(139,92,246,0.6)]'
+            : 'border border-ink-line bg-bg-soft/80',
       )}
     >
       {plan.recommended && (
@@ -40,12 +42,15 @@ function Tarjeta({ plan, i }: { plan: Plan; i: number }) {
         </span>
       )}
 
-      <h3 id={`plan-${plan.id}`} className={cn('tracking-tightest', plan.recommended ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl')}>
-        {plan.name}
+      <h3
+        id={`plan-${plan.id}`}
+        className={cn('flex items-center gap-2.5 tracking-tightest', plan.recommended ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl')}
+      >
+        <span className={cn(plan.premium && 'text-gradient')}>{plan.name}</span>
+        {plan.premium && <Gem className="h-6 w-6 text-brand-violet" aria-hidden="true" />}
       </h3>
-      <p className="mt-2 min-h-[3em] text-[15px] leading-snug text-ink-soft">{plan.forWho}</p>
 
-      <div className="mt-5">
+      <div className="mt-6">
         <p className="flex items-baseline gap-1.5">
           <span className={cn('font-semibold tracking-tightest', plan.recommended ? 'text-6xl' : 'text-5xl')}>{formatEuros(plan.price)}</span>
           <span className="text-base text-ink-soft">
@@ -59,7 +64,7 @@ function Tarjeta({ plan, i }: { plan: Plan; i: number }) {
         href="/#diagnostico"
         onClick={() => pedirDiagnostico({ plan: plan.name })}
         variant={plan.recommended ? 'primary' : 'secondary'}
-        className="mt-6 w-full !px-4"
+        className="mt-6 w-full whitespace-nowrap !px-3"
         ariaLabel={`${mensajes.cta} (plan ${plan.name})`}
       >
         {mensajes.cta}
@@ -153,7 +158,7 @@ function Comparativa() {
                   {p.recommended && (
                     <span className="mb-1 block font-mono text-[10px] uppercase tracking-[0.16em] text-accent">{T.recommended}</span>
                   )}
-                  <span className="text-base font-semibold text-ink">{p.name}</span>
+                  <span className={cn('text-base font-semibold', p.premium ? 'text-gradient' : 'text-ink')}>{p.name}</span>
                 </th>
               ))}
             </tr>

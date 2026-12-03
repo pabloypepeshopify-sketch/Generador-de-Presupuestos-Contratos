@@ -129,7 +129,6 @@ const jsonLd = {
         itemListElement: planes.map((p) => ({
           '@type': 'Offer',
           name: `Plan ${p.name}`,
-          description: p.forWho,
           url: `${site.url}/#planes`,
           priceSpecification: {
             '@type': 'UnitPriceSpecification',
