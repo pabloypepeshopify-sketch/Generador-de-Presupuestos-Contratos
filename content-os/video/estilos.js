@@ -214,6 +214,9 @@ const ESTILOS = {
   // comopide: gestos por país; subtítulos con clave amarilla
   comopide: { post: { brillo: 0.15, desenfoqueBrillo: 10, filtro: 'saturate(1.22) contrast(1.08)' },
     subs: { tam: 68, fuente: tam => `900 ${tam}px Inter, sans-serif`, pill: ['#ffd34d', '#ffb020'], texto: '#ffffff', textoClave: '#111111', sombra: 'rgba(0,0,0,0.9)', radio: 18, y: 1440 } },
+  // misterio: noir de bar; subtítulos (Dani d blanco, abuelo a crema)
+  misterio: { post: { brillo: 0.14, desenfoqueBrillo: 10, filtro: 'saturate(1.12) contrast(1.1)' },
+    subs: { tam: 68, fuente: tam => `900 ${tam}px Inter, sans-serif`, pill: ['#ffd34d', '#ffb020'], texto: '#ffffff', textoClave: '#111111', sombra: 'rgba(0,0,0,0.9)', radio: 18, y: 1440, voces: { d: '#ffffff', a: '#ffe0a8' } } },
   nocheIso: { post: { brillo: 0.4, desenfoqueBrillo: 16, filtro: 'saturate(1.25) contrast(1.08)' } },
   maquetaDoble: {
     aplicar(scene, mundo, saltar, renderer) {

@@ -382,6 +382,23 @@ def pov(cues):  # «POV: camarero un sábado»: bossa de bar que se acelera y de
     f = D - 0.6; P.pon(f, sum(guitarra(m + 12, 1.0, 0.1) for m in [57, 61, 64, 69]))
     return P.x
 
+def misterio(cues):  # «el señor de la mesa 7»: caos de bar → noir con contrabajo en pizzicato y escobillas → «bonk» en cada teoría → silencio y subida en el descubrimiento → jazz cálido
+    D = cues['fin'] + 0.5; P = Pista(D); inv, rev, prueba = cues['inv'], cues['rev'], cues['prueba']
+    for i, t in enumerate(np.arange(0, inv, 0.2)): P.pon(t, hat(), 0.4); P.pon(t, bajo([45, 45, 52, 50][(i // 2) % 4], 0.18, 700), 0.5) if i % 2 == 0 else None
+    walk = [45, 48, 50, 51, 52, 55, 53, 50, 45, 47, 48, 52, 50, 48, 47, 44]
+    for i, t in enumerate(np.arange(inv, rev - 0.1, 0.32)):
+        P.pon(t, pluck(walk[i % 16] - 12, 0.28, 900), 2.2)
+        n = int(0.12 * SR); P.pon(t + 0.16, 0.05 * lp(rng.standard_normal(n), 3000) * env(n, 0.01, 0.1), 0.8)
+        if i % 4 == 0: P.pon(t, pad([57, 60, 64], 1.2, 1100, 0.2), 0.25)
+    for t0 in cues['bonks']: P.pon(t0, tom(70), 1.2); P.pon(t0 + 0.08, tom(55), 1.0)
+    P.pon(rev - 0.1, pad([45, 51, 57], prueba - rev + 0.1, 900, 0.5), 0.8); P.pon(prueba - 1.0, riser(1.0, 0.25))
+    acordes = [[57, 60, 64, 67], [62, 65, 69, 72], [55, 59, 62, 65], [60, 64, 67, 71]]
+    for i, t in enumerate(np.arange(prueba, D - 0.6, 0.3)):
+        k = (i // 4) % 4; P.pon(t, bajo([45, 50, 43, 48][k], 0.28, 800), 0.8); P.pon(t + (0.06 if i % 2 else 0), hat(), 0.3)
+        if i % 4 in (0, 2): P.pon(t, sum(guitarra(m + 12, 0.28, 0.06) for m in acordes[k]))
+    f = D - 0.6; P.pon(f, sum(guitarra(m + 12, 1.0, 0.08) for m in [57, 61, 64, 69]))
+    return P.x
+
 def guarda(x, dst):
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.9; d = int(0.011 * SR); L = x; R = np.concatenate([np.zeros(d), x[:-d]]) * 0.92 + x * 0.08
     pcm = (np.stack([L, R], 1) * 32767).astype(np.int16); tmp = dst + '.wav'
@@ -392,4 +409,4 @@ if __name__ == '__main__':
     tema, dst = sys.argv[1], sys.argv[2]
     if tema == 'thriller': guarda(thriller(), dst)
     else:
-        import json; q = json.loads(sys.argv[3]); guarda({'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov}.get(tema, intenso)(q), dst)
+        import json; q = json.loads(sys.argv[3]); guarda({'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio}.get(tema, intenso)(q), dst)
