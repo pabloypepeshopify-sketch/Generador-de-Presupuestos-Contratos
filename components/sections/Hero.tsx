@@ -48,10 +48,10 @@ export function Hero() {
           </p>
 
           <div style={delay(0.36)} className="hero-in mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <Button href="/#diagnostico" variant="primary">
+            <Button href="/contacto" variant="primary">
               {mensajes.cta}
             </Button>
-            <Button href="/#planes" variant="secondary">
+            <Button href="/planes" variant="secondary">
               {mensajes.ctaSecundario}
             </Button>
           </div>

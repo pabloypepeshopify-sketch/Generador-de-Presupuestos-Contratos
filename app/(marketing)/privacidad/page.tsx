@@ -28,7 +28,7 @@ export default function PrivacidadPage() {
         <ul>
           <li>
             Solicitud de diagnóstico gratuito: nombre, empresa, sector, email, teléfono, lo que nos cuentes sobre tu empresa
-            y, si lo indicas, el plan que te interesa y si quieres el mes de prueba. Los usamos para contactarte, preparar el
+            y, si lo indicas, el plan o producto que te interesa y si quieres el mes de prueba. Los usamos para contactarte, preparar el
             diagnóstico y, si lo pides, una propuesta.
           </li>
           <li>

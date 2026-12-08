@@ -39,6 +39,7 @@ export function SectionHeading({
   size = 'lg',
   className,
   id,
+  as: Titulo = 'h2',
 }: {
   eyebrow?: string;
   title: string;
@@ -50,6 +51,8 @@ export function SectionHeading({
   className?: string;
   /** id del titular, para aria-labelledby de la sección */
   id?: string;
+  /** h1 cuando es el titular principal de la página */
+  as?: 'h1' | 'h2';
 }) {
   const offset = title.split(' ').length;
   return (
@@ -68,7 +71,7 @@ export function SectionHeading({
           <span className="eyebrow">{eyebrow}</span>
         </motion.div>
       )}
-      <h2
+      <Titulo
         id={id}
         className={cn(
           'max-w-4xl leading-[1.02] tracking-tightest',
@@ -82,7 +85,7 @@ export function SectionHeading({
             <Words text={accent} className="text-shimmer" start={offset} />
           </>
         )}
-      </h2>
+      </Titulo>
       {intro && (
         <motion.p
           variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE, delay: 0.25 } } }}

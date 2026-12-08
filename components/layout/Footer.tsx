@@ -3,7 +3,7 @@ import { ArrowUpRight, Instagram, Mail, MapPin, MessageCircle, Phone } from 'luc
 import { Logo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
 import { mensajes } from '@/content/home';
-import { nav } from '@/lib/nav';
+import { nav, rutas } from '@/lib/nav';
 import { site, whatsappHref } from '@/lib/site.config';
 import { analiticaActiva } from '@/lib/analitica';
 import { BotonCookies } from '@/components/layout/BotonCookies';
@@ -44,7 +44,7 @@ export function Footer() {
             <br />
             <span className="text-gradient">Empecemos por un diagnóstico gratuito.</span>
           </p>
-          <Button href="/#diagnostico" variant="primary">
+          <Button href="/contacto" variant="primary">
             {mensajes.cta}
           </Button>
         </div>
@@ -78,18 +78,13 @@ export function Footer() {
           <nav aria-label="Pie de página">
             <p className="eyebrow mb-5">La web</p>
             <ul className="flex flex-col gap-3 text-sm text-ink-soft">
-              {nav.map((n) => (
+              {[...nav, { label: 'Contacto', href: rutas.contacto }, { label: 'Reservar una visita', href: rutas.visita }].map((n) => (
                 <li key={n.href}>
-                  <a href={n.href} className="transition hover:text-ink">
+                  <Link href={n.href} className="transition hover:text-ink">
                     {n.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
-              <li>
-                <a href="/#visita" className="transition hover:text-ink">
-                  Reservar una visita
-                </a>
-              </li>
               <li>
                 <Link href="/acceso" className="transition hover:text-ink">
                   Acceso clientes

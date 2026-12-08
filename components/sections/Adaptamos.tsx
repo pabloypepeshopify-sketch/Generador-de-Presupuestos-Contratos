@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { CalendarDays, MapPin } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -48,9 +49,9 @@ export function Adaptamos() {
                 <MapPin className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                 Desde {site.zona.base}, en toda la provincia de Cádiz y Sevilla
               </p>
-              <a href="/#visita" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline">
+              <Link href="/contacto#visita" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline">
                 <CalendarDays className="h-4 w-4" aria-hidden="true" /> Vamos a tu negocio: reserva una visita
-              </a>
+              </Link>
             </div>
           </motion.article>
 

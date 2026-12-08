@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Gift } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { mesPrueba } from '@/content/home';
-import { pedirDiagnostico } from '@/lib/intencion';
+import { hrefContacto } from '@/lib/nav';
 
 /** Mes de prueba sin coste (va justo después de los planes). El botón marca la casilla en el formulario. */
 export function MesPrueba() {
@@ -35,7 +35,7 @@ export function MesPrueba() {
                 <p className="mt-3 inline-flex rounded-full border border-ink-strong px-3 py-1 text-xs font-medium text-ink">{mesPrueba.aviso}</p>
               </div>
             </div>
-            <Button href="/#diagnostico" onClick={() => pedirDiagnostico({ mesPrueba: true })} variant="primary" className="shrink-0">
+            <Button href={hrefContacto({ prueba: true })} variant="primary" className="shrink-0">
               {mesPrueba.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>

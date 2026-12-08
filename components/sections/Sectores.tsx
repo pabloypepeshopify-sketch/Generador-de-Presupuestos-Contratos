@@ -14,7 +14,7 @@ const DURACION = 7000; // ms que se muestra cada sector cuando avanza solo
  * Problemas que resolvemos, por sector. Pestañas accesibles (flechas, Inicio, Fin)
  * que avanzan solas como «historias» hasta que la persona toca una.
  */
-export function Sectores() {
+export function Sectores({ principal = false }: { principal?: boolean }) {
   const [activo, setActivo] = useState(0);
   const [auto, setAuto] = useState(true);
   const [pausa, setPausa] = useState(false);
@@ -60,6 +60,7 @@ export function Sectores() {
       />
       <div className="container-x">
         <SectionHeading
+          as={principal ? 'h1' : 'h2'}
           id="sectores-title"
           eyebrow="Sectores"
           title="Seguro que alguno"

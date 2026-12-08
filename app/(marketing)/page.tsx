@@ -2,18 +2,13 @@ import type { Metadata } from 'next';
 import { site } from '@/lib/site.config';
 import { Hero } from '@/components/sections/Hero';
 import { Problema } from '@/components/sections/Problema';
-import { Metodo } from '@/components/sections/Metodo';
-import { Adaptamos } from '@/components/sections/Adaptamos';
-import { Planes } from '@/components/sections/Planes';
+import { Areas } from '@/components/sections/Areas';
 import { MesPrueba } from '@/components/sections/MesPrueba';
-import { Sectores } from '@/components/sections/Sectores';
+import { MarketplaceDestacado } from '@/components/sections/MarketplaceDestacado';
 import { QuienesSomos } from '@/components/sections/QuienesSomos';
 import { Confianza } from '@/components/sections/Confianza';
 import { Testimonios } from '@/components/sections/Testimonios';
-import { PortalPreview } from '@/components/sections/PortalPreview';
-import { FAQ } from '@/components/sections/FAQ';
-import { Diagnostico } from '@/components/sections/Diagnostico';
-import { Visita } from '@/components/sections/Visita';
+import { RedirigirAnclas } from '@/components/layout/RedirigirAnclas';
 
 const titulo = `${site.name} · ${site.seoTitle}`;
 
@@ -33,27 +28,21 @@ export const metadata: Metadata = {
 };
 
 /**
- * Orden de la portada: titular y qué somos → problemas → 4 áreas y cómo trabajamos →
- * nos adaptamos → planes → mes de prueba → sectores → quiénes somos (y bloques de
- * confianza, ocultos hasta tener datos) → preguntas → contacto.
+ * Portada: solo lo esencial. Cada apartado (planes, sectores, preguntas…) tiene
+ * su propia página y se llega desde el menú.
  */
 export default function HomePage() {
   return (
     <>
+      <RedirigirAnclas />
       <Hero />
       <Problema />
-      <Metodo />
-      <Adaptamos />
-      <Planes />
+      <Areas enlace />
       <MesPrueba />
-      <Sectores />
+      <MarketplaceDestacado />
       <QuienesSomos />
       <Confianza />
       <Testimonios />
-      <PortalPreview />
-      <FAQ />
-      <Diagnostico />
-      <Visita />
     </>
   );
 }

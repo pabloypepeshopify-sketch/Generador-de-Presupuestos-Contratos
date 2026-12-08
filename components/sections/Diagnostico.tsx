@@ -5,7 +5,7 @@ import { Compromisos } from '@/components/sections/Compromisos';
 import { site, whatsappHref } from '@/lib/site.config';
 
 /** Contacto principal: solicitar el diagnóstico gratuito (llega por correo vía n8n). */
-export function Diagnostico() {
+export function Diagnostico({ principal = false }: { principal?: boolean }) {
   // El segundo teléfono solo sale cuando se indica de quién es (site.callPhoneOwner)
   const telefonos = [
     { label: 'Llámanos', num: site.phone, raw: site.phoneRaw },
@@ -20,6 +20,7 @@ export function Diagnostico() {
       <div className="container-x grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
         <div>
           <SectionHeading
+            as={principal ? 'h1' : 'h2'}
             id="diagnostico-title"
             eyebrow="Empecemos"
             title="Solicita tu"
@@ -68,7 +69,7 @@ export function Diagnostico() {
           </div>
 
           <a
-            href="/#visita"
+            href="/contacto#visita"
             className="mt-3 flex items-center gap-3 rounded-card border border-dashed border-ink-strong p-4 text-sm text-ink-soft transition hover:text-ink"
           >
             <CalendarDays className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />

@@ -20,7 +20,7 @@ export default function NotFound() {
             <Home className="h-4 w-4" aria-hidden="true" /> Volver al inicio
           </Link>
           <Link
-            href="/#diagnostico"
+            href="/contacto"
             className="inline-flex items-center justify-center gap-2 rounded-full border border-ink-line px-7 py-3.5 text-sm font-semibold text-ink-soft transition hover:text-ink"
           >
             <ClipboardCheck className="h-4 w-4" aria-hidden="true" /> Solicita tu diagnóstico gratuito

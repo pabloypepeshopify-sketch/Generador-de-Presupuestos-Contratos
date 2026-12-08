@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Compromisos } from '@/components/sections/Compromisos';
 import { comparativa, esTop, formatEuros, planes, planesTextos as T, textoLinea, type Celda, type Plan } from '@/config/planes';
 import { mensajes } from '@/content/home';
-import { pedirDiagnostico } from '@/lib/intencion';
+import { hrefContacto, rutas } from '@/lib/nav';
 import { cn } from '@/lib/utils';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -61,8 +61,7 @@ function Tarjeta({ plan, i }: { plan: Plan; i: number }) {
       </div>
 
       <Button
-        href="/#diagnostico"
-        onClick={() => pedirDiagnostico({ plan: plan.name })}
+        href={hrefContacto({ plan: plan.name })}
         variant={plan.recommended ? 'primary' : 'secondary'}
         className="mt-6 w-full whitespace-nowrap !px-3"
         ariaLabel={`${mensajes.cta} (plan ${plan.name})`}
@@ -197,7 +196,7 @@ function Comparativa() {
 }
 
 /** Planes: tarjetas y tabla salen de config/planes.ts. */
-export function Planes() {
+export function Planes({ principal = false }: { principal?: boolean }) {
   const carril = useRef<HTMLDivElement>(null);
   const [activo, setActivo] = useState(INICIAL);
 
@@ -238,7 +237,7 @@ export function Planes() {
         aria-hidden="true"
       />
       <div className="container-x">
-        <SectionHeading id="planes-title" eyebrow="Planes" align="center" title={T.title} accent={T.accent} intro={T.subtitle} />
+        <SectionHeading as={principal ? 'h1' : 'h2'} id="planes-title" eyebrow="Planes" align="center" title={T.title} accent={T.accent} intro={T.subtitle} />
 
         {/* Móvil y tableta: carril horizontal · Escritorio: tres columnas */}
         <div
@@ -271,7 +270,7 @@ export function Planes() {
         <Comparativa />
 
         <div className="mt-10 flex justify-center">
-          <Button href="/#diagnostico" variant="primary">
+          <Button href={rutas.contacto} variant="primary">
             {mensajes.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Button>
         </div>

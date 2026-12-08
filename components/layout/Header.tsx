@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LogIn, Menu, X, Phone, CalendarDays } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
 import { site } from '@/lib/site.config';
-import { nav } from '@/lib/nav';
+import { nav, rutas } from '@/lib/nav';
 import { mensajes } from '@/content/home';
 import { cn } from '@/lib/utils';
 
@@ -16,6 +17,8 @@ import { cn } from '@/lib/utils';
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const activa = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -23,6 +26,8 @@ export function Header() {
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
@@ -46,36 +51,46 @@ export function Header() {
               <Logo className="h-6 md:h-7" />
             </Link>
 
-            <nav aria-label="Principal" className="hidden items-center gap-6 lg:flex xl:gap-8">
+            <nav aria-label="Principal" className="hidden items-center gap-5 xl:flex 2xl:gap-8">
               {nav.map((item) => (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
-                  className="group relative whitespace-nowrap text-sm font-medium text-ink-soft transition-colors hover:text-ink"
+                  aria-current={activa(item.href) ? 'page' : undefined}
+                  className={cn(
+                    'group relative whitespace-nowrap text-sm font-medium transition-colors hover:text-ink',
+                    activa(item.href) ? 'text-ink' : 'text-ink-soft',
+                  )}
                 >
                   {item.label}
-                  <span className="absolute -bottom-1 left-0 h-px w-0 bg-gradient-to-r from-brand-cyan to-brand-violet transition-all duration-300 group-hover:w-full" />
-                </a>
+                  <span
+                    className={cn(
+                      'absolute -bottom-1 left-0 h-px bg-gradient-to-r from-brand-cyan to-brand-violet transition-all duration-300 group-hover:w-full',
+                      activa(item.href) ? 'w-full' : 'w-0',
+                    )}
+                  />
+                </Link>
               ))}
             </nav>
 
             <div className="flex items-center gap-2">
               <Link
                 href="/acceso"
+                title="Acceso clientes"
                 className="hidden items-center gap-2 whitespace-nowrap rounded-full border border-ink-line px-4 py-2.5 text-sm font-medium text-ink-soft transition hover:border-ink-strong hover:text-ink md:inline-flex"
               >
                 <LogIn className="h-4 w-4" aria-hidden="true" />
                 {/* Un solo texto: en pantallas medianas queda solo el icono (el texto sigue para lectores) */}
-                <span className="lg:sr-only xl:not-sr-only">Acceso clientes</span>
+                <span className="xl:sr-only">Acceso clientes</span>
               </Link>
               <div className="hidden sm:block">
-                <Button href="/#diagnostico" variant="primary" size="sm" className="whitespace-nowrap">
+                <Button href="/contacto" variant="primary" size="sm" className="whitespace-nowrap">
                   {mensajes.ctaCorto}
                 </Button>
               </div>
               <button
                 onClick={() => setOpen(true)}
-                className="flex h-11 w-11 items-center justify-center rounded-full text-ink lg:hidden"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-ink xl:hidden"
                 aria-label="Abrir menú"
                 aria-expanded={open}
                 aria-controls="menu-movil"
@@ -98,7 +113,7 @@ export function Header() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] overflow-y-auto bg-bg lg:hidden"
+            className="fixed inset-0 z-[9999] overflow-y-auto bg-bg xl:hidden"
           >
             <div className="container-x flex items-center justify-between py-5">
               <Logo className="h-6" />
@@ -111,22 +126,29 @@ export function Header() {
               </button>
             </div>
             <nav aria-label="Menú móvil" className="container-x mt-2 flex flex-col">
-              {[...nav, { label: 'Reservar una visita', href: '/#visita' }].map((item, i) => (
-                <motion.a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  initial={{ opacity: 0, x: -24 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.06 * i }}
-                  className="border-b border-ink-line py-4 text-2xl font-semibold tracking-tight"
-                >
-                  {item.label}
-                </motion.a>
-              ))}
+              {[{ label: 'Inicio', href: rutas.inicio }, ...nav, { label: 'Contacto', href: rutas.contacto }, { label: 'Reservar una visita', href: rutas.visita }].map(
+                (item, i) => (
+                  <motion.div
+                    key={item.href}
+                    initial={{ opacity: 0, x: -24 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.05 * i }}
+                    className="border-b border-ink-line"
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      aria-current={pathname === item.href ? 'page' : undefined}
+                      className={cn('block py-4 text-2xl font-semibold tracking-tight', pathname === item.href && 'text-gradient')}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.div>
+                ),
+              )}
             </nav>
             <div className="container-x mb-10 mt-8 flex flex-col gap-3">
-              <Button href="/#diagnostico" variant="primary" className="w-full" onClick={() => setOpen(false)}>
+              <Button href="/contacto" variant="primary" className="w-full" onClick={() => setOpen(false)}>
                 {mensajes.cta}
               </Button>
               <Link
@@ -145,7 +167,7 @@ export function Header() {
                     <Phone className="h-5 w-5 text-accent" /> {site.callPhone} · {site.callPhoneOwner}
                   </a>
                 )}
-                <a href="/#visita" onClick={() => setOpen(false)} className="flex items-center gap-3">
+                <a href="/contacto#visita" onClick={() => setOpen(false)} className="flex items-center gap-3">
                   <CalendarDays className="h-5 w-5 text-accent" /> Reservar una visita
                 </a>
               </div>

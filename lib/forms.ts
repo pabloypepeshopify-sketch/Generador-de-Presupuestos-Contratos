@@ -4,6 +4,7 @@
  */
 import { sectores } from '@/content/sectores';
 import { planes } from '@/config/planes';
+import { productos } from '@/content/marketplace';
 
 export const SECTOR_OPTIONS = [...sectores.map((s) => s.name), 'Otro'];
 
@@ -26,12 +27,15 @@ export type Diagnostico = {
   adicional: string;
   /** Plan que le interesa (si llega desde el botón de un plan) */
   plan: string;
+  /** Producto del marketplace que le interesa */
+  producto: string;
   /** Casilla «Quiero el mes de prueba» */
   mesPrueba: boolean;
   privacidad: boolean;
 };
 
 const PLANES_VALIDOS = planes.map((p) => p.name);
+const PRODUCTOS_VALIDOS = productos.map((p) => p.nombre);
 const siNo = (v: unknown) => v === true || v === 'true' || v === 'on';
 
 export function limpiarDiagnostico(raw: Record<string, unknown>): Diagnostico {
@@ -44,6 +48,7 @@ export function limpiarDiagnostico(raw: Record<string, unknown>): Diagnostico {
     mejorar: txt(raw.mejorar, 3000),
     adicional: txt(raw.adicional, 3000),
     plan: PLANES_VALIDOS.includes(txt(raw.plan, 40)) ? txt(raw.plan, 40) : '',
+    producto: PRODUCTOS_VALIDOS.includes(txt(raw.producto, 80)) ? txt(raw.producto, 80) : '',
     mesPrueba: siNo(raw.mesPrueba),
     privacidad: siNo(raw.privacidad),
   };
@@ -51,11 +56,15 @@ export function limpiarDiagnostico(raw: Record<string, unknown>): Diagnostico {
 
 /**
  * Lo que se manda a n8n. El flujo de n8n solo reenvía los campos de siempre,
- * así que el plan y el mes de prueba van también al principio de «adicional»
+ * así que el plan, el producto y el mes de prueba van también al principio de «adicional»
  * para que lleguen en el correo sin tocar el flujo.
  */
 export function diagnosticoParaCorreo(d: Diagnostico) {
-  const notas = [d.mesPrueba && 'QUIERE EL MES DE PRUEBA', d.plan && `Plan que le interesa: ${d.plan}`].filter(Boolean);
+  const notas = [
+    d.mesPrueba && 'QUIERE EL MES DE PRUEBA',
+    d.plan && `Plan que le interesa: ${d.plan}`,
+    d.producto && `Producto que le interesa: ${d.producto}`,
+  ].filter(Boolean);
   const adicional = notas.length ? [notas.join(' · '), d.adicional].filter(Boolean).join('\n\n') : d.adicional;
   return { ...d, adicional };
 }

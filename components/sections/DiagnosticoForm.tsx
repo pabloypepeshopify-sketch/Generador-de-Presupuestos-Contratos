@@ -1,13 +1,15 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Suspense, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertCircle, ArrowRight, Check, Gift, Loader2, X } from 'lucide-react';
 import { Honeypot, PrivacyCheck, SelectField, TextArea, TextField } from '@/components/ui/Field';
 import { SECTOR_OPTIONS, limpiarDiagnostico, validarDiagnostico, type Diagnostico, type Errors } from '@/lib/forms';
 import { site } from '@/lib/site.config';
 import { mensajes } from '@/content/home';
-import { EVENTO_DIAGNOSTICO, type Intencion } from '@/lib/intencion';
+import { planes } from '@/config/planes';
+import { productos } from '@/content/marketplace';
 
 const VACIO: Diagnostico = {
   nombre: '',
@@ -18,9 +20,28 @@ const VACIO: Diagnostico = {
   mejorar: '',
   adicional: '',
   plan: '',
+  producto: '',
   mesPrueba: false,
   privacidad: false,
 };
+
+type Intencion = { plan?: string; producto?: string; mesPrueba?: boolean };
+
+/**
+ * Lee de la URL lo que viene marcado desde otros apartados
+ * (/contacto?plan=Profesional · ?prueba=1 · ?producto=software-inmobiliaria).
+ * Va aparte y dentro de <Suspense> para que el formulario se pinte en el servidor.
+ */
+function LeerIntencion({ onIntencion }: { onIntencion: (i: Intencion) => void }) {
+  const params = useSearchParams();
+  useEffect(() => {
+    const plan = planes.find((p) => p.name.toLowerCase() === (params.get('plan') ?? '').toLowerCase())?.name;
+    const producto = productos.find((p) => p.slug === params.get('producto'))?.nombre;
+    const mesPrueba = params.get('prueba') === '1';
+    if (plan || producto || mesPrueba) onIntencion({ plan, producto, mesPrueba });
+  }, [params, onIntencion]);
+  return null;
+}
 
 /** Formulario del diagnóstico gratuito. Envía a /api/diagnostico (que lo pasa a n8n → Gmail). */
 export function DiagnosticoForm() {
@@ -35,16 +56,15 @@ export function DiagnosticoForm() {
     pintado.current = Date.now();
   }, []);
 
-  // Botones de los planes y del mes de prueba: dejan el formulario ya marcado
-  useEffect(() => {
-    const recibir = (e: Event) => {
-      const { plan, mesPrueba } = (e as CustomEvent<Intencion>).detail ?? {};
-      setEstado((s) => (s === 'ok' ? 'idle' : s));
-      setD((prev) => ({ ...prev, ...(plan ? { plan } : {}), ...(mesPrueba ? { mesPrueba: true } : {}) }));
-    };
-    window.addEventListener(EVENTO_DIAGNOSTICO, recibir);
-    return () => window.removeEventListener(EVENTO_DIAGNOSTICO, recibir);
-  }, []);
+  // Lo que llega marcado desde los planes, el mes de prueba o el marketplace
+  const [intencion] = useState(() => (i: Intencion) =>
+    setD((prev) => ({
+      ...prev,
+      ...(i.plan ? { plan: i.plan } : {}),
+      ...(i.producto ? { producto: i.producto } : {}),
+      ...(i.mesPrueba ? { mesPrueba: true } : {}),
+    })),
+  );
 
   const set = <K extends keyof Diagnostico>(k: K, v: Diagnostico[K]) => {
     setD((prev) => ({ ...prev, [k]: v }));
@@ -114,20 +134,35 @@ export function DiagnosticoForm() {
       </h3>
       <Honeypot value={trampa} onChange={setTrampa} />
 
-      {d.plan && (
-        <p className="flex items-center justify-between gap-3 rounded-xl border border-brand-blue/40 bg-brand-blue/10 px-4 py-2.5 text-sm">
-          <span>
-            Plan que te interesa: <strong className="font-semibold">{d.plan}</strong>
-          </span>
-          <button
-            type="button"
-            onClick={() => set('plan', '')}
-            aria-label="Quitar el plan elegido"
-            className="flex h-7 w-7 items-center justify-center rounded-full text-ink-soft transition hover:bg-white/10 hover:text-ink"
-          >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </p>
+      <Suspense fallback={null}>
+        <LeerIntencion onIntencion={intencion} />
+      </Suspense>
+
+      {(
+        [
+          ['plan', 'Plan que te interesa', 'Quitar el plan elegido'],
+          ['producto', 'Producto que te interesa', 'Quitar el producto elegido'],
+        ] as const
+      ).map(
+        ([campo, texto, quitar]) =>
+          d[campo] && (
+            <p
+              key={campo}
+              className="flex items-center justify-between gap-3 rounded-xl border border-brand-blue/40 bg-brand-blue/10 px-4 py-2.5 text-sm"
+            >
+              <span>
+                {texto}: <strong className="font-semibold">{d[campo]}</strong>
+              </span>
+              <button
+                type="button"
+                onClick={() => set(campo, '')}
+                aria-label={quitar}
+                className="flex h-7 w-7 items-center justify-center rounded-full text-ink-soft transition hover:bg-white/10 hover:text-ink"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </p>
+          ),
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">

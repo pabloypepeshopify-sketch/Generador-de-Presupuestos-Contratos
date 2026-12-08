@@ -9,7 +9,7 @@ import { site } from '@/lib/site.config';
  * Preguntas frecuentes con <details>: accesibles y sin JavaScript.
  * Las preguntas sin respuesta confirmada solo salen fuera de producción.
  */
-export function FAQ() {
+export function FAQ({ principal = false }: { principal?: boolean }) {
   const visibles = faqs.filter((f) => f.a || flags.showPending);
 
   // Datos estructurados FAQPage solo con respuestas confirmadas
@@ -26,6 +26,7 @@ export function FAQ() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <SectionHeading
+          as={principal ? 'h1' : 'h2'}
           id="faq-title"
           className="lg:sticky lg:top-32 lg:self-start"
           eyebrow="Preguntas frecuentes"
