@@ -53,7 +53,7 @@ export function Sectores({ principal = false }: { principal?: boolean }) {
   };
 
   return (
-    <section id="sectores" aria-labelledby="sectores-title" className="section relative overflow-hidden">
+    <section id="sectores" aria-labelledby="sectores-title" className="section relative scroll-mt-20 overflow-hidden">
       <div
         className="pointer-events-none absolute -left-40 top-1/3 -z-10 h-[50vh] w-[50vh] rounded-full bg-[radial-gradient(closest-side,rgba(51,198,244,0.14),transparent)]"
         aria-hidden="true"
@@ -62,10 +62,9 @@ export function Sectores({ principal = false }: { principal?: boolean }) {
         <SectionHeading
           as={principal ? 'h1' : 'h2'}
           id="sectores-title"
-          eyebrow="Sectores"
-          title="Seguro que alguno"
-          accent="te suena."
-          intro="Ejemplos de lo que se puede hacer en cada sector. En tu empresa partiremos de cómo trabajáis vosotros."
+          eyebrow="Ejemplos por sector"
+          title="Cómo se nota en el día a día."
+          intro="Tres ejemplos por sector de lo que solemos implantar. En tu empresa partimos de cómo trabajáis vosotros."
         />
 
         <div

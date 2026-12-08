@@ -1,54 +1,61 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Lightbulb } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { mensajes, problemas } from '@/content/home';
+import { tareas } from '@/content/home';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** El problema: las tarjetas aparecen desenfocadas y se aclaran al pasar el «escáner». */
+/**
+ * ¿Te suena? Tareas reales del día a día. Al entrar en pantalla se van
+ * marcando: son las que dejamos resueltas.
+ */
 export function Problema() {
   return (
     <section id="problema" aria-labelledby="problema-title" className="section">
-      <div className="container-x grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-        <div className="lg:sticky lg:top-32">
-          <SectionHeading id="problema-title" eyebrow="El día a día" title="Lo que frena a tu empresa" accent="no siempre se ve." size="md" />
-          <div className="mt-8 flex items-start gap-4 rounded-card border border-ink-line bg-white/[0.03] p-5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand text-white">
-              <Lightbulb className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <p className="text-[15px] font-medium leading-snug">{mensajes.sinSaber}</p>
-          </div>
-        </div>
+      <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+        <SectionHeading
+          id="problema-title"
+          eyebrow="El día a día"
+          title="¿Te suena alguna de estas tareas?"
+          intro="Son horas que tu equipo podría dedicar a los clientes. Todas se pueden automatizar, ordenar o quitar. A eso nos dedicamos."
+          size="md"
+        />
 
-        <motion.div
+        <motion.ul
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
-          className="relative grid gap-3 overflow-hidden rounded-card-lg sm:grid-cols-2"
+          viewport={{ once: true, amount: 0.35 }}
+          className="flex flex-col gap-2.5"
         >
-          {/* Escáner que recorre las tarjetas */}
-          <div className="scan pointer-events-none absolute inset-0 z-10" aria-hidden="true">
-            <div className="h-full w-24 bg-gradient-to-r from-transparent via-brand-cyan/20 to-transparent" />
-          </div>
-          {problemas.map((p, i) => (
-            <motion.article
-              key={p.title}
-              variants={{
-                hidden: { opacity: 0.25, filter: 'blur(8px)', y: 12 },
-                show: { opacity: 1, filter: 'blur(0px)', y: 0, transition: { duration: 0.9, ease: EASE, delay: 0.25 + i * 0.18 } },
-              }}
-              className="flex flex-col rounded-card border border-ink-line bg-bg-soft/70 p-6"
+          {tareas.map((t, i) => (
+            <motion.li
+              key={t}
+              variants={{ hidden: { opacity: 0, x: 16 }, show: { opacity: 1, x: 0, transition: { duration: 0.5, ease: EASE, delay: i * 0.07 } } }}
+              className="flex items-center gap-4 rounded-2xl border border-ink-line bg-bg-soft/70 px-4 py-3.5 sm:px-5"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-ink-line bg-white/[0.04]">
-                <p.icon className="h-5 w-5 text-ink-soft" aria-hidden="true" />
-              </span>
-              <h3 className="mt-5 text-lg tracking-tight">{p.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{p.text}</p>
-            </motion.article>
+              <motion.span
+                variants={{
+                  hidden: { backgroundColor: 'rgba(255,255,255,0)', borderColor: 'rgba(255,255,255,0.2)' },
+                  show: {
+                    backgroundColor: 'rgba(63,125,251,1)',
+                    borderColor: 'rgba(63,125,251,1)',
+                    transition: { duration: 0.3, delay: 0.6 + i * 0.18 },
+                  },
+                }}
+                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border"
+              >
+                <motion.span
+                  variants={{ hidden: { opacity: 0, scale: 0.4 }, show: { opacity: 1, scale: 1, transition: { delay: 0.7 + i * 0.18 } } }}
+                >
+                  <Check className="h-3.5 w-3.5 text-white" strokeWidth={3} aria-hidden="true" />
+                </motion.span>
+              </motion.span>
+              <span className="text-[15px] leading-snug sm:text-base">{t}</span>
+            </motion.li>
           ))}
-        </motion.div>
+        </motion.ul>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@ import { site } from '@/lib/site.config';
 import { Hero } from '@/components/sections/Hero';
 import { Problema } from '@/components/sections/Problema';
 import { Areas } from '@/components/sections/Areas';
+import { ComoTrabajamos } from '@/components/sections/ComoTrabajamos';
 import { MesPrueba } from '@/components/sections/MesPrueba';
 import { MarketplaceDestacado } from '@/components/sections/MarketplaceDestacado';
 import { QuienesSomos } from '@/components/sections/QuienesSomos';
@@ -37,7 +38,8 @@ export default function HomePage() {
       <RedirigirAnclas />
       <Hero />
       <Problema />
-      <Areas enlace />
+      <Areas />
+      <ComoTrabajamos />
       <MesPrueba />
       <MarketplaceDestacado />
       <QuienesSomos />

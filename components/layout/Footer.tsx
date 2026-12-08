@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { Logo } from '@/components/ui/Logo';
 import { Button } from '@/components/ui/Button';
-import { mensajes } from '@/content/home';
+import { areas, mensajes } from '@/content/home';
 import { nav, rutas } from '@/lib/nav';
 import { site, whatsappHref } from '@/lib/site.config';
 import { analiticaActiva } from '@/lib/analitica';
@@ -39,22 +39,28 @@ export function Footer() {
       <div className="container-x relative">
         {/* Cierre */}
         <div className="flex flex-col items-start justify-between gap-8 pb-16 md:flex-row md:items-center">
-          <p className="max-w-xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
-            {mensajes.heroTitle}
-            <br />
-            <span className="text-gradient">Empecemos por un diagnóstico gratuito.</span>
-          </p>
-          <Button href="/contacto" variant="primary">
-            {mensajes.cta}
-          </Button>
+          <div>
+            <p className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">¿Hablamos de tu empresa?</p>
+            <p className="mt-3 max-w-xl text-ink-soft">
+              Cuéntanos qué tareas os quitan más tiempo. Te decimos qué se puede mejorar y cómo lo haríamos. Sin coste.
+            </p>
+          </div>
+          <div className="flex w-full shrink-0 flex-col gap-3 sm:w-auto sm:flex-row">
+            <Button href={rutas.contacto} variant="primary">
+              {mensajes.cta}
+            </Button>
+            {site.whatsapp && (
+              <Button href={whatsappHref()} variant="secondary">
+                <MessageCircle className="h-4 w-4 text-[#25D366]" aria-hidden="true" /> WhatsApp
+              </Button>
+            )}
+          </div>
         </div>
 
-        <div className="grid gap-10 border-t border-ink-line py-14 sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1.2fr]">
-          <div className="flex flex-col gap-5 sm:col-span-2 md:col-span-1">
+        <div className="grid gap-10 border-t border-ink-line py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
+          <div className="flex flex-col gap-5 sm:col-span-2 lg:col-span-1">
             <Logo className="h-7" />
-            <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
-              {mensajes.queSomos} {mensajes.apoyo}
-            </p>
+            <p className="max-w-xs text-sm leading-relaxed text-ink-soft">{mensajes.queSomos}</p>
             {redes.length > 0 && (
               <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft" aria-label="Redes sociales">
                 {redes.map((k) => (
@@ -75,10 +81,23 @@ export function Footer() {
             )}
           </div>
 
-          <nav aria-label="Pie de página">
-            <p className="eyebrow mb-5">La web</p>
+          <nav aria-label="Servicios">
+            <p className="eyebrow mb-5">Servicios</p>
             <ul className="flex flex-col gap-3 text-sm text-ink-soft">
-              {[...nav, { label: 'Contacto', href: rutas.contacto }, { label: 'Reservar una visita', href: rutas.visita }].map((n) => (
+              {areas.map((a) => (
+                <li key={a.id}>
+                  <Link href={`${rutas.servicios}#${a.id}`} className="transition hover:text-ink">
+                    {a.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Pie de página">
+            <p className="eyebrow mb-5">VISAX AI</p>
+            <ul className="flex flex-col gap-3 text-sm text-ink-soft">
+              {[...nav.filter((n) => n.href !== rutas.servicios), { label: 'Reservar una visita', href: rutas.visita }].map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} className="transition hover:text-ink">
                     {n.label}

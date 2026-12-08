@@ -5,13 +5,13 @@ import { useRouter } from 'next/navigation';
 
 // Enlaces antiguos de la web de una sola página (visaxai.es/#planes…) → páginas nuevas
 const ANTIGUAS: Record<string, string> = {
-  '#que-hacemos': '/que-hacemos',
-  '#como-trabajamos': '/que-hacemos#como-trabajamos',
-  '#nos-adaptamos': '/que-hacemos#nos-adaptamos',
-  '#zona': '/que-hacemos#zona',
-  '#portal': '/que-hacemos#portal',
+  '#que-hacemos': '/servicios',
+  '#como-trabajamos': '/servicios#como-trabajamos',
+  '#nos-adaptamos': '/servicios#nos-adaptamos',
+  '#zona': '/servicios#zona',
+  '#portal': '/acceso',
   '#planes': '/planes',
-  '#sectores': '/sectores',
+  '#sectores': '/servicios#sectores',
   '#faq': '/preguntas',
   '#diagnostico': '/contacto',
   '#visita': '/contacto#visita',

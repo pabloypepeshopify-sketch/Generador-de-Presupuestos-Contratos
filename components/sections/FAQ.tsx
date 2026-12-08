@@ -29,9 +29,8 @@ export function FAQ({ principal = false }: { principal?: boolean }) {
           as={principal ? 'h1' : 'h2'}
           id="faq-title"
           className="lg:sticky lg:top-32 lg:self-start"
-          eyebrow="Preguntas frecuentes"
-          title="Lo que nos"
-          accent="suelen preguntar."
+          eyebrow="Preguntas"
+          title="Preguntas frecuentes."
           size="md"
           intro={
             <>

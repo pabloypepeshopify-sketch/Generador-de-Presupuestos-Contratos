@@ -3,6 +3,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { DiagnosticoForm } from '@/components/sections/DiagnosticoForm';
 import { Compromisos } from '@/components/sections/Compromisos';
 import { site, whatsappHref } from '@/lib/site.config';
+import { despuesDelFormulario } from '@/content/home';
 
 /** Contacto principal: solicitar el diagnóstico gratuito (llega por correo vía n8n). */
 export function Diagnostico({ principal = false }: { principal?: boolean }) {
@@ -22,14 +23,29 @@ export function Diagnostico({ principal = false }: { principal?: boolean }) {
           <SectionHeading
             as={principal ? 'h1' : 'h2'}
             id="diagnostico-title"
-            eyebrow="Empecemos"
-            title="Solicita tu"
-            accent="diagnóstico gratuito."
+            eyebrow="Contacto"
+            title="Solicita tu diagnóstico gratuito."
             size="md"
-            intro="Cuéntanos un poco sobre tu empresa y qué te gustaría mejorar. Te llamamos en menos de 24 h laborables para preparar el diagnóstico contigo."
+            intro="Cuéntanos qué tareas os quitan más tiempo. Te decimos qué se puede mejorar y cómo lo haríamos."
           />
 
-          <ul className="mt-10 grid gap-3">
+          {/* Qué pasa después */}
+          <div className="mt-10">
+            <p className="eyebrow">Qué pasa después</p>
+            <ol className="mt-4 flex flex-col">
+              {despuesDelFormulario.map((p, i) => (
+                <li key={p.title} className="flex gap-4 border-t border-ink-line py-4 last:border-b">
+                  <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span className="block font-semibold">{p.title}</span>
+                    <span className="mt-0.5 block text-sm text-ink-soft">{p.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <ul className="mt-8 grid gap-3">
             {telefonos.map((t) => (
               <li key={t.raw}>
                 <a

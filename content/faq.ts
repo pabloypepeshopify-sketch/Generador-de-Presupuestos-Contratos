@@ -32,8 +32,12 @@ export const faqs: Faq[] = [
     a: `El plan ${esencial.name} cuesta ${formatEuros(esencial.price)} al mes, el ${profesional.name} ${formatEuros(profesional.price)} y el ${premium.name} ${formatEuros(premium.price)}. Los precios no incluyen el IVA. Las cantidades de cada plan se concretan en el diagnóstico según el tamaño de tu empresa. Durante el lanzamiento, el alta no tiene coste.`,
   },
   {
+    q: '¿Puedo cambiar de plan?',
+    a: 'Sí. Puedes subir o bajar de plan según lo que necesite tu empresa en cada momento. Lo hablamos contigo y lo ajustamos.',
+  },
+  {
     q: '¿En qué se diferencian los planes?',
-    a: 'En cuánto hacemos por tu empresa cada mes: automatizaciones y asistentes de IA, software a medida, web, reuniones, visitas y tiempo de respuesta. Tienes la comparativa completa en el apartado de planes y, en el diagnóstico, te recomendamos el que encaja contigo.',
+    a: 'En cuánto hacemos por tu empresa cada mes: automatizaciones y asistentes de IA, software a medida, web, reuniones, visitas y tiempo de respuesta. Tienes la comparativa completa en la página de planes y, en el diagnóstico, te recomendamos el que encaja contigo.',
   },
   {
     q: '¿Tengo que cambiar mis programas?',
@@ -49,15 +53,10 @@ export const faqs: Faq[] = [
   },
   {
     q: '¿Trabajáis con mi sector?',
-    a: 'Sí. El método sirve para cualquier empresa, porque partimos de cómo funciona la tuya. En el apartado de sectores tienes ejemplos para inmobiliarias, gestorías, clínicas, comercios, construcción y restauración.',
+    a: 'Sí. El método sirve para cualquier empresa, porque partimos de cómo funciona la tuya. En la página de servicios tienes ejemplos para inmobiliarias, gestorías, clínicas, comercios, construcción y restauración.',
   },
   {
     q: '¿En qué zona trabajáis?',
     a: 'Estamos en Sanlúcar de Barrameda y trabajamos en toda la provincia de Cádiz y Sevilla. Podemos ir a tu negocio: puedes reservar la visita directamente en esta web.',
-  },
-  {
-    q: '¿Puedo cambiar de plan?',
-    a: null,
-    pending: 'TODO: confirmar condiciones para subir o bajar de plan.',
   },
 ];

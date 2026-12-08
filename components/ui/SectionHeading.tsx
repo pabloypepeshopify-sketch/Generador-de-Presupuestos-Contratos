@@ -6,29 +6,10 @@ import type { ReactNode } from 'react';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Palabras que suben una a una desde detrás de una máscara. */
-function Words({ text, className, start = 0 }: { text: string; className?: string; start?: number }) {
-  const words = text.split(' ');
-  return (
-    <>
-      {words.map((w, i) => (
-        <span key={`${w}-${i}`} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-          <motion.span
-            className={cn('inline-block', className)}
-            variants={{ hidden: { y: '105%' }, show: { y: '0%', transition: { duration: 0.8, ease: EASE, delay: (start + i) * 0.045 } } }}
-          >
-            {w}
-            {i < words.length - 1 ? ' ' : ''}
-          </motion.span>
-        </span>
-      ))}
-    </>
-  );
-}
-
 /**
- * Cabecera de sección: antetítulo, titular (palabra a palabra) con una segunda
- * línea en degradado, y entradilla.
+ * Cabecera de sección, sobria: antetítulo en mayúsculas pequeñas, titular en dos
+ * tonos (la segunda parte en gris) y entradilla. El h1 de cada página se pinta
+ * sin animación para que se vea desde el primer momento.
  */
 export function SectionHeading({
   eyebrow,
@@ -43,7 +24,7 @@ export function SectionHeading({
 }: {
   eyebrow?: string;
   title: string;
-  /** Segunda línea en degradado de marca */
+  /** Continuación del titular, en gris */
   accent?: string;
   intro?: ReactNode;
   align?: 'left' | 'center';
@@ -54,46 +35,38 @@ export function SectionHeading({
   /** h1 cuando es el titular principal de la página */
   as?: 'h1' | 'h2';
 }) {
-  const offset = title.split(' ').length;
-  return (
-    <motion.div
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.35 }}
-      className={cn('flex flex-col gap-5', align === 'center' && 'items-center text-center [&>div:first-child]:self-center', className)}
-    >
-      {eyebrow && (
-        <motion.div
-          variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } } }}
-          className="inline-flex items-center gap-2 self-start rounded-full border border-ink-line bg-white/[0.03] px-3.5 py-1.5"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-brand shadow-[0_0_10px_2px_rgba(63,125,251,0.6)]" aria-hidden="true" />
-          <span className="eyebrow">{eyebrow}</span>
-        </motion.div>
-      )}
+  const contenido = (
+    <>
+      {eyebrow && <p className="eyebrow text-accent">{eyebrow}</p>}
       <Titulo
         id={id}
         className={cn(
-          'max-w-4xl leading-[1.02] tracking-tightest',
-          size === 'lg' ? 'text-[clamp(2.1rem,4.6vw,3.8rem)]' : 'text-[clamp(1.8rem,3.6vw,2.8rem)]',
+          'max-w-4xl font-semibold leading-[1.05] tracking-tightest',
+          size === 'lg' ? 'text-[clamp(2.1rem,4.4vw,3.6rem)]' : 'text-[clamp(1.8rem,3.4vw,2.7rem)]',
         )}
       >
-        <Words text={title} />
-        {accent && (
-          <>
-            <br />
-            <Words text={accent} className="text-shimmer" start={offset} />
-          </>
-        )}
+        {title}
+        {accent && <span className="text-ink-faint"> {accent}</span>}
       </Titulo>
       {intro && (
-        <motion.p
-          variants={{ hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE, delay: 0.25 } } }}
-          className={cn('max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg', align === 'center' && 'mx-auto')}
-        >
-          {intro}
-        </motion.p>
+        <p className={cn('max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg', align === 'center' && 'mx-auto')}>{intro}</p>
       )}
+    </>
+  );
+
+  const clases = cn('flex flex-col gap-4', align === 'center' && 'items-center text-center', className);
+
+  if (Titulo === 'h1') return <div className={clases}>{contenido}</div>;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.4 }}
+      transition={{ duration: 0.7, ease: EASE }}
+      className={clases}
+    >
+      {contenido}
     </motion.div>
   );
 }

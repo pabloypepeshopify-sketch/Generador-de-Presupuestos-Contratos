@@ -26,15 +26,19 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 
-/** Textos de la portada. Los mensajes clave van tal cual los definió el equipo. */
+/**
+ * Textos de la web. Frases cortas y concretas: qué hacemos, con ejemplos reales,
+ * sin palabras de anuncio.
+ */
 
 export const mensajes = {
-  heroTitle: 'Tu empresa puede funcionar mejor.',
-  heroTitleAccent: 'Nosotros nos encargamos de conseguirlo.',
+  /** Titular de la portada */
+  heroTitle: 'Como tu asesoría,',
+  heroTitleAccent: 'pero de tecnología.',
   queSomos:
     'Consultora tecnológica para pymes. Nos encargamos de toda la tecnología de tu empresa por una cuota mensual.',
-  apoyo: 'Como tu asesoría, pero de tecnología.',
-  sinSaber: 'No necesitas saber qué tecnología necesita tu empresa. Nosotros nos encargamos de encontrarla y aplicarla.',
+  apoyo:
+    'Automatizamos las tareas que os quitan horas, hacemos vuestra web y vuestro software y conectamos los programas que ya usáis. Desde Sanlúcar, para empresas de Cádiz y Sevilla.',
   /** Botón principal único en toda la web */
   cta: 'Solicita tu diagnóstico gratuito',
   /** Versión corta del mismo botón (cabecera y botón flotante) */
@@ -44,54 +48,73 @@ export const mensajes = {
 
 export type Item = { icon: LucideIcon; title: string; text: string };
 
-/** Problemas que resolvemos: el día a día del empresario */
-export const problemas: Item[] = [
-  {
-    icon: Repeat,
-    title: 'Tareas manuales que se repiten',
-    text: 'Copiar datos, contestar lo mismo, rehacer documentos. Horas que no hacen crecer la empresa.',
-  },
-  {
-    icon: Unplug,
-    title: 'Programas que no se hablan',
-    text: 'Correo, agenda, facturación y hojas de cálculo por separado. La información se pierde por el camino.',
-  },
-  {
-    icon: Compass,
-    title: 'La IA, sin saber por dónde empezar',
-    text: 'Oyes hablar de ella cada día, pero no sabes qué te sirve ni a quién preguntar sin que te vendan humo.',
-  },
-  {
-    icon: Clock,
-    title: 'Sin tiempo para mejorar',
-    text: 'Entre clientes, equipo y papeles, modernizar la empresa se queda siempre para mañana.',
-  },
+/** «¿Te suena?»: tareas reales que hacemos desaparecer */
+export const tareas = [
+  'Pasar a mano las facturas al programa de contabilidad',
+  'Contestar por WhatsApp las mismas preguntas cada día',
+  'Hacer los presupuestos por la noche, cuando cierras',
+  'Buscar un documento entre el correo, el móvil y el ordenador',
+  'Pagar varios programas que no se hablan entre ellos',
+  'Recordar a cada cliente su cita, su pago o lo que le falta',
 ];
 
+export type Area = Item & { id: string; servicios: string[] };
+
 /**
- * Las cuatro áreas. Estos nombres son los únicos que se usan en toda la web
- * (portada, planes, menú, imagen para redes…).
+ * Las cuatro áreas. Estos nombres son los únicos que se usan en toda la web.
+ * «servicios» son ejemplos concretos sacados de lo que incluyen los planes.
  */
-export const areas: Item[] = [
+export const areas: Area[] = [
   {
+    id: 'automatizacion',
     icon: Bot,
     title: 'Automatización e IA',
     text: 'Tareas que se hacen solas y asistentes que responden, ordenan y resumen.',
+    servicios: [
+      'Automatizaciones entre tus programas',
+      'Asistentes para WhatsApp, correo o web',
+      'Lectura de facturas y documentos',
+      'Recordatorios de citas, pagos y tareas',
+      'Asistente de voz que atiende llamadas',
+    ],
   },
   {
+    id: 'software',
     icon: Code2,
     title: 'Webs y software a medida',
     text: 'Tu web, herramientas internas y aplicaciones hechas para tu negocio.',
+    servicios: [
+      'Web profesional o tienda online',
+      'CRM y gestión de clientes',
+      'Pedidos, stock, citas o tareas',
+      'Portal privado para tus clientes',
+      'Presupuestos y documentos automáticos',
+    ],
   },
   {
+    id: 'sistemas',
     icon: Network,
     title: 'Sistemas conectados',
     text: 'Que tus programas (correo, agenda, facturación, CRM) se hablen entre sí.',
+    servicios: [
+      'Correo, agenda y facturación conectados',
+      'Hojas de cálculo que se rellenan solas',
+      'Panel con los números clave del negocio',
+      'Conexión con tu programa de gestión',
+    ],
   },
   {
+    id: 'seguimiento',
     icon: RefreshCw,
     title: 'Seguimiento y mejora continua',
     text: 'Mantenimiento, seguridad, formación y nuevas mejoras cada mes.',
+    servicios: [
+      'Mantenimiento de todo lo implantado',
+      'Copias de seguridad y revisión de seguridad',
+      'Formación para tu equipo',
+      'Reunión e informe de seguimiento',
+      'Mejoras nuevas cada mes',
+    ],
   },
 ];
 
@@ -122,41 +145,14 @@ export const pasos: Item[] = [
 /** Bloque «Nos adaptamos a cómo trabajáis» */
 export const adaptamos = {
   title: 'Nos adaptamos a cómo trabajáis',
-  text: 'No te obligamos a cambiar tu forma de trabajar ni tus programas. Partimos de cómo trabajáis hoy, mejoramos lo que ya funciona y añadimos tecnología donde de verdad ahorra tiempo. Cuanto más completo es el plan, más procesos de tu empresa revisamos y mejoramos.',
+  text: 'No te obligamos a cambiar tu forma de trabajar ni tus programas. Partimos de lo que ya usáis, mejoramos lo que funciona y añadimos tecnología solo donde ahorra tiempo.',
 };
 
-/** Ventajas de trabajar con nosotros (apoyan el bloque anterior) */
-export const razones: Item[] = [
-  {
-    icon: MessageSquareText,
-    title: 'Sin conocimientos técnicos',
-    text: 'Te hablamos claro. La parte técnica es cosa nuestra.',
-  },
-  {
-    icon: Layers,
-    title: 'Sin buscar herramientas',
-    text: 'Elegimos y conectamos lo que encaja contigo.',
-  },
-  {
-    icon: Route,
-    title: 'Primero tu negocio',
-    text: 'Después la tecnología. Nunca al revés.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Hecho a tu medida',
-    text: 'Se adapta a tu empresa, no a una plantilla.',
-  },
-  {
-    icon: Handshake,
-    title: 'Un único socio',
-    text: 'Automatización, IA, webs y sistemas con un solo equipo.',
-  },
-  {
-    icon: LifeBuoy,
-    title: 'Siempre al día',
-    text: 'No entregamos y desaparecemos: seguimos contigo mes a mes.',
-  },
+/** Contacto: qué pasa después de enviar el formulario */
+export const despuesDelFormulario = [
+  { title: 'Leemos tu solicitud', text: 'Con unas líneas sobre tu empresa nos basta.' },
+  { title: 'Te llamamos', text: 'En menos de 24 h laborables, para conocerte y fijar el diagnóstico.' },
+  { title: 'Diagnóstico gratuito', text: 'En tu negocio o por videollamada. Te decimos qué mejoraríamos y qué plan encaja.' },
 ];
 
 /** Compromisos visibles (cerca de los planes y del formulario) */

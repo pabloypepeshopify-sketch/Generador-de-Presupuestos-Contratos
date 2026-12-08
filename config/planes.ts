@@ -297,5 +297,5 @@ export const planesTextos = {
   tablaTitulo: 'Compara los planes',
   bajoTabla: ['Primer mes de prueba sin coste', 'Sin permanencia', 'Alta sin coste durante el lanzamiento'],
   notaFinal:
-    'Las cantidades de cada plan se concretan en el diagnóstico según el tamaño de tu empresa. Los desarrollos de gran tamaño se valoran aparte.',
+    'Puedes subir o bajar de plan cuando lo necesites. Las cantidades de cada plan se concretan en el diagnóstico según el tamaño de tu empresa. Los desarrollos de gran tamaño se valoran aparte.',
 };

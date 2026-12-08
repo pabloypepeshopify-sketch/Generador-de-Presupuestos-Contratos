@@ -7,7 +7,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { SpotlightGroup } from '@/components/ui/Spotlight';
 import { ZonaMap } from '@/components/visuals/ZonaMap';
 import { comparativa, planes } from '@/config/planes';
-import { adaptamos, razones } from '@/content/home';
+import { adaptamos } from '@/content/home';
 import { site } from '@/lib/site.config';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -21,27 +21,27 @@ const aparece = (i: number) => ({
 // Fila de la tabla de planes que dice cuánto de tu forma de trabajar revisamos
 const alcance = comparativa.find((f) => f.label === 'Mejora de cómo ya trabajáis');
 
-/** Nos adaptamos a cómo trabajáis: texto, alcance por plan, zona y ventajas. Va justo antes de los planes. */
+/** Nos adaptamos a cómo trabajáis: texto, alcance de cada plan y zona de trabajo. */
 export function Adaptamos() {
   return (
     <section id="nos-adaptamos" aria-labelledby="nos-adaptamos-title" className="section">
       <div className="container-x">
         <SectionHeading
           id="nos-adaptamos-title"
-          eyebrow="Sin cambiar tu forma de trabajar"
+          eyebrow="Sin cambiar de programas"
           title={adaptamos.title}
           intro={adaptamos.text}
           size="md"
         />
 
-        <SpotlightGroup className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <SpotlightGroup className="mt-12 grid gap-4 lg:grid-cols-2">
           {/* Zona */}
           <motion.article
             {...aparece(0)}
             id="zona"
-            className="spot relative col-span-2 flex flex-col overflow-hidden rounded-card-lg border border-ink-line bg-bg-soft/70 lg:row-span-2"
+            className="spot relative flex flex-col overflow-hidden rounded-card-lg border border-ink-line bg-bg-soft/70"
           >
-            <div className="relative h-72 sm:h-80 lg:h-auto lg:flex-1">
+            <div className="relative h-64 sm:h-72">
               <ZonaMap />
             </div>
             <div className="border-t border-ink-line p-6">
@@ -59,7 +59,7 @@ export function Adaptamos() {
           {alcance && (
             <motion.article
               {...aparece(1)}
-              className="spot ring-brand relative flex flex-col gap-5 overflow-hidden rounded-card-lg bg-[linear-gradient(135deg,rgba(51,198,244,0.1),rgba(124,92,255,0.12))] col-span-2 p-6 sm:p-7"
+              className="spot ring-brand relative flex flex-col gap-5 overflow-hidden rounded-card-lg bg-[linear-gradient(135deg,rgba(51,198,244,0.1),rgba(124,92,255,0.12))] justify-center p-6 sm:p-8"
             >
               <h3 className="text-xl leading-snug tracking-tight sm:text-2xl">Cuanto más completo es el plan, más procesos revisamos y mejoramos.</h3>
               <ul className="flex flex-col gap-3">
@@ -84,22 +84,6 @@ export function Adaptamos() {
             </motion.article>
           )}
 
-          {/* Ventajas */}
-          {razones.map((r, i) => (
-            <motion.article
-              key={r.title}
-              {...aparece(i + 2)}
-              className="spot relative flex flex-col gap-3 overflow-hidden rounded-card-lg border border-ink-line bg-bg-soft/70 p-4 sm:gap-4 sm:p-6"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-gradient-soft text-accent">
-                <r.icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div>
-                <h3 className="text-base leading-snug tracking-tight sm:text-lg">{r.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{r.text}</p>
-              </div>
-            </motion.article>
-          ))}
         </SpotlightGroup>
       </div>
     </section>

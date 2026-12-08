@@ -4,11 +4,11 @@
  */
 export const rutas = {
   inicio: '/',
-  queHacemos: '/que-hacemos',
-  comoTrabajamos: '/que-hacemos#como-trabajamos',
+  servicios: '/servicios',
+  comoTrabajamos: '/servicios#como-trabajamos',
   planes: '/planes',
   marketplace: '/marketplace',
-  sectores: '/sectores',
+  sectores: '/servicios#sectores',
   preguntas: '/preguntas',
   contacto: '/contacto',
   visita: '/contacto#visita',
@@ -16,11 +16,11 @@ export const rutas = {
 
 /** Menú principal (cabecera y pie) */
 export const nav = [
-  { label: 'Qué hacemos y cómo trabajamos', href: rutas.queHacemos },
+  { label: 'Servicios', href: rutas.servicios },
   { label: 'Planes', href: rutas.planes },
   { label: 'Marketplace', href: rutas.marketplace },
-  { label: 'Sectores', href: rutas.sectores },
   { label: 'Preguntas', href: rutas.preguntas },
+  { label: 'Contacto', href: rutas.contacto },
 ];
 
 /**

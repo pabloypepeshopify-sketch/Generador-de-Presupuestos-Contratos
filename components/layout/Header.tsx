@@ -51,7 +51,7 @@ export function Header() {
               <Logo className="h-6 md:h-7" />
             </Link>
 
-            <nav aria-label="Principal" className="hidden items-center gap-5 xl:flex 2xl:gap-8">
+            <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex xl:gap-9">
               {nav.map((item) => (
                 <Link
                   key={item.href}
@@ -81,7 +81,7 @@ export function Header() {
               >
                 <LogIn className="h-4 w-4" aria-hidden="true" />
                 {/* Un solo texto: en pantallas medianas queda solo el icono (el texto sigue para lectores) */}
-                <span className="xl:sr-only">Acceso clientes</span>
+                <span className="lg:sr-only xl:not-sr-only">Acceso clientes</span>
               </Link>
               <div className="hidden sm:block">
                 <Button href="/contacto" variant="primary" size="sm" className="whitespace-nowrap">
@@ -90,7 +90,7 @@ export function Header() {
               </div>
               <button
                 onClick={() => setOpen(true)}
-                className="flex h-11 w-11 items-center justify-center rounded-full text-ink xl:hidden"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-ink lg:hidden"
                 aria-label="Abrir menú"
                 aria-expanded={open}
                 aria-controls="menu-movil"
@@ -113,7 +113,7 @@ export function Header() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] overflow-y-auto bg-bg xl:hidden"
+            className="fixed inset-0 z-[9999] overflow-y-auto bg-bg lg:hidden"
           >
             <div className="container-x flex items-center justify-between py-5">
               <Logo className="h-6" />
@@ -126,7 +126,7 @@ export function Header() {
               </button>
             </div>
             <nav aria-label="Menú móvil" className="container-x mt-2 flex flex-col">
-              {[{ label: 'Inicio', href: rutas.inicio }, ...nav, { label: 'Contacto', href: rutas.contacto }, { label: 'Reservar una visita', href: rutas.visita }].map(
+              {[{ label: 'Inicio', href: rutas.inicio }, ...nav, { label: 'Reservar una visita', href: rutas.visita }].map(
                 (item, i) => (
                   <motion.div
                     key={item.href}
