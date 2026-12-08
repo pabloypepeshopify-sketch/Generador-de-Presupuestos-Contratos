@@ -31,7 +31,7 @@ Requisitos: Node 18.17+.
 | Secciones ocultas (testimonios) y marcas «TODO: confirmar» | `config/flags.ts` |
 | Analítica: contenedor de Google Tag Manager (`gtmId`). Solo en visaxai.es y tras aceptar cookies | `lib/site.config.ts` · `components/layout/Analitica.tsx` |
 | Logos de clientes y casos de éxito (ocultos: `mostrar: false`) | `content/confianza.ts` |
-| Textos de la portada (mensajes, 4 áreas, 4 pasos, compromisos, mes de prueba, tecnologías) | `content/home.ts` |
+| Textos (titular, tareas, 4 áreas con sus servicios, 4 pasos, compromisos, mes de prueba, contacto) | `content/home.ts` |
 | Sectores y ejemplos | `content/sectores.ts` |
 | **Marketplace**: productos, estado, precio, funciones y capturas (lo vacío no se muestra) | `content/marketplace.ts` |
 | Páginas del menú y enlaces al formulario | `lib/nav.ts` |
