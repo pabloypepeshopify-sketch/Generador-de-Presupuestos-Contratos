@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Marquee } from '@/components/ui/Marquee';
-import { HeroMockup } from '@/components/visuals/HeroMockup';
+import { HeroFlujo } from '@/components/visuals/HeroFlujo';
 import { mensajes, tecnologias } from '@/content/home';
 import { rutas } from '@/lib/nav';
 
@@ -20,7 +20,7 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-bg" />
       </div>
 
-      <div className="container-x grid items-center gap-14 pb-16 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24">
+      <div className="container-x grid items-center gap-14 pb-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8 lg:pb-24">
         <div className="flex flex-col items-start">
           <p style={delay(0)} className="hero-in eyebrow mb-6 text-accent">
             Consultora tecnológica · Cádiz y Sevilla
@@ -56,7 +56,7 @@ export function Hero() {
         </div>
 
         <div style={delay(0.2)} className="hero-in w-full">
-          <HeroMockup />
+          <HeroFlujo />
         </div>
       </div>
 

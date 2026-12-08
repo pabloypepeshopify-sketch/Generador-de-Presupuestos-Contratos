@@ -29,7 +29,8 @@ export function Adaptamos() {
         <SectionHeading
           id="nos-adaptamos-title"
           eyebrow="Sin cambiar de programas"
-          title={adaptamos.title}
+          title="Nos adaptamos"
+          accent="a cómo trabajáis."
           intro={adaptamos.text}
           size="md"
         />

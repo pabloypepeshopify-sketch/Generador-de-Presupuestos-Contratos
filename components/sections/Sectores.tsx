@@ -63,7 +63,8 @@ export function Sectores({ principal = false }: { principal?: boolean }) {
           as={principal ? 'h1' : 'h2'}
           id="sectores-title"
           eyebrow="Ejemplos por sector"
-          title="Cómo se nota en el día a día."
+          title="Cómo se nota"
+          accent="en el día a día."
           intro="Tres ejemplos por sector de lo que solemos implantar. En tu empresa partimos de cómo trabajáis vosotros."
         />
 

@@ -7,8 +7,8 @@ import type { ReactNode } from 'react';
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * Cabecera de sección, sobria: antetítulo en mayúsculas pequeñas, titular en dos
- * tonos (la segunda parte en gris) y entradilla. El h1 de cada página se pinta
+ * Cabecera de sección: antetítulo en mayúsculas pequeñas, titular en dos tonos
+ * (la segunda parte con el degradado de marca) y entradilla. El h1 de cada página se pinta
  * sin animación para que se vea desde el primer momento.
  */
 export function SectionHeading({
@@ -24,7 +24,7 @@ export function SectionHeading({
 }: {
   eyebrow?: string;
   title: string;
-  /** Continuación del titular, en gris */
+  /** Continuación del titular, con el degradado de marca */
   accent?: string;
   intro?: ReactNode;
   align?: 'left' | 'center';
@@ -46,7 +46,7 @@ export function SectionHeading({
         )}
       >
         {title}
-        {accent && <span className="text-ink-faint"> {accent}</span>}
+        {accent && <span className="text-gradient [-webkit-box-decoration-break:clone] [box-decoration-break:clone]"> {accent}</span>}
       </Titulo>
       {intro && (
         <p className={cn('max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg', align === 'center' && 'mx-auto')}>{intro}</p>

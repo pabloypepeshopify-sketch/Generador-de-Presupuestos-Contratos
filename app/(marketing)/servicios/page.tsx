@@ -33,7 +33,8 @@ export default function ServiciosPage() {
             as="h1"
             id="servicios-title"
             eyebrow="Servicios"
-            title="Lo que hacemos por tu empresa."
+            title="Lo que hacemos"
+            accent="por tu empresa."
             intro="Trabajamos sobre las herramientas que ya usáis. Si algo no os va a servir, te lo decimos antes de empezar."
           />
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

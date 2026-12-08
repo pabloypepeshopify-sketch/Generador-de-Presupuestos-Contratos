@@ -40,7 +40,9 @@ export function Footer() {
         {/* Cierre */}
         <div className="flex flex-col items-start justify-between gap-8 pb-16 md:flex-row md:items-center">
           <div>
-            <p className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">¿Hablamos de tu empresa?</p>
+            <p className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+              ¿Hablamos <span className="text-gradient">de tu empresa?</span>
+            </p>
             <p className="mt-3 max-w-xl text-ink-soft">
               Cuéntanos qué tareas os quitan más tiempo. Te decimos qué se puede mejorar y cómo lo haríamos. Sin coste.
             </p>

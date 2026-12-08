@@ -24,7 +24,8 @@ export function Diagnostico({ principal = false }: { principal?: boolean }) {
             as={principal ? 'h1' : 'h2'}
             id="diagnostico-title"
             eyebrow="Contacto"
-            title="Solicita tu diagnóstico gratuito."
+            title="Solicita tu"
+            accent="diagnóstico gratuito."
             size="md"
             intro="Cuéntanos qué tareas os quitan más tiempo. Te decimos qué se puede mejorar y cómo lo haríamos."
           />

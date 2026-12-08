@@ -30,7 +30,8 @@ export function FAQ({ principal = false }: { principal?: boolean }) {
           id="faq-title"
           className="lg:sticky lg:top-32 lg:self-start"
           eyebrow="Preguntas"
-          title="Preguntas frecuentes."
+          title="Preguntas"
+          accent="frecuentes."
           size="md"
           intro={
             <>

@@ -18,7 +18,8 @@ export function Problema() {
         <SectionHeading
           id="problema-title"
           eyebrow="El día a día"
-          title="¿Te suena alguna de estas tareas?"
+          title="¿Te suena alguna"
+          accent="de estas tareas?"
           intro="Son horas que tu equipo podría dedicar a los clientes. Todas se pueden automatizar, ordenar o quitar. A eso nos dedicamos."
           size="md"
         />
