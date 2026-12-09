@@ -29,7 +29,7 @@ type Intencion = { plan?: string; producto?: string; mesPrueba?: boolean };
 
 /**
  * Lee de la URL lo que viene marcado desde otros apartados
- * (/contacto?plan=Profesional · ?prueba=1 · ?producto=software-inmobiliaria).
+ * (/contacto?plan=Profesional · ?prueba=1 · ?producto=visax-erp).
  * Va aparte y dentro de <Suspense> para que el formulario se pinte en el servidor.
  */
 function LeerIntencion({ onIntencion }: { onIntencion: (i: Intencion) => void }) {

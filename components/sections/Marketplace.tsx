@@ -3,6 +3,7 @@ import { ArrowRight, PackagePlus } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { Pending } from '@/components/ui/Pending';
 import { ProductoVisual } from '@/components/visuals/ProductoVisual';
+import { CapturaMarco } from '@/components/visuals/CapturaMarco';
 import { estadoTexto, marketplaceTextos as T, productos, type Producto } from '@/content/marketplace';
 import { rutas } from '@/lib/nav';
 import { cn } from '@/lib/utils';
@@ -31,7 +32,11 @@ export function ProductoCard({ producto, destacado = false }: { producto: Produc
         destacado && 'lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-10',
       )}
     >
-      <ProductoVisual producto={producto} className={cn('aspect-[16/10]', destacado && 'lg:order-2')} />
+      {producto.portada ? (
+        <CapturaMarco captura={producto.portada} className={cn(destacado && 'lg:order-2')} sizes="(min-width: 1024px) 560px, 100vw" />
+      ) : (
+        <ProductoVisual producto={producto} className={cn('aspect-[16/10]', destacado && 'lg:order-2')} />
+      )}
       <div className="flex flex-col items-start gap-4">
         <div className="flex flex-wrap items-center gap-2">
           <EstadoBadge producto={producto} />
@@ -40,7 +45,7 @@ export function ProductoCard({ producto, destacado = false }: { producto: Produc
         <h3 className={cn('tracking-tight', destacado ? 'text-3xl sm:text-4xl' : 'text-2xl')}>{producto.nombre}</h3>
         <p className="leading-relaxed text-ink-soft">{producto.resumen}</p>
         <span className="mt-1 inline-flex items-center gap-2 text-sm font-semibold text-accent">
-          Ver el producto <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          Ver {producto.nombre} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
         </span>
       </div>
     </Link>

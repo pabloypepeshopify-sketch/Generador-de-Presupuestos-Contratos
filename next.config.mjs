@@ -12,6 +12,7 @@ const nextConfig = {
       { source: '/sectores', destination: '/servicios#sectores', permanent: true },
       { source: '/reservar', destination: '/contacto#visita', permanent: true },
       { source: '/faq', destination: '/preguntas', permanent: true },
+      { source: '/marketplace/software-inmobiliaria', destination: '/marketplace/visax-erp', permanent: true },
     ];
   },
 };
