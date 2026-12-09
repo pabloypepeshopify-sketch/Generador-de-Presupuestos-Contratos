@@ -62,6 +62,8 @@ const SFX = {
   silbido: ['aevalsrc=0.4*sin(2*PI*(if(lt(t\\,0.28)\\,1500+2600*t\\,2400-1400*(t-0.32)))*t)*if(between(t\\,0.28\\,0.34)\\,0\\,1):d=0.75', 'afade=t=out:st=0.6:d=0.15,volume=0.8'],
   rayado: ['anoisesrc=c=white:d=0.5:a=0.8', 'bandpass=f=900:w=700,vibrato=f=9:d=0.9,afade=t=out:st=0.25:d=0.25,volume=1.2'],
   latido: ['aevalsrc=0.9*sin(2*PI*55*t)*(exp(-30*t)+0.7*exp(-30*(t-0.18))*gt(t\\,0.18)):d=0.5', 'lowpass=f=200,volume=1.3'],
+  camara: ['aevalsrc=0.6*(random(0)-0.5)*exp(-40*t)+0.3*sin(2*PI*3000*t)*exp(-30*(t-0.08))*gt(t\\,0.08):d=0.35', 'highpass=f=800,volume=1.0'],
+  sello: ['aevalsrc=0.9*sin(2*PI*(60+120*exp(-25*t))*t)*exp(-12*t)+0.4*(random(0)-0.5)*exp(-30*t):d=0.4', 'lowpass=f=2500,volume=1.2'],
   riser: ['anoisesrc=c=white:d=1.0:a=0.35', 'highpass=f=600,afade=t=in:d=0.95:curve=exp,afade=t=out:st=0.95:d=0.05,volume=0.6'],
 };
 const dirSfx = path.join(DIR, '.sfx'); await mkdir(dirSfx, { recursive: true });
