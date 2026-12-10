@@ -151,3 +151,33 @@ Posibles causas (a confirmar con la curva de retención):
 - **REGLA: nada de cola muerta al final.** El vídeo termina 0,3–0,4 s después de la última palabra; la pregunta para comentar aparece mientras se dice, no después. Un segundo de más al final de la carrera de países bajó la retención un 10 %.
 - **«Un café en 5 países a la vez» (carrera simultánea)** (dic): **fue mal**. Probable causa: demasiado caos visual a la vez y sin dato real que llevarse; además, 1 s muerto al final. Lo que funcionó en países fue la secuencia clara país a país con algo cultural reconocible.
 - **«El misterio del señor de la mesa 7»** (dic): **fue mal**. Historia de misterio con teorías; no repitió el éxito del 23:58. La serie que más funciona sigue siendo **países con dato cultural real** (cafés, llamar, cuenta).
+
+## ✅ ÉXITO: «Errores que te delatan como turista en un bar» (19,7 s)
+Por qué funcionó: gancho universal sin contexto («Si haces esto en un bar… eres turista»), un error por país con sello rojo y contador, pregunta final que pide comentar («¿Cuál has cometido tú?»), tarjeta escondida hasta el giro y final sin cola (fin = última palabra + 0,3 s).
+→ Repetir: formato «errores / cosas que te delatan» + países + CTA para comentar.
+
+## 📈 Cómo escala YouTube Shorts (apunte del usuario)
+Al pasar del nicho al público general la retención cae de forma natural. Si el vídeo aguanta esa caída, sube al siguiente escalón (50k → 100k → 1M+).
+
+**Las dos métricas que deciden el siguiente empujón**
+1. **Vistas vs. deslizadas** (Viewed vs. Swiped away): hace falta un **75–80 %** o más de gente que se queda en los primeros segundos.
+   → El gancho del fotograma 0 es lo que más importa.
+2. **Retención media (APV)**
+   - Short de **menos de 20 s** → necesita **más del 100 %**, es decir, que la gente lo vea en bucle. Por eso no puede haber cola muerta, y el final debe empalmar con el inicio.
+   - Short de **30–60 s** → necesita mantener un **80–90 %**.
+
+**Señales secundarias que aceleran**
+- Interacción rápida: me gusta, comentarios y, sobre todo, **compartidos** (WhatsApp, etc.), la señal más fuerte.
+  → Terminar con una pregunta y con temas que den ganas de mandárselo a alguien («mira, esto lo haces tú»).
+- **Gancho universal**: el vídeo tiene que entenderse sin conocer el canal; si los nuevos espectadores lo pillan al instante, el empujón sigue.
+
+**Cuándo se sabe si escala**
+- A veces el salto es inmediato (de 2.500 a 10.000 visitas/hora).
+- Lo normal es una **meseta** de unas horas o 1–2 días mientras YouTube procesa los datos, antes de la siguiente ola. No borrar ni resubir durante la meseta.
+
+**Reglas que salen de aquí para los próximos vídeos**
+- Duración objetivo: **15–20 s**, para poder pasar del 100 % con bucle.
+- Última frase que conecte con la primera (bucle natural).
+- Gancho entendible sin sonido y sin contexto.
+- CTA de comentar o compartir al final («¿Cuál has cometido tú?», «Mándaselo a quien…»).
+- Para revisar en YouTube Studio → Interacción: % de vistas vs. deslizadas y APV.
