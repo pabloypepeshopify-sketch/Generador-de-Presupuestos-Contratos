@@ -181,3 +181,16 @@ Al pasar del nicho al público general la retención cae de forma natural. Si el
 - Gancho entendible sin sonido y sin contexto.
 - CTA de comentar o compartir al final («¿Cuál has cometido tú?», «Mándaselo a quien…»).
 - Para revisar en YouTube Studio → Interacción: % de vistas vs. deslizadas y APV.
+
+## 📊 Datos reales de YouTube Studio (los dos mejores)
+| Vídeo | Duración | Se quedan a verlo | Duración media | APV |
+|---|---|---|---|---|
+| ¿Cómo se llama al camarero en 5 países? (llamar) | ~18 s | 77,6 % | 0:19 | ~105 % |
+| ¿Cuánto tarda un bar en ponerte un café? (cafés) | ~17 s | 72,3 % | 0:20 | ~118 % |
+
+Lectura:
+- Los dos **pasan del 100 % de APV**: la gente los ve más de una vez. Duración corta (17–18 s) + sin cola = bucle.
+- El cuello de botella es **«se quedan a verlo»** (72–78 %, al límite del 75–80 % que hace falta) → el gancho del segundo 0 es lo que hay que mejorar.
+- Inicio en 173–182 %: son los que repiten. La caída fuerte de los primeros 2–3 s es gente que vuelve a ver el principio y se va. Cuanto antes enganche el siguiente «dato», más aguantan la segunda vuelta.
+- Caída brusca en el último segundo (de ~95 % a ~70 %): gente que desliza al terminar el CTA. Para que repitan, el final tiene que empalmar con el principio (última frase que lleve a la primera, sin rótulo largo de cierre).
+- Patrón ganador: **pregunta + países + número/tiempo** en el primer fotograma («¿Cómo se llama…?», «¿Cuánto tarda…?»).
