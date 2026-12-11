@@ -218,6 +218,8 @@ const ESTILOS = {
   misterio: { post: { brillo: 0.14, desenfoqueBrillo: 10, filtro: 'saturate(1.12) contrast(1.1)' },
     subs: { tam: 68, fuente: tam => `900 ${tam}px Inter, sans-serif`, pill: ['#ffd34d', '#ffb020'], texto: '#ffffff', textoClave: '#111111', sombra: 'rgba(0,0,0,0.9)', radio: 18, y: 1440, voces: { d: '#ffffff', a: '#ffe0a8' } } },
   // turista: errores de guiri; subtítulos con clave roja
+  precio: { post: { brillo: 0.15, desenfoqueBrillo: 10, filtro: 'saturate(1.22) contrast(1.08)' },
+    subs: { tam: 68, fuente: tam => `900 ${tam}px Inter, sans-serif`, pill: ['#16a34a', '#22c55e'], texto: '#ffffff', textoClave: '#ffffff', sombra: 'rgba(0,0,0,0.9)', radio: 18, y: 1440 } },
   turista: { post: { brillo: 0.15, desenfoqueBrillo: 10, filtro: 'saturate(1.22) contrast(1.08)' },
     subs: { tam: 68, fuente: tam => `900 ${tam}px Inter, sans-serif`, pill: ['#ff3b4d', '#ff8a3d'], texto: '#ffffff', textoClave: '#ffffff', sombra: 'rgba(0,0,0,0.9)', radio: 18, y: 1440 } },
   nocheIso: { post: { brillo: 0.4, desenfoqueBrillo: 16, filtro: 'saturate(1.25) contrast(1.08)' } },

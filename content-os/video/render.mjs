@@ -63,6 +63,7 @@ const SFX = {
   rayado: ['anoisesrc=c=white:d=0.5:a=0.8', 'bandpass=f=900:w=700,vibrato=f=9:d=0.9,afade=t=out:st=0.25:d=0.25,volume=1.2'],
   latido: ['aevalsrc=0.9*sin(2*PI*55*t)*(exp(-30*t)+0.7*exp(-30*(t-0.18))*gt(t\\,0.18)):d=0.5', 'lowpass=f=200,volume=1.3'],
   camara: ['aevalsrc=0.6*(random(0)-0.5)*exp(-40*t)+0.3*sin(2*PI*3000*t)*exp(-30*(t-0.08))*gt(t\\,0.08):d=0.35', 'highpass=f=800,volume=1.0'],
+  caja: ['aevalsrc=0.5*(random(0)-0.5)*exp(-30*t)+0.3*(sin(2*PI*2093*t)+0.6*sin(2*PI*2637*t))*exp(-5*(t-0.08))*gt(t\\,0.08):d=0.8', 'volume=1.0'],
   sello: ['aevalsrc=0.9*sin(2*PI*(60+120*exp(-25*t))*t)*exp(-12*t)+0.4*(random(0)-0.5)*exp(-30*t):d=0.4', 'lowpass=f=2500,volume=1.2'],
   riser: ['anoisesrc=c=white:d=1.0:a=0.35', 'highpass=f=600,afade=t=in:d=0.95:curve=exp,afade=t=out:st=0.95:d=0.05,volume=0.6'],
 };
