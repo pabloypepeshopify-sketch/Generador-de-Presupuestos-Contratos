@@ -194,3 +194,7 @@ Lectura:
 - Inicio en 173–182 %: son los que repiten. La caída fuerte de los primeros 2–3 s es gente que vuelve a ver el principio y se va. Cuanto antes enganche el siguiente «dato», más aguantan la segunda vuelta.
 - Caída brusca en el último segundo (de ~95 % a ~70 %): gente que desliza al terminar el CTA. Para que repitan, el final tiene que empalmar con el principio (última frase que lleve a la primera, sin rótulo largo de cierre).
 - Patrón ganador: **pregunta + países + número/tiempo** en el primer fotograma («¿Cómo se llama…?», «¿Cuánto tarda…?»).
+
+## ❌ «¿Cuánto cuesta un café en cada país?» (`precio`, 16,3 s): fue bastante mal (13 dic)
+Hipótesis: un precio es un **dato frío, no una costumbre**. Los que funcionan (llamar, cuenta, cafés, turista) enseñan **cómo se comporta la gente en el bar de cada país**: gestos, manías y meteduras de pata con las que uno se ríe o se reconoce. Además, los precios invitan a corregir («eso no cuesta eso») en vez de a compartir, y el giro de España quedaba metido a la fuerza.
+→ **Regla:** países sí, pero con **costumbre o comportamiento sorprendente y real**, no con cifras sueltas.
