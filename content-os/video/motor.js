@@ -8008,6 +8008,167 @@ V['precio'] = { ...comunCapa, estilo: 'precio',
   },
 };
 
+// ---------- «¿Qué pasa al entrar a un bar en cada país?»: un mochilero entra por la puerta de 5 bares; cada país le recibe a su manera ----------
+V['entrar'] = { ...comunCapa, estilo: 'entrar',
+  async montar() {
+    ['irasshaimase', 'puerta', 'caja', 'existes', 'buenas', 'contesta', 'tarjeta', 'tuyo'].forEach(w => CLAVES.add(w));
+    scene.background = new THREE.Color('#1a1512'); scene.fog = null; pared.visible = suelo.visible = bokeh.visible = false;
+    foco.intensity = relleno.intensity = lampara.intensity = contra.intensity = 0; hemi.color.set('#fff3e6'); hemi.groundColor.set('#5a4a40'); hemi.intensity = 1.75;
+    const sol = this.sol = new THREE.DirectionalLight('#ffe8cc', 1.8); sol.position.set(-4, 9, 5); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 34 }); sol.shadow.bias = -0.0005; scene.add(sol); scene.add(sol.target);
+    renderer.toneMappingExposure = 1.1;
+    const temas = { es: 'taberna', jp: 'moderno', us: 'clasico', it: 'cafeteria', fr: 'cafeteria' }; this.bar = {}; this.OFF = { es: 0, jp: 40, us: 80, it: 120, fr: 160 };
+    this.pr = {}; this.camK = {}; this.gente = {}; this.hoja = {};
+    const cartel = (txt, w, h, fondo, color, tam) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: texK(512, Math.round(512 * h / w), (x, W2, H2) => { x.fillStyle = fondo; x.fillRect(0, 0, W2, H2); x.fillStyle = color; x.textAlign = 'center'; x.textBaseline = 'middle'; const ls = txt.split('\n'); x.font = `900 ${tam}px Inter, sans-serif`; ls.forEach((l, i) => x.fillText(l, W2 / 2, H2 / 2 + (i - (ls.length - 1) / 2) * tam * 1.15)); }), toneMapped: false }));
+    const mochilero = () => { const m = muneco({ camisa: '#f97316', pantalon: '#556b2f', pelo: '#5a3a1a', peinado: 'corto', piel: '#e9b48c' }); bigote(m, '#4a2c14');
+      const s = m.sombrero = new THREE.Group(); s.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.025, 28), matJ('#e3d3a0', 0.8)), 0, 0, 0)); s.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.235, 0.17, 28), matJ('#e3d3a0', 0.8)), 0, 0.085, 0)); s.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.237, 0.237, 0.04, 28), matJ('#7a4a1a', 0.8)), 0, 0.03, 0)); s.position.y = 0.16; m.cabeza.add(s);
+      const mo = m.mochila = new THREE.Group(); mo.add(caja(0.46, 0.66, 0.32, '#2f6b3a', 0.05)); mo.add(enK(caja(0.32, 0.22, 0.07, '#285a31', 0.02), 0, -0.12, -0.18)); const rollo = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.56, 16), matJ('#c0392b', 0.8)); rollo.rotation.z = Math.PI / 2; rollo.position.set(0, 0.4, 0); mo.add(rollo); const taza = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.035, 0.07, 10), matJ('#c9ccd2', 0.3)); taza.position.set(0.2, -0.2, -0.17); mo.add(taza); mo.position.set(0, 1.12, -0.3); m.raiz.add(mo); return m; };
+    for (const [k, tema] of Object.entries(temas)) { const r = construirRestaurante(scene, { pantalla3D, tpv, movil, tarjetaMenu, placaCuadrada, tema }); r.mundo.position.x = this.OFF[k]; r.placa.visible = false; r.tj.visible = false; r.pantBarra.visible = false; r.movCam.visible = false; if (r.puerta) r.puerta.parent.visible = false; this.bar[k] = r;
+      const p = poblar(r.mundo, r.mesas); this.gente[k] = p.gente; this.camK[k] = p.camarero; p.cocinero.g.visible = false;
+      // puerta de la calle (pared z = 4), con luz de la calle detrás
+      const marco = new THREE.Group(); marco.position.set(1.2, 0, 3.95); r.mundo.add(marco); const calle = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 2.3), new THREE.MeshBasicMaterial({ color: '#cfeaff', toneMapped: false })); calle.position.set(0, 1.15, 0.02); calle.rotation.y = Math.PI; marco.add(calle);
+      [-0.66, 0.66].forEach(x => marco.add(enK(caja(0.1, 2.45, 0.14, '#3b2414', 0.02), x, 1.225, 0))); marco.add(enK(caja(1.42, 0.1, 0.14, '#3b2414', 0.02), 0, 2.4, 0));
+      const bis = new THREE.Group(); bis.position.set(0.6, 0, -0.01); marco.add(bis); bis.add(enK(caja(1.18, 2.28, 0.05, k === 'jp' ? '#1d2a33' : '#7a4a26', 0.02), -0.59, 1.14, 0)); bis.add(enK(caja(0.04, 0.24, 0.06, '#d9b44a', 0.01), -1.05, 1.1, -0.05)); if (k === 'jp') { const nr = new THREE.Group(); [-0.3, 0, 0.3].forEach(x => nr.add(enK(caja(0.28, 0.5, 0.01, '#1e3a8a', 0.005), x, 2.05, -0.05))); marco.add(nr); } this.hoja[k] = bis;
+      const m = mochilero(); r.mundo.add(m.g); this.pr[k] = m; }
+    const B = this.bar, M = this.M = B.es.mesas[0];
+    // Japón: tres cocineros con hachimaki
+    this.staff = [0, 1, 2].map(i => { const s = muneco({ camisa: '#23324d', pantalon: '#1d1b22', pelo: '#1a1a1a', peinado: i === 1 ? 'mono' : 'corto', piel: '#e8bf98' }); const h = new THREE.Mesh(new THREE.TorusGeometry(0.236, 0.028, 8, 28), matJ('#f5f5f5', 0.7)); h.rotation.x = Math.PI / 2; h.position.y = 0.1; s.cabeza.add(h); s.g.position.set(-1.05 + i * 0.42, 0, 2.55 + (i % 2) * 0.25); B.jp.mundo.add(s.g); return s; });
+    // EE. UU.: cartel «Please wait to be seated»
+    const pie = new THREE.Group(); pie.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.1, 8), matJ('#c9ccd2', 0.3)), 0, 0.55, 0)); pie.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.03, 16), matJ('#2a2d33', 0.4)), 0, 0.015, 0)); const cs = cartel('PLEASE WAIT\nTO BE SEATED', 0.5, 0.36, '#1e3a8a', '#ffffff', 64); cs.position.set(0, 1.25, 0); cs.rotation.y = Math.PI; pie.add(cs); pie.position.set(0.35, 0, 3.0); B.us.mundo.add(pie);
+    // Italia: barra y caja
+    const it = B.it.mundo; it.add(enK(caja(1.3, 1.05, 0.5, '#1f6b54', 0.04), -1.1, 0.525, 2.75)); it.add(enK(caja(1.42, 0.06, 0.62, '#eeeae2', 0.02), -1.1, 1.08, 2.75)); it.add(enK(caja(0.42, 0.36, 0.3, '#c9ccd2', 0.04), -1.3, 1.29, 2.9));
+    it.add(enK(caja(0.7, 1.0, 0.45, '#8d4b29', 0.04), -2.45, 0.5, 2.72)); it.add(enK(caja(0.3, 0.2, 0.26, '#2a2d33', 0.03), -2.45, 1.1, 2.72)); const cc = cartel('CASSA', 0.7, 0.24, '#d62839', '#ffffff', 120); cc.position.set(-2.45, 2.05, 3.0); cc.rotation.y = Math.PI; it.add(cc);
+    this.cajera = muneco({ camisa: '#ffffff', pantalon: '#1d1b22', pelo: '#2a1a12', peinado: 'largo', piel: '#e9b48c' }); this.cajera.g.position.set(-2.45, 0, 3.25); this.cajera.g.rotation.y = Math.PI; it.add(this.cajera.g);
+    this.tazaIt = tazaCafe(); this.tazaIt.position.set(-0.75, 1.11, 2.55); it.add(this.tazaIt);
+    // Francia: el fantasma (materiales propios para poder hacerlo transparente)
+    this.pr.fr.g.traverse(o => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; } });
+    // España: tarjeta, móvil, ondas y caña
+    const tj = this.tjE = tarjetaMenu(); tj.scale.setScalar(0.3); tj.position.set(M.x + 0.35, 0.79, M.z + 0.15); tj.rotation.y = 0.6; B.es.mundo.add(tj);
+    B.es.mundo.updateMatrixWorld(true); this.cen = tj.userData.centro().clone(); this.nrm = new THREE.Vector3(Math.sin(0.6), 0, Math.cos(0.6)); this.ph = this.cen.clone().addScaledVector(this.nrm, 0.07);
+    this.mv = movil(); this.mv.scale.setScalar(0.34); this.mv.visible = false; B.es.mundo.add(this.mv); this.on = ondas();
+    this.canaE = cana(); this.canaE.position.set(M.x - 0.1, 0.79, M.z + 0.3); this.canaE.visible = false; B.es.mundo.add(this.canaE);
+    const w = palabras, c = this.c = { jp: cue('japon'), ira: cue('irasshaimase'), us: cue('estados'), sientas: cue('sientas'), mandan: cue('mandan'), puerta: cue('puerta'), it: cue('italia'), cafe: cue('cafe'), pagar: cue('pagar'), caja: cue('caja'), fr: cue('francia'), sin: cue('sin'), existes: cue('existes'), es: cue('y', 3) - 0.1, buenas: cue('buenas'), contesta: cue('contesta'), para: cue('para'), tarjeta: cue('tarjeta'), cual: cue('y', 5) };
+    c.fin = w[w.length - 1].fin + 0.3; duracion = c.fin; c.tap = c.tarjeta + 0.1;
+    this.ini = { jp: c.jp - 0.12, us: c.us - 0.12, it: c.it - 0.12, fr: c.fr - 0.12, es: c.es };
+    this.cortes = [0, this.ini.jp, c.ira - 0.06, c.ira + 0.6, this.ini.us, c.sientas - 0.1, this.ini.it, c.cafe - 0.4, this.ini.fr, c.existes - 0.1, c.es, c.contesta - 0.12, c.para - 0.1, c.tarjeta - 0.42, c.tap + 0.4];
+    efectos = [['hit', 0.03], ['whoosh', 0.2], ...['jp', 'us', 'it', 'es'].map(k => ['puerta', this.ini[k] + 0.05]), ['whoosh', this.ini.fr], ['riser', c.ira - 0.5], ['hit', c.ira], ['critico', c.ira + 0.02], ['buzz', c.mandan], ['whoosh', c.mandan + 0.2], ['pop', c.cafe], ['pop', c.cafe + 0.55], ['caja', c.caja - 0.1], ['rayado', c.sin + 0.35], ['silbido', c.existes], ['murmullo1', c.contesta - 0.05], ['clink', c.contesta + 0.1], ['pop', c.contesta + 0.15], ['pop', c.contesta + 0.35], ['pop', c.contesta + 0.55], ['tap', c.tap], ['ding', c.tap + 0.15], ['clink', c.tap + 0.6], ['pop', c.cual]];
+    this.musica = 'entrar_viaje'; this.volMusica = 0.4;
+  },
+  pais(t) { const I = this.ini; return t < I.jp ? 'gancho' : t < I.us ? 'jp' : t < I.it ? 'us' : t < I.fr ? 'it' : t < I.es ? 'fr' : 'es'; },
+  actualizar(t) {
+    const c = this.c, B = this.bar, O = this.OFF, M = this.M, P = this.pais(t), I = this.ini;
+    const vis = P === 'gancho' ? 'es' : P; for (const k in B) B[k].mundo.visible = k === vis; this.on.visible = vis === 'es'; const off = O[vis]; this.sol.position.set(off - 4, 9, 5); this.sol.target.position.set(off, 0, -2);
+    const giraA = (g, x, z) => Math.atan2(x - g.g.position.x, z - g.g.position.z);
+    this.gente[vis].forEach((g, i) => { g.reset(); g.sentar(); g.respirar(t, i); if (Math.sin(t * 1.3 + i * 2) > 0.2) g.hablar(t + i); });
+    // la puerta de cada bar
+    for (const k in this.hoja) { const a = k === 'es' && P === 'gancho' ? 1.35 + Math.sin(t * 3) * 0.05 : ease(clamp((t - I[k] - 0.02) / (k === 'es' ? 0.12 : 0.28))) * 1.45; this.hoja[k].rotation.y = -a; }
+    // el mochilero: andar de A a B
+    const anda = (m, a, b, t0, t1) => { const q = clamp((t - t0) / (t1 - t0)); m.reset(); m.sentado = false; m.g.position.set(lerp(a[0], b[0], q), 0, lerp(a[1], b[1], q)); m.g.rotation.y = Math.atan2(b[0] - a[0], b[1] - a[1]); if (q > 0 && q < 1) m.andar(t * 2.6, 1); else m.respirar(t, 1); m.mochila.visible = true; m.sombrero.position.y = 0.16; m.sombrero.rotation.set(0, 0, 0); return q; };
+    const sienta = m => { m.reset(); m.sentar(); m.respirar(t, 1); m.g.position.set(M.x, 0, M.z + 0.72); m.g.rotation.y = Math.PI; m.mochila.visible = false; m.sombrero.position.y = 0.16; m.sombrero.rotation.set(0, 0, 0); m.cejas.forEach(ce => (ce.rotation.z = 0)); };
+    const DOOR = [1.2, 3.65];
+    // gancho: asomado a la puerta del bar español
+    if (P === 'gancho') { const m = this.pr.es; anda(m, DOOR, [1.2, 3.5], 0, 0.01); m.g.rotation.y = Math.PI; m.bD.hombro.rotation.set(-1.5, 0, 0.5); m.bD.codo.rotation.x = -0.3; m.cabeza.rotation.y = Math.sin(t * 2.4) * 0.35; m.boca.scale.set(1.2, 1.3, 0.5); }
+    // Japón
+    { const m = this.pr.jp; const q = anda(m, DOOR, [0.55, 1.95], I.jp + 0.2, I.jp + 1.3); if (q >= 1) m.g.rotation.y = Math.PI + 0.3;
+      const salta = clamp((t - c.ira) / 0.6); if (salta > 0 && salta < 1) { m.raiz.position.y = Math.sin(Math.PI * salta) * 0.35; m.sombrero.position.y = 0.16 + Math.sin(Math.PI * salta) * 0.5; m.sombrero.rotation.z = salta * 6; } if (t > c.ira) { m.boca.scale.set(1.3, 1.9, 0.5); m.bD.hombro.rotation.set(-0.6, 0, 1.3); m.bI.hombro.rotation.set(-0.6, 0, -1.3); m.cejas.forEach((ce, qq) => { ce.rotation.z = (qq ? -1 : 1) * 0.4; ce.position.y = 0.09; }); }
+      if (t > c.ira + 1.0) { m.bD.hombro.rotation.set(-0.3, 0, 0.1); m.bI.hombro.rotation.set(-0.3, 0, -0.1); m.raiz.rotation.x = 0.35 * Math.sin(Math.PI * clamp((t - c.ira - 1.0) / 0.5)); }
+      [...this.staff, this.camK.jp].forEach((s, i) => { s.reset(); if (s.bandeja) s.bandeja.visible = false; if (i === 3) s.g.position.set(-1.5, 0, 2.3); s.respirar(t, i + 3);
+        if (t < c.ira - 0.12) { s.g.rotation.y = -Math.PI / 2 + i * 0.4; s.bD.hombro.rotation.set(-1.0, 0, 0); s.bD.codo.rotation.x = -1.2 + Math.sin(t * 8 + i) * 0.3; }
+        else { s.g.rotation.y = giraA(s, m.g.position.x, m.g.position.z); if (t < c.ira + 1.0) { s.boca.scale.set(1.4, 2.0, 0.5); s.bD.hombro.rotation.set(-2.9, 0, -0.3); s.bI.hombro.rotation.set(-2.9, 0, 0.3); s.raiz.rotation.x = -0.12; } else s.raiz.rotation.x = 0.55 * Math.sin(Math.PI * clamp((t - c.ira - 1.0) / 0.6)); } }); }
+    // EE. UU.
+    { const m = this.pr.us, k = this.camK.us; k.reset(); k.bandeja.visible = false;
+      if (t < c.sientas) anda(m, DOOR, [M.x + 0.1, M.z + 1.2], I.us + 0.15, c.sientas - 0.05);
+      else if (t < c.mandan + 0.15) { sienta(m); m.bD.hombro.rotation.set(-2.9, 0, -0.6); m.bI.hombro.rotation.set(-2.9, 0, 0.6); m.bD.codo.rotation.x = m.bI.codo.rotation.x = -2.0; m.boca.scale.set(1.5, 0.5, 0.5); }
+      else { anda(m, [M.x + 0.1, M.z + 1.1], [0.9, 3.2], c.mandan + 0.15, c.mandan + 1.3); m.g.rotation.y = 0.2; m.cabeza.rotation.y = 0.5; m.boca.scale.set(1.2, 1.6, 0.5); }
+      const qk = clamp((t - c.sientas - 0.2) / 0.6); k.g.position.set(lerp(1.6, M.x + 0.6, qk), 0, lerp(2.4, M.z + 1.1, qk)); k.g.rotation.y = -Math.PI / 2 - 0.6; if (qk > 0 && qk < 1) k.andar(t * 3, 1); else k.respirar(t, 2);
+      if (t > c.mandan - 0.1) { k.bD.hombro.rotation.set(-1.6, 0, 0); k.bD.codo.rotation.x = -0.2; k.boca.scale.set(1.6, 0.6, 0.5); k.g.rotation.y = 0.6; }
+      if (t > c.mandan + 0.15) { const q2 = clamp((t - c.mandan - 0.15) / 1.15); k.g.position.set(lerp(M.x + 0.6, 1.4, q2), 0, lerp(M.z + 1.1, 3.0, q2)); k.g.rotation.y = 0.3; k.andar(t * 2.6, 1); } }
+    // Italia
+    { const m = this.pr.it, k = this.camK.it; k.reset(); k.bandeja.visible = false; k.g.position.set(-1.1, 0, 3.3); k.g.rotation.y = Math.PI; k.respirar(t, 2); this.cajera.reset(); this.cajera.respirar(t, 5);
+      const barra = [-0.45, 2.2], cassa = [-2.1, 2.15];
+      if (t < c.pagar - 0.2) { const q = anda(m, DOOR, barra, I.it + 0.15, c.cafe - 0.45); if (q >= 1) { m.g.rotation.y = giraA(m, -1.1, 2.75); if (t > c.cafe) { m.bD.hombro.rotation.set(-1.8, 0, 0.2); m.hablar(t, 1); } } }
+      else { const q = anda(m, barra, cassa, c.pagar - 0.2, c.caja - 0.3); if (q >= 1) { m.g.rotation.y = giraA(m, -2.45, 2.72); m.bD.hombro.rotation.set(-1.4, 0, 0.1); m.bD.codo.rotation.x = -0.3; } }
+      if (t > c.cafe + 0.4) { k.bD.hombro.rotation.set(-1.5, 0, 0); k.bD.codo.rotation.x = 0; k.raiz.rotation.y = 0.9; k.boca.scale.set(1.4, 0.4, 0.5); k.cejas.forEach((ce, qq) => (ce.rotation.z = (qq ? 1 : -1) * 0.4)); }
+      if (t > c.caja - 0.2) { this.cajera.bD.hombro.rotation.set(-1.4, 0, 0); this.cajera.boca.scale.set(1.4, 0.5, 0.5); } this.tazaIt.visible = t > c.caja; }
+    // Francia
+    { const m = this.pr.fr, k = this.camK.fr; sienta(m); k.reset(); k.bandeja.visible = false; k.g.position.set(M.x + 0.75, 0, M.z + 0.15); k.g.rotation.y = -Math.PI / 2; const congelado = t > c.sin + 0.35;
+      if (!congelado) { k.respirar(t, 2); k.bD.hombro.rotation.set(-1.2, 0, 0); k.bD.codo.rotation.x = -1.1; } else { k.bD.hombro.rotation.set(-1.2, 0, 0); k.bD.codo.rotation.x = -1.1; k.cabeza.rotation.set(0.1, 0.25, 0); k.boca.scale.set(1.2, 0.3, 0.5); k.cejas.forEach((ce, qq) => { ce.rotation.z = (qq ? 1 : -1) * 0.25; }); }
+      if (entre(t, c.sin, c.sin + 0.6)) { m.bD.hombro.rotation.set(-1.3, 0, 0.2); m.hablar(t, 1); } if (congelado && t < c.existes) { m.cabeza.rotation.y = Math.sin(t * 5) * 0.25; }
+      const fant = clamp((t - c.existes) / 0.35); m.g.traverse(o => { if (o.isMesh) o.material.opacity = 1 - fant * 0.8; }); m.raiz.position.y = fant * 0.08 * Math.sin(t * 6); if (fant > 0) { m.boca.scale.set(1.2, 1.5, 0.5); m.bD.hombro.rotation.set(-2.0, 0, -0.2); m.bI.hombro.rotation.set(-2.0, 0, 0.2); } }
+    // España
+    { const m = this.pr.es, k = this.camK.es;
+      if (P === 'es' && t < c.para - 0.1) { anda(m, DOOR, [1.0, 3.0], c.es + 0.05, c.es + 0.5); m.g.rotation.y = Math.PI; m.bD.hombro.rotation.set(-0.4, 0, 1.4); m.bI.hombro.rotation.set(-0.4, 0, -1.4); m.boca.scale.set(1.5, 0.9, 0.5); if (entre(t, c.buenas, c.buenas + 0.6)) m.hablar(t, 1.2); }
+      else if (P === 'es') { sienta(m); }
+      if (P === 'es' && t > c.contesta - 0.1) this.gente.es.forEach((g, i) => { const tt = c.contesta + (i % 5) * 0.06; if (t < tt) return; if (t < c.para - 0.1) { g.g.rotation.y = giraA(g, 1.0, 3.0); g.bD.hombro.rotation.set(-2.7, 0, -0.3); g.boca.scale.set(1.5, 0.9, 0.5); } });
+      if (P === 'es' && t < c.contesta - 0.1) this.gente.es.forEach(g => { const M2 = this.bar.es.mesas.find(mm => Math.abs(mm.x - g.g.position.x) < 0.1); if (M2) g.g.rotation.y = g.g.position.z > M2.z ? Math.PI : 0; });
+      if (P === 'es' && t >= c.para - 0.1) this.gente.es.forEach(g => { const M2 = this.bar.es.mesas.find(mm => Math.abs(mm.x - g.g.position.x) < 0.1); if (M2) g.g.rotation.y = g.g.position.z > M2.z ? Math.PI : 0; });
+      k.reset(); k.bandeja.visible = true; k.bI.codo.rotation.x = -1.5; k.bI.hombro.rotation.x = -0.15; k.bandeja.rotation.set(1.65, 0, 0);
+      if (t < c.tap + 0.1) { const f = ((t - c.es) * 0.7) % 1; k.g.position.set(lerp(-2.6, 2.6, f), 0, M.z + 1.7); k.g.rotation.y = Math.PI / 2; k.andar(t * 2.4, 1); k.cabeza.rotation.y = 0.8; if (t > c.contesta && t < c.para) { k.bD.hombro.rotation.set(-2.6, 0, -0.3); k.boca.scale.set(1.5, 0.9, 0.5); } }
+      else { const qa = ease(clamp((t - c.tap - 0.1) / 0.45)); k.g.position.set(lerp(0.4, M.x - 0.75, qa), 0, lerp(M.z + 1.7, M.z + 0.3, qa)); k.g.rotation.y = qa < 1 ? -2.6 : Math.PI / 2; if (qa > 0 && qa < 1) k.andar(t * 4.5, 1.3); if (qa >= 1) { k.bD.hombro.rotation.set(-0.9, 0, 0); k.boca.scale.set(1.5, 0.4, 0.5); } }
+      this.tjE.visible = P === 'es' && t > c.tarjeta - 0.6; const toca = P === 'es' && entre(t, c.tarjeta - 0.42, c.fin); this.mv.visible = toca;
+      if (toca) { const q = prog(t, c.tarjeta - 0.42, c.tap); const lejos = this.ph.clone().addScaledVector(this.nrm, 0.42).add(new THREE.Vector3(0, -0.04, 0)); this.mv.position.copy(lejos).lerp(this.ph, q); this.mv.lookAt(this.mv.position.clone().add(this.nrm)); this.mv.userData.pantalla(t < c.tap + 0.1 ? 'bloqueo' : 'okVerde', t < c.tap + 0.1 ? { hora: '13:42', dia: 'domingo' } : { titulo: 'Pedido enviado', sub: 'Mesa 4 · 1 caña', k: 1 }); m.bD.hombro.rotation.set(-1.15, 0, 0.1); m.bD.codo.rotation.x = -0.5; m.cabeza.rotation.x = 0.25; }
+      this.canaE.visible = P === 'es' && t > c.tap + 0.6; if (P === 'es' && t > c.tap + 0.6) { m.bD.hombro.rotation.set(-2.5, 0, -0.3); m.boca.scale.set(1.5, 0.4, 0.5); m.cabeza.rotation.x = 0; this.mv.visible = false; }
+      this.on.userData.actualizar(t, toca && t > c.tap - 0.05 && t < c.tap + 0.6 ? 1 : 0, this.mv.getWorldPosition(new THREE.Vector3()), this.cen); }
+    // cámara
+    let n = 0; this.cortes.forEach((a, i) => { if (t >= a) n = i; }); const d = t - this.cortes[n]; let fov = 50; cam.up.set(0, 1, 0);
+    const pon = (px, py, pz, lx, ly, lz, f) => { cam.position.set(px + off, py, pz); cam.lookAt(lx + off, ly, lz); fov = f; };
+    const cz = M.z + 0.72, frente = (dz = 0) => pon(M.x - 0.05 - d * 0.05, 1.45, M.z - 1.45 + dz + d * 0.15, M.x - 0.15, 1.3, cz, 54);
+    const puerta = () => pon(-0.5 - d * 0.04, 1.72, 0.2 + d * 0.15, 0.7, 1.25, 3.4, 54);
+    const pm = this.pr[vis];
+    switch (n) {
+      case 0: { const z = 1 - ease(clamp(t / 0.6)); pon(0.6, 1.62, 1.35 - z * 0.8 + t * 0.08, 1.15, 1.38, 3.6, 50); break; }
+      case 1: pon(1.7, 1.75, 0.3 - d * 0.05, 0.35, 1.25, 2.9, 58); break; case 2: pon(1.6 + d * 0.1, 1.7, 0.45, -0.3, 1.3, 2.5, 58); break; case 3: pon(0.35, 1.55, 0.75 - d * 0.1, 0.55, 1.5, 1.95, 48); break;
+      case 4: puerta(); break; case 5: frente(-0.45); break;
+      case 6: case 7: { const lx = Math.min(0.6, pm.g.position.x); pon(1.0, 1.62, 1.7, lx - 0.55, 1.2, 2.65, 56); break; }
+      case 8: frente(); break; case 9: frente(0.25); break;
+      case 10: pon(0.45, 1.65, 0.5 + d * 0.15, 1.05, 1.42, 3.4, 50); break; case 11: pon(1.6, 2.2, 3.6, -0.3, 0.8, -1.8, 64); break;
+      case 12: frente(); break;
+      case 13: { const q = this.cen, pp = new THREE.Vector3(this.nrm.z, 0, -this.nrm.x); pon(q.x - off + pp.x * 0.42 + this.nrm.x * 0.62, q.y + 0.22, q.z + pp.z * 0.42 + this.nrm.z * 0.62, q.x - off + this.nrm.x * 0.12, q.y + 0.02, q.z + this.nrm.z * 0.12, 50); break; }
+      case 14: frente(-0.35); break;
+    }
+    if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    this.desenfoque = n > 0 && d < 0.08 ? 10 * (1 - d / 0.08) : 0;
+    this.pr.es.g.visible = n !== 11;
+    vigilarCamara(t, [pm, this.camK[vis]]);
+  },
+  fx(t) { const c = this.c, I = this.ini; let temblor = 0, zoom = 1, flash = 0;
+    for (const [g, f] of [[c.ira, 26], [c.mandan, 8], [I.es + 0.1, 10], [c.contesta, 8]]) { const d = t - g; if (d >= 0 && d < 0.45) { temblor = Math.max(temblor, (1 - d / 0.45) * f); zoom = Math.max(zoom, 1 + 0.06 * (1 - d / 0.45)); } }
+    { const d = t - c.ira; if (d >= 0 && d < 0.1) flash = 0.5; }
+    return { desenfoque: this.desenfoque, temblor, zoom, flash }; },
+  capa(t) {
+    const c = this.c, P = this.pais(t), I = this.ini;
+    const nombres = { jp: 'JAPÓN', us: 'EE. UU.', it: 'ITALIA', fr: 'FRANCIA', es: 'ESPAÑA' }, colores = { jp: '#bc002d', us: '#3c3b6e', it: '#009246', fr: '#0055a4', es: '#c60b1e' };
+    const T = (txt, X, Y, tam, col, peso = 900) => { C.font = `${peso} ${tam}px Inter, ${FUENTE}`; C.fillStyle = col; C.fillText(txt, X, Y); };
+    // Francia congelada: la imagen pierde el color
+    if (P === 'fr' && t > c.sin + 0.35) { C.save(); C.globalCompositeOperation = 'saturation'; C.fillStyle = `rgba(128,128,128,${Math.min(1, (t - c.sin - 0.35) / 0.1)})`; C.fillRect(0, 0, W, H); C.restore(); C.save(); C.globalAlpha = 0.85; C.fillStyle = '#fff'; C.fillRect(W - 170, 230, 34, 110); C.fillRect(W - 116, 230, 34, 110); C.textAlign = 'right'; C.textBaseline = 'middle'; T('PAUSA', W - 70, 380, 36, '#fff'); C.restore(); }
+    // gancho
+    if (P === 'gancho') { C.save(); C.translate(W / 2, 210); C.textAlign = 'center'; C.textBaseline = 'middle'; C.font = `900 64px Inter, ${FUENTE}`;
+      [['¿QUÉ PASA AL ENTRAR', '#fff'], ['A UN BAR EN CADA PAÍS? 🚪', '#ffd34d']].forEach(([l, col], i) => { const w2 = C.measureText(l).width + 46; C.fillStyle = col; rr(C, -w2 / 2, i * 92 - 44, w2, 86, 16); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, i * 92 + 3); }); C.restore();
+      ['jp', 'us', 'it', 'fr', 'es'].forEach((p, i) => { const t0 = -0.6 + i * 0.1; const q = clamp((t - t0) / 0.3), sc = q < 1 ? 0.4 + 0.75 * Math.sin(q * Math.PI * 0.75) / Math.sin(Math.PI * 0.75) : 1; C.save(); C.translate(W / 2 + (i - 2) * 190, 470); C.rotate((i % 2 ? 1 : -1) * 0.06); C.scale(sc, sc); C.fillStyle = '#fff'; C.shadowColor = 'rgba(0,0,0,0.45)'; C.shadowBlur = 16; rr(C, -78, -58, 156, 116, 18); C.fill(); C.shadowBlur = 0; pintaBandera(C, p, -64, -46, 128, 84); C.restore(); });
+      if (t > 0.8) { const k2 = entra(t, 0.8); C.save(); C.translate(W / 2, 1050); C.rotate(-0.06); C.scale(k2, k2); C.fillStyle = '#d62839'; rr(C, -300, -56, 600, 112, 56); C.fill(); C.textAlign = 'center'; C.textBaseline = 'middle'; T('😳 EN UNO TE ECHAN', 0, 4, 52, '#fff'); C.restore(); } }
+    // cartel del país
+    if (P !== 'gancho') { const k = entra(t, I[P] + 0.05); C.save(); C.translate(lerp(-W, 0, Math.min(1, k)), 0); C.fillStyle = colores[P]; C.beginPath(); C.moveTo(0, 1100); C.lineTo(760, 1100); C.lineTo(700, 1210); C.lineTo(0, 1210); C.fill(); pintaBandera(C, P, 40, 1115, 120, 80); C.textAlign = 'left'; C.textBaseline = 'middle'; T(nombres[P], 190, 1157, 76, '#fff'); C.restore(); }
+    const boc = (txt, X, Y, a, b, col = '#fff', tam = 56, rot = -0.06) => { if (!entre(t, a, b)) return; const k = entra(t, a); C.save(); C.translate(X, Y); C.scale(k, k); C.rotate(rot); C.font = `900 ${tam}px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const w2 = C.measureText(txt).width + 56; C.fillStyle = col; rr(C, -w2 / 2, -tam * 0.9, w2, tam * 1.8, tam * 0.6); C.fill(); C.fillStyle = '#111'; C.fillText(txt, 0, 4); C.restore(); };
+    // Japón: estallido «¡IRASSHAIMASE!»
+    if (entre(t, c.ira - 0.05, I.us - 0.1)) { const k = entra(t, c.ira - 0.05), pul = 1 + 0.04 * Math.sin(t * 30); C.save(); C.translate(W / 2, 330); C.scale(k * pul * 0.85, k * pul * 0.85); C.rotate(-0.06); C.fillStyle = '#d62839'; C.beginPath(); for (let i = 0; i < 28; i++) { const r = i % 2 ? 300 : 400, a = i / 28 * Math.PI * 2; C.lineTo(Math.cos(a) * r * 1.15, Math.sin(a) * r * 0.55); } C.closePath(); C.fill(); C.textAlign = 'center'; C.textBaseline = 'middle'; T('いらっしゃいませ!', 0, -40, 60, '#ffd34d'); T('¡IRASSHAIMASE!', 0, 40, 78, '#fff'); C.restore(); }
+    boc('😱', W / 2 + 230, 880, c.ira + 0.6, I.us - 0.1, '#fff', 80);
+    // EE. UU.
+    boc('😎 ¡Aquí mismo!', W / 2, 680, c.sientas + 0.05, c.mandan - 0.05, '#ffd34d');
+    if (entre(t, c.mandan - 0.05, I.it - 0.1)) { const k = entra(t, c.mandan - 0.05); C.save(); C.translate(W / 2, 470); C.rotate(-0.05); C.scale(k, k); C.fillStyle = '#1e3a8a'; rr(C, -330, -120, 660, 240, 22); C.fill(); C.strokeStyle = '#fff'; C.lineWidth = 8; rr(C, -310, -100, 620, 200, 14); C.stroke(); C.textAlign = 'center'; C.textBaseline = 'middle'; T('PLEASE WAIT', 0, -36, 72, '#fff'); T('TO BE SEATED 🚪', 0, 44, 62, '#ffd34d'); C.restore(); }
+    // Italia
+    boc('☕ ¡Un caffè!', W / 2 - 60, 700, c.cafe - 0.05, c.cafe + 0.5); boc('👉 ¡PRIMA LA CASSA!', W / 2, 470, c.cafe + 0.5, c.caja - 0.15, '#ffd34d', 62);
+    if (entre(t, c.caja - 0.15, I.fr - 0.1)) { const k = entra(t, c.caja - 0.15); C.save(); C.translate(W / 2, 470); C.rotate(0.05); C.scale(k, k); C.fillStyle = '#fbfaf5'; C.shadowColor = 'rgba(0,0,0,0.4)'; C.shadowBlur = 20; rr(C, -230, -150, 460, 300, 10); C.fill(); C.shadowBlur = 0; C.textAlign = 'center'; C.textBaseline = 'middle'; T('🧾 SCONTRINO', 0, -90, 50, '#111'); C.font = `800 36px 'DejaVu Sans Mono', monospace`; C.fillStyle = '#333'; C.fillText('1 CAFFÈ ... 1,20', 0, -20); T('1º PAGAS', 0, 40, 46, '#16a34a'); T('2º PIDES', 0, 100, 46, '#d62839'); C.restore(); }
+    // Francia
+    boc('«Un café.»', W / 2 - 40, 880, c.sin - 0.05, c.sin + 0.7); if (entre(t, c.sin + 0.4, c.existes - 0.05)) { const k = entra(t, c.sin + 0.4); C.save(); C.translate(W / 2, 470); C.scale(k, k); C.fillStyle = '#111'; rr(C, -320, -70, 640, 140, 16); C.fill(); C.textAlign = 'center'; C.textBaseline = 'middle'; T('⚠️ FALTA «BONJOUR»', 0, 4, 54, '#ffd34d'); C.restore(); }
+    boc('👻 NO EXISTES', W / 2, 470, c.existes, I.es - 0.05, '#fff', 74);
+    // España
+    boc('👋 ¡BUENAS!', W / 2 + 60, 470, c.buenas - 0.05, c.contesta - 0.1, '#ffd34d', 74);
+    if (entre(t, c.contesta - 0.05, c.para - 0.1)) [[260, 430], [800, 380], [540, 620], [230, 800], [850, 760], [560, 960]].forEach(([X, Y], i) => boc('¡BUENAS!', X, Y, c.contesta - 0.05 + i * 0.09, c.para - 0.1, ['#ffd34d', '#fff', '#86efac', '#fff', '#ffd34d', '#fca5a5'][i], 50, (i % 2 ? 1 : -1) * 0.08));
+    if (t > c.tap + 0.6) confeti(t, c.tap + 0.6, 53);
+    if (t > c.cual - 0.12) { const k = entra(t, c.cual - 0.12); C.save(); C.translate(W / 2, 300); C.scale(k, k); C.font = `900 62px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = '¿Y en el tuyo? 👇'; const w2 = C.measureText(l).width + 50; C.fillStyle = '#fff'; rr(C, -w2 / 2, -48, w2, 96, 18); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, 3); C.restore(); }
+    C.save(); C.font = `600 26px Inter, ${FUENTE}`; C.textAlign = 'right'; C.fillStyle = 'rgba(255,255,255,0.75)'; C.fillText('*en clave de humor', W - 50, H - 60); C.restore();
+  },
+};
+
 window.init = async (id, pal, dur) => {
   palabras = pal || []; duracion = dur || 0; efectos = [];
   cue = (p, n = 1) => { const q = norm(p); let k = 0; for (const w of palabras) if (norm(w.p) === q && ++k === n) return w.t; console.warn('cue no encontrado', p, n); return 9999; };
