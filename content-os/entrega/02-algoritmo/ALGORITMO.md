@@ -198,3 +198,7 @@ Lectura:
 ## ❌ «¿Cuánto cuesta un café en cada país?» (`precio`, 16,3 s): fue bastante mal (13 dic)
 Hipótesis: un precio es un **dato frío, no una costumbre**. Los que funcionan (llamar, cuenta, cafés, turista) enseñan **cómo se comporta la gente en el bar de cada país**: gestos, manías y meteduras de pata con las que uno se ríe o se reconoce. Además, los precios invitan a corregir («eso no cuesta eso») en vez de a compartir, y el giro de España quedaba metido a la fuerza.
 → **Regla:** países sí, pero con **costumbre o comportamiento sorprendente y real**, no con cifras sueltas.
+
+## ✅ «¿Qué pasa al entrar a un bar en cada país?» (`entrar`, 18,7 s): bien en YouTube y TikTok (15 dic)
+Confirma la regla: **países + costumbre real con gag visual** (no solo el idioma ni un dato frío). Personaje nuevo (mochilero con mochila gigante, bigote y sombrero) y una puerta en cada país como hilo conductor. Gags que funcionan: grito colectivo con susto (Japón), te echan a la puerta (EE. UU.), pantalla en blanco y negro con «PAUSA» y fantasma (Francia), todo el bar contesta (España).
+→ Seguir la serie con el mismo mochilero (p. ej. «al salir», «al brindar»).
