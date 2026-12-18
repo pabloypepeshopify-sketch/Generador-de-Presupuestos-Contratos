@@ -399,6 +399,52 @@ def misterio(cues):  # «el señor de la mesa 7»: caos de bar → noir con cont
     f = D - 0.6; P.pon(f, sum(guitarra(m + 12, 1.0, 0.08) for m in [57, 61, 64, 69]))
     return P.x
 
+
+def crujido(d, g=0.05):  # vinilo: siseo suave + chasquidos sueltos
+    n = int(d * SR); x = lp(rng.standard_normal(n), 3000) * 0.15; idx = rng.integers(0, n, int(d * 18)); x[idx] += rng.uniform(-1, 1, len(idx)) * 3; return g * hp(x, 400)
+def rebobina(d=0.35, g=0.35):  # cinta que rebobina: ruido con barrido hacia abajo
+    n = int(d * SR); t = np.arange(n) / SR; x = rng.standard_normal(n); fc = 7000 * (1 - t / d) ** 2 + 400; return g * hp(lp(x, fc), 300) * np.sin(np.pi * t / d)
+def decadas(cues):  # «Así se pedía en 1950…»: swing de gramófono → synth-pop 80 → pitidos 2000 → lo-fi 2020 → final brillante
+    D = cues['fin'] + 0.5; P = Pista(D); tap = cues['tap']
+    for t0, t1, k in cues['segs']:
+        if k == 'g':  # gancho y 1950: swing de gramófono, suave al principio
+            sw = 0.36; acordes = [[57, 61, 64, 67], [50, 54, 57, 60], [52, 56, 59, 62], [57, 61, 64, 67]]
+            for i, t in enumerate(np.arange(t0, t1, sw)):
+                k4 = (i // 4) % 4; P.pon(t, lp(tri([45, 49, 52, 54, 50, 54, 57, 59, 52, 56, 59, 56, 45, 49, 52, 49][i % 16] - 12, sw * 0.9, 0.5), 900), 1.0)
+                P.pon(t + sw * 0.66, hat(), 0.18); P.pon(t, hat(), 0.12)
+                if i % 2 == 1: P.pon(t, lp(sum(pluck(m, 0.2, 2200) for m in acordes[k4]), 1800), 0.7)
+                if i % 8 == 6: P.pon(t, lp(silbido([69, 72, 76, 74][(i // 8) % 4], 0.5, 0.05), 2500))
+            P.pon(t0, crujido(t1 - t0, 0.06))
+        elif k == '80':
+            b = 0.25; raiz = [45, 41, 43, 40]
+            for i, t in enumerate(np.arange(t0, t1, b / 2)):
+                r = raiz[(i // 8) % 4]; P.pon(t, bajo(r + (12 if i % 2 else 0), 0.11, 900), 0.8)
+                if i % 4 == 0: P.pon(t, kick(0.9))
+                if i % 8 == 4: P.pon(t, clap(), 0.9); P.pon(t, lp(rng.standard_normal(int(0.4 * SR)) * env(int(0.4 * SR), 0.002, 0.35), 3000) * 0.12)
+            for j, t in enumerate(np.arange(t0, t1, 1.0)): P.pon(t, pad([[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 55, 59]][j % 4], 1.0, 2200, 0.05), 0.9)
+        elif k == '00':
+            for i, t in enumerate(np.arange(t0, t1, 0.125)):
+                if i % 4 == 0: P.pon(t, kick(0.85))
+                P.pon(t, hat(), 0.3); P.pon(t, chip([76, 79, 83, 79, 76, 72, 74, 79][i % 8], 0.1, 0.07))
+                if i % 8 == 4: P.pon(t, clap(), 0.5)
+        elif k == '20':
+            for i, t in enumerate(np.arange(t0, t1, 0.4)):
+                if i % 4 in (0, 3): P.pon(t + 0.03, kick(0.6))
+                if i % 4 == 2: P.pon(t + 0.05, clap(), 0.35)
+                P.pon(t + 0.2, hat(), 0.15)
+            for j, t in enumerate(np.arange(t0, t1, 1.6)): P.pon(t, pad([[53, 57, 60, 64], [50, 53, 57, 60]][j % 2], 1.6, 900, 0.2), 1.1)
+            P.pon(t0, crujido(t1 - t0, 0.03))
+        elif k == 'ya':
+            P.pon(t0, pad([48, 55, 60], tap - t0, 1500, 0.1), 0.6)
+            for i, t in enumerate(np.arange(t0, tap, 0.5)): P.pon(t, pluck(79, 0.05, 4000), 0.15)
+            P.pon(tap - 0.5, riser(0.5, 0.2)); P.pon(tap, kick(1.2)); P.pon(tap, pad([60, 64, 67, 72], D - tap, 3200, 0.02), 1.2)
+            for i, m in enumerate([72, 76, 79, 84]): P.pon(tap + i * 0.1, sum(guitarra(x, 0.35, 0.09) for x in [m, m - 12]))
+            for i, t in enumerate(np.arange(tap + 0.4, D, 0.125)):
+                if i % 4 == 0: P.pon(t, kick(0.9))
+                if i % 8 == 4: P.pon(t, clap(), 0.7)
+                P.pon(t, hat(), 0.4); P.pon(t, guitarra([60, 64, 67, 72, 76, 72, 67, 64][i % 8], 0.12, 0.13))
+        if t0 > 0.5: P.pon(t0 - 0.2, rebobina(0.35, 0.3))
+    return P.x
 def guarda(x, dst):
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.9; d = int(0.011 * SR); L = x; R = np.concatenate([np.zeros(d), x[:-d]]) * 0.92 + x * 0.08
     pcm = (np.stack([L, R], 1) * 32767).astype(np.int16); tmp = dst + '.wav'
@@ -409,4 +455,4 @@ if __name__ == '__main__':
     tema, dst = sys.argv[1], sys.argv[2]
     if tema == 'thriller': guarda(thriller(), dst)
     else:
-        import json; q = json.loads(sys.argv[3]); guarda({'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio}.get(tema, intenso)(q), dst)
+        import json; q = json.loads(sys.argv[3]); guarda({'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas}.get(tema, intenso)(q), dst)
