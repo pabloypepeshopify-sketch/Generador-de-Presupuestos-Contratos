@@ -202,3 +202,7 @@ Hipótesis: un precio es un **dato frío, no una costumbre**. Los que funcionan 
 ## ✅ «¿Qué pasa al entrar a un bar en cada país?» (`entrar`, 18,7 s): bien en YouTube y TikTok (15 dic)
 Confirma la regla: **países + costumbre real con gag visual** (no solo el idioma ni un dato frío). Personaje nuevo (mochilero con mochila gigante, bigote y sombrero) y una puerta en cada país como hilo conductor. Gags que funcionan: grito colectivo con susto (Japón), te echan a la puerta (EE. UU.), pantalla en blanco y negro con «PAUSA» y fantasma (Francia), todo el bar contesta (España).
 → Seguir la serie con el mismo mochilero (p. ej. «al salir», «al brindar»).
+
+## ✅ «¿Qué pasa al salir de un bar en cada país?» (`salir`, 19,4 s): bien en IG, regular en YouTube (18 dic)
+Parte 2 del mochilero. Gags: reverencias que no acaban (Japón), caja para llevar con 2 patatas (EE. UU.), limoncello cuando ya te ibas (Italia), barba que crece esperando la cuenta (Francia), «bueno, me voy» y 30 min en la puerta (España).
+→ La serie del mochilero aguanta en IG. En YouTube rinde menos la «parte 2»: mejor que cada vídeo se entienda solo, sin depender de la serie.
