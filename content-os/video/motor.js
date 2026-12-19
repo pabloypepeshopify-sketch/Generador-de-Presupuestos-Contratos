@@ -8425,8 +8425,8 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
       case 17: mira(this.cli.e20.cabeza, -0.35 + d * 0.06, 0.08, -1.25 + d * 0.15, 48, -0.22); rol = -0.06; break;
       case 18: { const q = ease(clamp(d / 0.44)); pon(lerp(-1.8, -0.6, q), 2.0, -2.9 + q * 0.6, M.x, 1.0, M.z + 0.3, 58); rol = 0.1 * (1 - q); break; }
       case 19: { const q = this.cen, pp = new THREE.Vector3(this.nrm.z, 0, -this.nrm.x), k = 1 - d * 0.12; pon(q.x - off + pp.x * 0.42 * k + this.nrm.x * 0.62 * k, q.y + 0.22, q.z + pp.z * 0.42 * k + this.nrm.z * 0.62 * k, q.x - off + this.nrm.x * 0.12, q.y + 0.02, q.z + this.nrm.z * 0.12, 50); break; }
-      case 20: pon(M.x + 0.1, 1.95 - d * 0.1, M.z - 2.0 + d * 0.25, M.x - 0.3, 1.15, M.z + 0.4, 54); break;
-      case 21: pon(M.x + 0.42, 1.62, M.z - 1.02 + d * 0.12, M.x - 0.15, 1.3, M.z + 0.45, 48 - d * 4); rol = 0.04; break;
+      case 20: pon(M.x - 1.35 + d * 0.15, 1.9 - d * 0.1, M.z - 1.55 + d * 0.2, M.x - 0.35, 1.05, M.z + 0.35, 56); break;
+      case 21: pon(M.x + 0.75, 1.68, M.z - 1.55 + d * 0.15, M.x - 0.45, 1.2, M.z + 0.55, 54 - d * 4); rol = 0.03; break;
     }
     if (rol) cam.rotateZ(rol);
     if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
@@ -8486,7 +8486,7 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
     if (entre(t, c.abuelo - 0.12, I.ya)) { C.save(); C.strokeStyle = '#fff'; C.lineWidth = 12; C.lineCap = 'round'; const bx = W / 2, by = 860, s = 250 + Math.sin(t * 4) * 12;
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { C.beginPath(); C.moveTo(bx + a * s, by + b * (s - 70)); C.lineTo(bx + a * s, by + b * s); C.lineTo(bx + a * (s - 70), by + b * s); C.stroke(); }); C.restore();
       boc(t < c.servilleta ? 'Buscando QR…' : '…eso es una servilleta, abuelo', W / 2, 560, c.abuelo - 0.05, I.ya, '#fff', t < c.servilleta ? 54 : 46); }
-    boc('¿Y esto cómo se abre?', W / 2, 360, c.qr + 0.1, c.abuelo - 0.12, '#fff', 52);
+    boc('¿Y esto cómo se abre?', W / 2, 1180, c.qr + 0.1, c.abuelo - 0.12, '#fff', 52);
     // ahora
     if (t > c.tap + 0.1 && t < c.cual - 0.05) { const a0 = c.tap + 0.1, k = entra(t, a0); C.save(); C.translate(W / 2, 470); C.scale(k, k); C.rotate(-0.04); C.font = `900 64px Inter, ${FUENTE}`; const w2 = C.measureText('PEDIDO EN 2 SEG').width + 150; C.fillStyle = '#86efac'; rr(C, -w2 / 2, -58, w2, 116, 40); C.fill(); C.fillStyle = '#16a34a'; C.beginPath(); C.arc(-w2 / 2 + 62, 0, 34, 0, 7); C.fill(); check(C, -w2 / 2 + 62, 2, 1.1, '#fff'); C.fillStyle = '#0b3d1e'; C.textAlign = 'left'; C.textBaseline = 'middle'; C.fillText('PEDIDO EN 2 SEG', -w2 / 2 + 112, 4); C.restore(); }
     if (t > c.cual - 0.12) { const k = entra(t, c.cual - 0.12); C.save(); C.translate(W / 2, 380); C.scale(k, k); C.font = `900 60px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = '¿Cuántas has vivido tú?'; const w2 = C.measureText(l).width + 50; C.fillStyle = '#fff'; rr(C, -w2 / 2, -50, w2, 100, 18); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, 3); C.restore(); }
