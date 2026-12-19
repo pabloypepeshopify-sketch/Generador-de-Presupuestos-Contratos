@@ -8331,7 +8331,7 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
     this.cli = { e50: cli('#3a2418', 'e50'), e80: cli('#3a2418', 'e80', '#3a2418'), e00: cli('#6b5a4a', 'e00', '#6b5a4a'), e20: cli('#d6d6d6', 'e20', '#e8e8e8', true), ya: cli('#d6d6d6', 'ya', '#e8e8e8', true) };
     this.nieto = muneco({ camisa: '#f97316', pantalon: '#3a3d48', pelo: '#5a3a1a', peinado: 'corto', piel: '#eab48a' }); this.nieto.sentar(); this.nieto.g.position.set(M.x, 0, M.z - 0.72); B.ya.mundo.add(this.nieto.g);
     // camareros de cada época
-    bigote(this.camK.e50, '#141010');
+    bigote(this.camK.e50, '#141010'); this.barman = muneco({ camisa: '#fbfaf5', pantalon: '#1d1b22', pelo: '#141010', peinado: 'corto', piel: '#e2a77e', pajarita: '#1d1b22' }); bigote(this.barman, '#141010'); this.barman.g.position.set(-3.1, 0, -6.05); B.e50.mundo.add(this.barman.g);
     const k80 = this.k80 = muneco({ camisa: '#d9a62a', pantalon: '#4a3220', pelo: '#3a2418', peinado: 'corto', piel: '#e2a77e', delantal: '#f5efe0' }); bigote(k80, '#2a1a10').scale.set(1.4, 1.6, 1); B.e80.mundo.add(k80.g);
     const k00 = this.k00 = muneco({ camisa: '#d62839', pantalon: '#1d1b22', pelo: '#1a1a1a', peinado: 'corto', piel: '#e8bf98' }); B.e00.mundo.add(k00.g);
     const k20 = this.k20 = muneco({ camisa: '#1d1b22', pantalon: '#1d1b22', pelo: '#7a3d1d', peinado: 'mono', piel: '#f0c29a', delantal: '#7a4a26' }); B.e20.mundo.add(k20.g);
@@ -8343,8 +8343,8 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
     // PDA (2000)
     const pantPDA = ok => texK(128, 192, (x, w, h) => { x.fillStyle = ok ? '#a8c98a' : '#d62839'; x.fillRect(0, 0, w, h); x.fillStyle = ok ? '#1f3a14' : '#fff'; x.font = '900 30px Inter, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; if (ok) { ['MESA 4', '1 CAÑA', '1 TINTO'].forEach((l, i) => x.fillText(l, w / 2, 45 + i * 45)); } else { x.font = '900 34px Inter, sans-serif'; x.fillText('⚠', w / 2, 60); x.fillText('ERROR', w / 2, 120); } });
     this.pda = new THREE.Group(); this.pda.add(caja(0.1, 0.17, 0.025, '#8d939c', 0.008)); const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.08, 8), matJ('#2a2d33', 0.5)); ant.position.set(0.035, 0.12, 0); this.pda.add(ant);
-    this.pdaOk = new THREE.Mesh(new THREE.PlaneGeometry(0.075, 0.1), new THREE.MeshBasicMaterial({ map: pantPDA(true), toneMapped: false })); this.pdaOk.position.set(0, 0.015, 0.0135); this.pda.add(this.pdaOk);
-    this.pdaErr = new THREE.Mesh(new THREE.PlaneGeometry(0.075, 0.1), new THREE.MeshBasicMaterial({ map: pantPDA(false), toneMapped: false })); this.pdaErr.position.set(0, 0.015, 0.014); this.pda.add(this.pdaErr);
+    this.pdaOk = new THREE.Mesh(new THREE.PlaneGeometry(0.075, 0.1), new THREE.MeshBasicMaterial({ map: pantPDA(true), toneMapped: false })); this.pdaOk.position.set(0, 0.015, 0.0135); this.pdaOk.rotation.z = Math.PI; this.pda.add(this.pdaOk);
+    this.pdaErr = new THREE.Mesh(new THREE.PlaneGeometry(0.075, 0.1), new THREE.MeshBasicMaterial({ map: pantPDA(false), toneMapped: false })); this.pdaErr.position.set(0, 0.015, 0.014); this.pdaErr.rotation.z = Math.PI; this.pda.add(this.pdaErr);
     this.pda.position.set(0, -0.07, 0.05); this.pda.rotation.x = -1.0; k00.bD.mano.add(this.pda);
     this.lapiz = boli(); this.lapiz.material = matJ('#2a2d33', 0.4); this.lapiz.position.set(0, -0.05, 0.03); this.lapiz.rotation.x = 0.6; k00.bI.mano.add(this.lapiz);
     // QR (2020)
@@ -8359,11 +8359,11 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
     const tj = this.tjE = tarjetaMenu(); tj.scale.setScalar(0.3); tj.position.set(M.x + 0.35, 0.79, M.z + 0.05); tj.rotation.y = 0.6 + Math.PI; B.ya.mundo.add(tj);
     B.ya.mundo.updateMatrixWorld(true); this.cen = tj.userData.centro().clone(); this.nrm = new THREE.Vector3(-Math.sin(0.6), 0, -Math.cos(0.6)); this.ph = this.cen.clone().addScaledVector(this.nrm, 0.07);
     this.mv = movil(); this.mv.scale.setScalar(0.34); this.mv.visible = false; B.ya.mundo.add(this.mv); this.on = ondas();
-    const w = palabras, c = this.c = { setenta: cue('setenta'), e50: cue('1950'), nada: cue('nada'), cantaba: cue('cantaba'), e80: cue('1980'), boli: cue('boli'), letra: cue('letra'), entendia: cue('entendia'), e00: cue('2000'), pitaba: cue('pitaba'), cuando: cue('cuando'), e20: cue('2020'), qr: cue('qr'), abuelo: cue('abuelo'), servilleta: cue('servilleta'), ya: cue('y', 3) - 0.08, tarjeta: cue('tarjeta'), pedido: cue('pedido'), cual: cue('cuantas') };
+    const w = palabras, c = this.c = { setenta: cue('setenta'), e50: cue('1950'), nada: cue('nada'), cantaba: cue('cantaba'), e80: cue('1980'), boli: cue('boli'), letra: cue('letra'), entendia: cue('entendia'), e00: cue('2000'), pitaba: cue('pitaba'), cuando: cue('cuando'), e20: cue('2020'), qr: cue('qr'), abuelo: cue('abuelo'), servilleta: cue('servilleta'), ya: cue('y', 3) - 0.08, tarjeta: cue('tarjeta'), pedido: cue('pedido'), cual: cue('cuantas'), bar: cue('bar'), camarero: cue('camarero'), barra: cue('barra'), libreta: cue('libreta'), maquinita: cue('maquinita'), camara: cue('camara'), tocas: cue('tocas') };
     c.fin = w[w.length - 1].fin + 0.3; duracion = c.fin; c.tap = c.tarjeta + 0.15;
     this.ini = { e50: c.e50 - 0.1, e80: c.e80 - 0.1, e00: c.e00 - 0.1, e20: c.e20 - 0.1, ya: c.ya };
-    const I = this.ini; this.cortes = [0, I.e50, c.cantaba - 0.12, I.e80, c.letra - 0.1, I.e00, c.cuando - 0.12, I.e20, c.abuelo - 0.12, I.ya, c.tap + 0.35];
-    efectos = [['hit', 0.03], ['murmullo1', 0.1], ['whoosh', 0.3], ...['e80', 'e00', 'e20'].map(k => ['whoosh', I[k] - 0.05]), ['rayado', I.ya - 0.05], ['pop', c.nada], ['hit', c.cantaba], ['murmullo2', c.cantaba + 0.1], ['tick', c.boli], ['tick', c.boli + 0.3], ['tick', c.boli + 0.6], ['pop', c.letra], ['whoosh', c.entendia - 0.1], ['buzz', c.pitaba], ['buzz', c.pitaba + 0.25], ['hit', c.cuando + 0.15], ['hit', c.cuando + 0.45], ['pop', c.qr], ['camara', c.abuelo + 0.4], ['camara', c.servilleta + 0.1], ['tap', c.tap], ['ding', c.tap + 0.15], ['clink', c.pedido + 0.2], ['pop', c.cual]];
+    const I = this.ini; this.cortes = [0, c.bar, I.e50, c.camarero - 0.08, c.nada - 0.08, c.cantaba - 0.12, c.barra - 0.1, I.e80, c.libreta - 0.08, c.boli - 0.1, c.letra - 0.1, I.e00, c.maquinita - 0.08, c.pitaba - 0.05, c.cuando - 0.12, I.e20, c.abuelo - 0.12, c.camara - 0.1, I.ya, c.tocas - 0.08, c.tap + 0.35, c.cual - 0.12];
+    efectos = [['hit', 0.03], ['murmullo1', 0.1], ['whoosh', 0.3], ...['e80', 'e00', 'e20'].map(k => ['whoosh', I[k] - 0.05]), ['rayado', I.ya - 0.05], ['pop', c.nada], ['hit', c.cantaba], ['murmullo2', c.cantaba + 0.1], ['tick', c.boli], ['tick', c.boli + 0.3], ['tick', c.boli + 0.6], ['pop', c.letra], ['whoosh', c.entendia - 0.1], ['buzz', c.pitaba], ['buzz', c.pitaba + 0.25], ['hit', c.cuando + 0.15], ['hit', c.cuando + 0.45], ['pop', c.qr], ['camara', c.abuelo + 0.4], ['camara', c.servilleta + 0.1], ['tap', c.tap], ['ding', c.tap + 0.15], ['clink', c.pedido + 0.2], ['pop', c.cual], ['pop', c.camarero], ['pop', c.libreta], ['pop', c.maquinita], ['pop', c.barra + 0.1], ['whoosh', c.bar - 0.05], ['whoosh', c.tocas - 0.1]];
     this.musica = 'decadas_ritmo'; this.volMusica = 0.4;
   },
   era(t) { const I = this.ini; return t < I.e80 ? 'e50' : t < I.e00 ? 'e80' : t < I.e20 ? 'e00' : t < I.ya ? 'e20' : 'ya'; },
@@ -8376,8 +8376,11 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
     const apunta = (m, k = 1) => { m.bD.hombro.rotation.set(-1.15, 0, -0.25); m.bD.codo.rotation.x = -0.9; m.bI.hombro.rotation.set(-1.0, 0, 0.35); m.bI.codo.rotation.x = -1.0 + Math.sin(t * 16) * 0.12 * k; m.cabeza.rotation.x = 0.3; };
     // 1950: lo memoriza… y lo canta a la barra
     if (E === 'e50') { const k = this.camK.e50; k.bandeja.visible = false;
-      if (t < c.cantaba - 0.12) { deLado(k, M.x + 0.72, M.z + 0.22, -Math.PI / 2); k.bD.hombro.rotation.set(0.35, 0, 0.15); k.bI.hombro.rotation.set(0.35, 0, -0.15); k.cabeza.rotation.x = 0.12 * Math.sin(t * 6); k.cabeza.rotation.y = 0; if (t > c.nada - 0.1) { k.cejas.forEach((ce, q) => (ce.rotation.z = (q ? -1 : 1) * 0.3)); } cl.hablar(t, 0.8); }
-      else { deLado(k, M.x + 0.72, M.z + 0.22, -2.5); const g = Math.min(1, (t - c.cantaba + 0.12) / 0.2); k.bD.hombro.rotation.set(-2.3 * g, 0, -0.7 * g); k.bI.hombro.rotation.set(-2.3 * g, 0, 0.7 * g); k.bD.codo.rotation.x = k.bI.codo.rotation.x = -1.3 * g; k.boca.scale.set(1.6, 1.2 + 0.4 * Math.sin(t * 30), 0.6); k.cabeza.rotation.x = -0.25; k.raiz.rotation.x = -0.12; } }
+      if (t < c.cantaba - 0.12) { deLado(k, M.x + 0.72, M.z + 0.22, -Math.PI / 2); k.bD.hombro.rotation.set(0.35, 0, 0.15); k.bI.hombro.rotation.set(0.35, 0, -0.15); k.cabeza.rotation.x = 0.12 * Math.sin(t * 6); k.cabeza.rotation.y = 0; cl.hablar(t, 0.8);
+        if (entre(t, c.camarero - 0.1, c.nada - 0.08)) { const q = prog(t, c.camarero - 0.1, c.camarero + 0.15); k.bI.hombro.rotation.set(-2.4 * q, 0, 0.75 * q); k.bI.codo.rotation.x = -2.1 * q; k.cabeza.rotation.z = 0.15 * q; k.boca.scale.set(1.3, 0.35, 0.5); k.cejas.forEach((ce, q2) => (ce.rotation.z = (q2 ? 1 : -1) * 0.3 * q)); }
+        if (t > c.nada - 0.08) { const q = prog(t, c.nada - 0.08, c.nada + 0.12); [k.bD, k.bI].forEach((b, j) => { b.hombro.rotation.set(-0.5 * q, 0, (j ? 1 : -1) * 1.0 * q); b.codo.rotation.x = -1.1 * q; }); k.raiz.position.y = 0.03 * q; k.cejas.forEach((ce, q2) => { ce.rotation.z = (q2 ? -1 : 1) * 0.3; ce.position.y = 0.11; }); k.boca.scale.set(1.4, 0.5, 0.5); } }
+      else { deLado(k, M.x + 0.72, M.z + 0.22, -2.5); const g = Math.min(1, (t - c.cantaba + 0.12) / 0.2); k.bD.hombro.rotation.set(-2.3 * g, 0, -0.7 * g); k.bI.hombro.rotation.set(-2.3 * g, 0, 0.7 * g); k.bD.codo.rotation.x = k.bI.codo.rotation.x = -1.3 * g; k.boca.scale.set(1.6, 1.2 + 0.4 * Math.sin(t * 30), 0.6); k.cabeza.rotation.x = -0.25; k.raiz.rotation.x = -0.12; }
+      const bm = this.barman; bm.reset(); bm.respirar(t, 5); if (t > c.barra - 0.05) { const q = prog(t, c.barra - 0.05, c.barra + 0.15); bm.bD.hombro.rotation.set(-2.6 * q, 0, -0.3); bm.bD.codo.rotation.x = -0.6 * q; bm.raiz.position.y = 0.08 * Math.max(0, Math.sin((t - c.barra) * 14)); bm.boca.scale.set(1.5, 1.1, 0.5); } }
     // 1980: libreta y boli en la oreja
     if (E === 'e80') { const k = this.k80; deLado(k, M.x + 0.72, M.z + 0.22, -Math.PI / 2); const enMano = t > c.boli - 0.05; this.boliOreja.visible = !enMano; this.boliMano.visible = enMano;
       if (!enMano) { k.bD.hombro.rotation.set(-1.15, 0, -0.25); k.bD.codo.rotation.x = -0.9; const q = clamp((t - c.boli + 0.45) / 0.4); k.bI.hombro.rotation.set(-0.2 - 2.4 * q, 0, 0.2 + 0.5 * q); k.bI.codo.rotation.x = -1.4 * q; }
@@ -8398,26 +8401,43 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
     // cámara
     let nC = 0; this.cortes.forEach((a, i) => { if (t >= a) nC = i; }); const d = t - this.cortes[nC]; let fov = 50; cam.up.set(0, 1, 0);
     const pon = (px, py, pz, lx, ly, lz, f) => { cam.position.set(px + off, py, pz); cam.lookAt(lx + off, ly, lz); fov = f; };
+    const orb = (cx, cy, cz, r, ang, h, f) => pon(cx + Math.sin(ang) * r, h, cz - Math.cos(ang) * r, cx, cy, cz, f);
+    let rol = 0; const vv = new THREE.Vector3();
+    const mira = (o, ox, oy, oz, f, ly = 0) => { o.getWorldPosition(vv); pon(vv.x - off + ox, vv.y + oy, vv.z + oz, vv.x - off, vv.y + ly, vv.z, f); };
     switch (nC) {
-      case 0: { const z = 1 - ease(clamp(t / 2.2)); pon(M.x - 0.9 - z * 0.6, 1.75 + z * 0.3, M.z - 1.5 - z * 1.2, M.x + 0.3, 1.3, M.z + 0.35, 54); break; }
-      case 1: pon(M.x - 0.75 + d * 0.05, 1.6, M.z - 1.5 + d * 0.08, M.x + 0.35, 1.4, M.z + 0.35, 54); break;
-      case 2: pon(M.x - 0.15, 1.3, M.z - 1.05, M.x + 0.72, 1.62, M.z + 0.22, 52 - d * 3); break;
-      case 3: pon(M.x - 0.45 + d * 0.04, 1.55, M.z - 1.15, M.x + 0.45, 1.35, M.z + 0.3, 50); break;
-      case 4: pon(M.x + 0.15, 1.6, M.z - 0.55, M.x + 0.72, 1.3, M.z + 0.22, 44); break;
-      case 5: pon(M.x - 0.45 + d * 0.04, 1.55, M.z - 1.15, M.x + 0.45, 1.35, M.z + 0.3, 50); break;
-      case 6: pon(M.x + 0.05, 1.5, M.z - 0.95, M.x + 0.72, 1.38, M.z + 0.22, 50); break;
-      case 7: pon(M.x - 0.24, 1.06, M.z - 0.58 + d * 0.06, M.x - 0.08, 1.1, M.z + 0.6, 50); break;
-      case 8: pon(M.x - 0.95, 1.45, M.z - 0.75, M.x + 0.05, 1.05, M.z + 0.5, 52); break;
-      case 9: { const q = this.cen, pp = new THREE.Vector3(this.nrm.z, 0, -this.nrm.x); pon(q.x - off + pp.x * 0.42 + this.nrm.x * 0.62, q.y + 0.22, q.z + pp.z * 0.42 + this.nrm.z * 0.62, q.x - off + this.nrm.x * 0.12, q.y + 0.02, q.z + this.nrm.z * 0.12, 50); break; }
-      case 10: pon(M.x + 0.1, 1.95, M.z - 2.0 + d * 0.12, M.x - 0.3, 1.15, M.z + 0.4, 54); break;
+      case 0: { const q = ease(clamp(t / 1.0)); pon(lerp(-1.7, -0.95, q), lerp(2.15, 1.72, q), lerp(-3.7, -2.0, q), M.x + 0.3, 1.32, M.z + 0.3, lerp(60, 52, q)); rol = 0.08 * (1 - q); break; }
+      case 1: pon(M.x - 0.35 + d * 0.12, 1.56, M.z - 1.25 + d * 0.22, M.x + 0.4, 1.45, M.z + 0.3, 50); break;
+      case 2: orb(M.x + 0.35, 1.3, M.z + 0.2, 1.9, -0.95 + d * 0.32, 1.68, 54); break;
+      case 3: mira(this.camK.e50.cabeza, -1.3 + d * 0.2, 0.06, -0.8 + d * 0.12, 46, -0.14); rol = 0.07; break;
+      case 4: mira(this.camK.e50.raiz, -1.7 + d * 0.25, 1.5, -1.05 + d * 0.12, 52, 1.38); rol = -0.05; break;
+      case 5: pon(M.x - 0.15 + d * 0.1, 1.28, M.z - 1.05 + d * 0.15, M.x + 0.72, 1.62, M.z + 0.22, 52 - d * 8); rol = -0.06; break;
+      case 6: pon(-2.75, 1.75, -4.3 + d * 0.2, -3.1, 1.5, -6.05, 44 - d * 6); rol = 0.06; break;
+      case 7: orb(M.x + 0.4, 1.3, M.z + 0.25, 1.65, -0.55 + d * 0.22, 1.62, 52); break;
+      case 8: mira(this.libreta, 0.32, 0.42, 0.3 - d * 0.05, 46, 0.02); rol = 0.05; break;
+      case 9: mira(this.k80.cabeza, -1.3 + d * 0.2, 0.05, -0.8 + d * 0.1, 46, -0.14); rol = -0.06; break;
+      case 10: pon(M.x + 0.15, 1.6, M.z - 0.55 + d * 0.05, M.x + 0.72, 1.3, M.z + 0.22, 44); break;
+      case 11: orb(M.x + 0.4, 1.3, M.z + 0.25, 1.65, 0.25 - d * 0.3, 1.62, 52); break;
+      case 12: mira(this.pda, 0.32, 0.42, 0.3 - d * 0.05, 46, 0.02); rol = 0.06; break;
+      case 13: mira(this.k00.cabeza, -1.2 + d * 0.25, 0.04, -0.72 + d * 0.15, 46 - d * 6, -0.12); break;
+      case 14: pon(M.x + 0.05, 1.5, M.z - 0.95 + d * 0.1, M.x + 0.72, 1.38, M.z + 0.22, 50); rol = 0.08 * Math.sin(t * 18); break;
+      case 15: pon(M.x - 0.24, 1.06 + d * 0.04, M.z - 0.62 + d * 0.12, M.x - 0.08, 1.1, M.z + 0.6, 50); break;
+      case 16: pon(M.x - 0.95 + d * 0.12, 1.45, M.z - 0.78 + d * 0.12, M.x + 0.05, 1.05, M.z + 0.5, 52); rol = 0.05; break;
+      case 17: mira(this.cli.e20.cabeza, -0.35 + d * 0.06, 0.08, -1.25 + d * 0.15, 48, -0.22); rol = -0.06; break;
+      case 18: { const q = ease(clamp(d / 0.44)); pon(lerp(-1.8, -0.6, q), 2.0, -2.9 + q * 0.6, M.x, 1.0, M.z + 0.3, 58); rol = 0.1 * (1 - q); break; }
+      case 19: { const q = this.cen, pp = new THREE.Vector3(this.nrm.z, 0, -this.nrm.x), k = 1 - d * 0.12; pon(q.x - off + pp.x * 0.42 * k + this.nrm.x * 0.62 * k, q.y + 0.22, q.z + pp.z * 0.42 * k + this.nrm.z * 0.62 * k, q.x - off + this.nrm.x * 0.12, q.y + 0.02, q.z + this.nrm.z * 0.12, 50); break; }
+      case 20: pon(M.x + 0.1, 1.95 - d * 0.1, M.z - 2.0 + d * 0.25, M.x - 0.3, 1.15, M.z + 0.4, 54); break;
+      case 21: pon(M.x + 0.42, 1.62, M.z - 1.02 + d * 0.12, M.x - 0.15, 1.3, M.z + 0.45, 48 - d * 4); rol = 0.04; break;
     }
+    if (rol) cam.rotateZ(rol);
     if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
-    this.desenfoque = nC > 0 && d < 0.08 ? 10 * (1 - d / 0.08) : 0;
+    this.desenfoque = nC > 0 && d < 0.08 ? 10 * (1 - d / 0.08) : 0; this.nC = nC; this.dC = d;
     vigilarCamara(t, [cl, this.camK.e50, this.k80, this.k00, this.k20, this.nieto, this.camK.ya].filter(m => m.g.parent && m.g.parent.visible));
   },
   fx(t) { const c = this.c; let temblor = 0, zoom = 1, flash = 0;
     for (const [g, f] of [[c.cantaba, 9], [c.pitaba, 5], [c.cuando + 0.15, 6], [c.tap, 5]]) { const d = t - g; if (d >= 0 && d < 0.4) { temblor = Math.max(temblor, (1 - d / 0.4) * f); zoom = Math.max(zoom, 1 + 0.05 * (1 - d / 0.4)); } }
     { const d = t - this.ini.ya; if (d >= 0 && d < 0.15) flash = 0.7 * (1 - d / 0.15); }
+    { const d = t - c.camara - 0.4; if (d >= 0 && d < 0.12) flash = Math.max(flash, 0.6 * (1 - d / 0.12)); }
+    if (this.nC > 0 && this.dC < 0.22) zoom = Math.max(zoom, 1 + 0.11 * (1 - ease(this.dC / 0.22)));
     return { desenfoque: this.desenfoque, temblor, zoom, flash }; },
   capa(t) {
     const c = this.c, E = this.era(t), I = this.ini, fr = Math.floor(t * 30);
@@ -8451,8 +8471,12 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
     if (t < I.e50 + 0.2) { C.save(); C.translate(W / 2, 360); C.textAlign = 'center'; C.textBaseline = 'middle'; C.font = `900 64px Inter, ${FUENTE}`;
       [['¿CÓMO SE PEDÍA EN UN BAR', '#fff'], ['HACE 70 AÑOS? 😳', '#ffd34d']].forEach(([l, col], i) => { const w2 = C.measureText(l).width + 46; C.fillStyle = col; rr(C, -w2 / 2, i * 92 - 44, w2, 86, 16); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, i * 92 + 3); }); C.restore();
       if (t > 0.9) { const k2 = entra(t, 0.9); C.save(); C.translate(W / 2, 1060); C.rotate(-0.05); C.scale(k2, k2); C.fillStyle = '#d62839'; rr(C, -330, -56, 660, 112, 56); C.fill(); C.textAlign = 'center'; C.textBaseline = 'middle'; T('📼 5 ÉPOCAS · 1 BAR', 0, 4, 50, '#fff'); C.restore(); } }
+    // pegatinas que saltan en las palabras clave
+    const pega = (em, X, Y, a, b, tam = 170, giro = 0.25) => { if (!entre(t, a, b)) return; const k = entra(t, a, 0.3); C.save(); C.translate(X, Y + Math.sin((t - a) * 9) * 8); C.rotate(Math.sin((t - a) * 7) * 0.12 + giro * (1 - k)); C.scale(k, k); C.font = `${tam}px ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; C.shadowColor = 'rgba(0,0,0,0.45)'; C.shadowBlur = 20; C.fillText(em, 0, 0); C.restore(); };
+    pega('🧠', W - 210, 760, c.camarero, c.nada - 0.08); pega('🤷', 210, 820, c.nada, c.cantaba - 0.12); pega('👍', W - 200, 820, c.barra, I.e80, 190); pega('🗒️', 220, 780, c.libreta, c.boli - 0.1); pega('✏️', W - 220, 760, c.boli, c.letra - 0.1);
+    pega('📟', 230, 800, c.maquinita, c.pitaba - 0.05); pega('💥', W - 230, 880, c.cuando + 0.12, I.e20, 200); pega('📱', W - 220, 780, c.qr + 0.1, c.abuelo - 0.12); pega('🧓', 220, 1000, c.abuelo, c.camara - 0.1); pega('⚡', W - 220, 820, c.tap, c.tap + 0.35, 200); pega('🤯', W - 210, 760, c.cual - 0.1, c.fin, 180);
     // 1950
-    boc('📝❌ NI UNA NOTA', W / 2 - 40, 360, c.nada - 0.05, c.cantaba - 0.12, '#fff', 54);
+    boc('📝❌ NI UNA NOTA', W / 2 - 40, 900, c.nada - 0.05, c.cantaba - 0.12, '#fff', 54);
     if (entre(t, c.cantaba - 0.05, I.e80)) { const k = entra(t, c.cantaba - 0.05); C.save(); C.translate(W / 2 + (az() - 0.5) * 12, 600 + (az() - 0.5) * 12); C.rotate(-0.05); C.scale(k, k); C.textAlign = 'center'; C.textBaseline = 'middle'; C.fillStyle = '#fff'; C.strokeStyle = '#111'; C.lineWidth = 10; rr(C, -400, -120, 800, 240, 40); C.fill(); C.stroke(); T('📢 ¡MARCHANDO UNA', 0, -40, 66, '#111'); T('DE CALAMARES!', 0, 48, 74, '#d62839'); C.restore(); }
     // 1980: la letra que solo entiende él
     if (entre(t, c.letra - 0.1, I.e00)) { const k = entra(t, c.letra - 0.1), giro = Math.PI * prog(t, c.entendia - 0.15, c.entendia + 0.3); C.save(); C.fillStyle = 'rgba(0,0,0,0.35)'; C.fillRect(0, 0, W, H); C.translate(W / 2, 820); C.scale(k, k); C.rotate(-0.06 + giro);
