@@ -8336,16 +8336,16 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
     const k00 = this.k00 = muneco({ camisa: '#d62839', pantalon: '#1d1b22', pelo: '#1a1a1a', peinado: 'corto', piel: '#e8bf98' }); B.e00.mundo.add(k00.g);
     const k20 = this.k20 = muneco({ camisa: '#1d1b22', pantalon: '#1d1b22', pelo: '#7a3d1d', peinado: 'mono', piel: '#f0c29a', delantal: '#7a4a26' }); B.e20.mundo.add(k20.g);
     // libreta y boli (80)
-    this.libreta = new THREE.Group(); this.libreta.add(caja(0.12, 0.16, 0.012, '#fbf6e4', 0.003)); this.libreta.add(enK(caja(0.125, 0.02, 0.016, '#c0392b', 0.004), 0, 0.085, 0)); this.libreta.position.set(0, -0.06, 0.05); this.libreta.rotation.x = -0.9; k80.bD.mano.add(this.libreta);
+    this.libreta = new THREE.Group(); this.libreta.add(caja(0.12, 0.16, 0.012, '#fbf6e4', 0.003)); this.libreta.add(enK(caja(0.125, 0.02, 0.016, '#c0392b', 0.004), 0, 0.085, 0)); this.libreta.position.set(0, -0.1, 0.09); this.libreta.rotation.x = -0.9; k80.bD.mano.add(this.libreta);
     const boli = () => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.15, 8), matJ('#1d4ed8', 0.4)); return b; };
     this.boliOreja = boli(); this.boliOreja.position.set(-0.215, 0.05, 0.02); this.boliOreja.rotation.set(0.3, 0, 1.2); k80.cabeza.add(this.boliOreja);
     this.boliMano = boli(); this.boliMano.position.set(0, -0.05, 0.03); this.boliMano.rotation.x = 0.6; k80.bI.mano.add(this.boliMano);
     // PDA (2000)
-    const pantPDA = ok => texK(128, 192, (x, w, h) => { x.fillStyle = ok ? '#a8c98a' : '#d62839'; x.fillRect(0, 0, w, h); x.fillStyle = ok ? '#1f3a14' : '#fff'; x.font = '900 30px Inter, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; if (ok) { ['MESA 4', '1 CAÑA', '1 TINTO'].forEach((l, i) => x.fillText(l, w / 2, 45 + i * 45)); } else { x.font = '900 34px Inter, sans-serif'; x.fillText('⚠', w / 2, 60); x.fillText('ERROR', w / 2, 120); } });
+    const pantPDA = ok => texK(128, 192, (x, w, h) => { x.fillStyle = ok ? '#a8c98a' : '#d62839'; x.fillRect(0, 0, w, h); x.fillStyle = ok ? '#1f3a14' : '#fff'; x.font = '900 30px Inter, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; if (ok) { ['MESA 4', '1 CAÑA', '1 TINTO'].forEach((l, i) => x.fillText(l, w / 2, 45 + i * 45)); } else { x.font = '900 34px Inter, sans-serif'; x.beginPath(); x.moveTo(w / 2, 32); x.lineTo(w / 2 + 30, 86); x.lineTo(w / 2 - 30, 86); x.closePath(); x.fill(); x.fillStyle = '#d62839'; x.fillRect(w / 2 - 3, 48, 6, 22); x.fillRect(w / 2 - 3, 74, 6, 6); x.fillStyle = '#fff'; x.fillText('ERROR', w / 2, 120); } });
     this.pda = new THREE.Group(); this.pda.add(caja(0.1, 0.17, 0.025, '#8d939c', 0.008)); const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.08, 8), matJ('#2a2d33', 0.5)); ant.position.set(0.035, 0.12, 0); this.pda.add(ant);
     this.pdaOk = new THREE.Mesh(new THREE.PlaneGeometry(0.075, 0.1), new THREE.MeshBasicMaterial({ map: pantPDA(true), toneMapped: false })); this.pdaOk.position.set(0, 0.015, 0.0135); this.pdaOk.rotation.z = Math.PI; this.pda.add(this.pdaOk);
     this.pdaErr = new THREE.Mesh(new THREE.PlaneGeometry(0.075, 0.1), new THREE.MeshBasicMaterial({ map: pantPDA(false), toneMapped: false })); this.pdaErr.position.set(0, 0.015, 0.014); this.pdaErr.rotation.z = Math.PI; this.pda.add(this.pdaErr);
-    this.pda.position.set(0, -0.07, 0.05); this.pda.rotation.x = -1.0; k00.bD.mano.add(this.pda);
+    this.pda.position.set(0, -0.11, 0.09); this.pda.rotation.x = -1.0; k00.bD.mano.add(this.pda);
     this.lapiz = boli(); this.lapiz.material = matJ('#2a2d33', 0.4); this.lapiz.position.set(0, -0.05, 0.03); this.lapiz.rotation.x = 0.6; k00.bI.mano.add(this.lapiz);
     // QR (2020)
     const texQR = texK(256, 256, (x, w, h) => { x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); const n = 21, s = (w - 24) / n; let r = 7; const az = () => { r = (r * 9301 + 49297) % 233280; return r / 233280; };
@@ -8354,7 +8354,7 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
     this.qr = new THREE.Group(); this.qr.add(enK(caja(0.15, 0.2, 0.02, '#1d1b22', 0.005), 0, 0.1, 0)); const qp = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.12), new THREE.MeshBasicMaterial({ map: texQR, toneMapped: false })); qp.position.set(0, 0.115, -0.0115); qp.rotation.y = Math.PI; this.qr.add(qp);
     this.qr.position.set(M.x - 0.22, 0.79, M.z - 0.02); this.qr.rotation.x = 0.12; B.e20.mundo.add(this.qr);
     this.servilleta = caja(0.16, 0.012, 0.16, '#fbfaf5', 0.004); this.servilleta.position.set(M.x + 0.12, 0.8, M.z + 0.3); this.servilleta.rotation.y = 0.4; B.e20.mundo.add(this.servilleta);
-    this.movAbu = movil(); this.movAbu.scale.setScalar(0.26); this.movAbu.position.set(0, -0.1, 0.06); this.movAbu.rotation.set(-1.25, 0, 0); this.cli.e20.bD.mano.add(this.movAbu);
+    this.movAbu = movil(); this.movAbu.scale.setScalar(0.26); this.movAbu.position.set(0, -0.13, 0.02); this.movAbu.rotation.set(1.45, 0, 0); this.cli.e20.bD.mano.add(this.movAbu);
     // ahora: tarjeta y móvil del nieto
     const tj = this.tjE = tarjetaMenu(); tj.scale.setScalar(0.3); tj.position.set(M.x + 0.35, 0.79, M.z + 0.05); tj.rotation.y = 0.6 + Math.PI; B.ya.mundo.add(tj);
     B.ya.mundo.updateMatrixWorld(true); this.cen = tj.userData.centro().clone(); this.nrm = new THREE.Vector3(-Math.sin(0.6), 0, -Math.cos(0.6)); this.ph = this.cen.clone().addScaledVector(this.nrm, 0.07);
@@ -8363,7 +8363,7 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
     c.fin = w[w.length - 1].fin + 0.3; duracion = c.fin; c.tap = c.tarjeta + 0.15;
     this.ini = { e50: c.e50 - 0.1, e80: c.e80 - 0.1, e00: c.e00 - 0.1, e20: c.e20 - 0.1, ya: c.ya };
     const I = this.ini; this.cortes = [0, c.bar, I.e50, c.camarero - 0.08, c.nada - 0.08, c.cantaba - 0.12, c.barra - 0.1, I.e80, c.libreta - 0.08, c.boli - 0.1, c.letra - 0.1, I.e00, c.maquinita - 0.08, c.pitaba - 0.05, c.cuando - 0.12, I.e20, c.abuelo - 0.12, c.camara - 0.1, I.ya, c.tocas - 0.08, c.tap + 0.35, c.cual - 0.12];
-    efectos = [['hit', 0.03], ['murmullo1', 0.1], ['whoosh', 0.3], ...['e80', 'e00', 'e20'].map(k => ['whoosh', I[k] - 0.05]), ['rayado', I.ya - 0.05], ['pop', c.nada], ['hit', c.cantaba], ['murmullo2', c.cantaba + 0.1], ['tick', c.boli], ['tick', c.boli + 0.3], ['tick', c.boli + 0.6], ['pop', c.letra], ['whoosh', c.entendia - 0.1], ['buzz', c.pitaba], ['buzz', c.pitaba + 0.25], ['hit', c.cuando + 0.15], ['hit', c.cuando + 0.45], ['pop', c.qr], ['camara', c.abuelo + 0.4], ['camara', c.servilleta + 0.1], ['tap', c.tap], ['ding', c.tap + 0.15], ['clink', c.pedido + 0.2], ['pop', c.cual], ['pop', c.camarero], ['pop', c.libreta], ['pop', c.maquinita], ['pop', c.barra + 0.1], ['whoosh', c.bar - 0.05], ['whoosh', c.tocas - 0.1]];
+    efectos = [['hit', 0.03], ['murmullo1', 0.1], ['whoosh', 0.3], ...['e80', 'e00', 'e20'].map(k => ['whoosh', I[k] - 0.05]), ['rayado', I.ya - 0.05], ['pop', c.nada], ['hit', c.cantaba], ['murmullo2', c.cantaba + 0.1], ['tick', c.boli], ['tick', c.boli + 0.3], ['tick', c.boli + 0.6], ['pop', c.letra], ['whoosh', c.entendia - 0.1], ['buzz', c.pitaba], ['buzz', c.pitaba + 0.25], ['hit', c.cuando + 0.15], ['hit', c.cuando + 0.45], ['pop', c.qr], ['camara', c.abuelo + 0.4], ['camara', c.servilleta + 0.1], ['tap', c.tap], ['ding', c.tap + 0.15], ['clink', c.pedido + 0.2], ['pop', c.cual], ['whoosh', c.bar - 0.05], ['whoosh', c.tocas - 0.1]];
     this.musica = 'decadas_ritmo'; this.volMusica = 0.4;
   },
   era(t) { const I = this.ini; return t < I.e80 ? 'e50' : t < I.e00 ? 'e80' : t < I.e20 ? 'e00' : t < I.ya ? 'e20' : 'ya'; },
@@ -8373,30 +8373,30 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
     this.gente[E].forEach((g, i) => { g.reset(); g.sentar(); g.respirar(t, i); if (Math.sin(t * 1.3 + i * 2) > 0.2) g.hablar(t + i); });
     const cl = this.cli[E]; cl.reset(); cl.sentar(); cl.respirar(t, 1); if (Math.sin(t * 3) > 0.3 && E !== 'ya') cl.hablar(t, 0.7);
     const deLado = (m, x, z, rot) => { m.reset(); m.sentado = false; m.g.position.set(x, 0, z); m.g.rotation.y = rot; m.respirar(t, 2); };
-    const apunta = (m, k = 1) => { m.bD.hombro.rotation.set(-1.15, 0, -0.25); m.bD.codo.rotation.x = -0.9; m.bI.hombro.rotation.set(-1.0, 0, 0.35); m.bI.codo.rotation.x = -1.0 + Math.sin(t * 16) * 0.12 * k; m.cabeza.rotation.x = 0.3; };
+    const apunta = (m, k = 1) => { m.bD.hombro.rotation.set(-1.25, 0, 0.12); m.bD.codo.rotation.x = -0.55; m.bI.hombro.rotation.set(-1.1, 0, -0.12); m.bI.codo.rotation.x = -0.6 + Math.sin(t * 16) * 0.1 * k; m.cabeza.rotation.x = 0.32; };
     // 1950: lo memoriza… y lo canta a la barra
     if (E === 'e50') { const k = this.camK.e50; k.bandeja.visible = false;
       if (t < c.cantaba - 0.12) { deLado(k, M.x + 0.72, M.z + 0.22, -Math.PI / 2); k.bD.hombro.rotation.set(0.35, 0, 0.15); k.bI.hombro.rotation.set(0.35, 0, -0.15); k.cabeza.rotation.x = 0.12 * Math.sin(t * 6); k.cabeza.rotation.y = 0; cl.hablar(t, 0.8);
-        if (entre(t, c.camarero - 0.1, c.nada - 0.08)) { const q = prog(t, c.camarero - 0.1, c.camarero + 0.15); k.bI.hombro.rotation.set(-2.4 * q, 0, 0.75 * q); k.bI.codo.rotation.x = -2.1 * q; k.cabeza.rotation.z = 0.15 * q; k.boca.scale.set(1.3, 0.35, 0.5); k.cejas.forEach((ce, q2) => (ce.rotation.z = (q2 ? 1 : -1) * 0.3 * q)); }
-        if (t > c.nada - 0.08) { const q = prog(t, c.nada - 0.08, c.nada + 0.12); [k.bD, k.bI].forEach((b, j) => { b.hombro.rotation.set(-0.5 * q, 0, (j ? 1 : -1) * 1.0 * q); b.codo.rotation.x = -1.1 * q; }); k.raiz.position.y = 0.03 * q; k.cejas.forEach((ce, q2) => { ce.rotation.z = (q2 ? -1 : 1) * 0.3; ce.position.y = 0.11; }); k.boca.scale.set(1.4, 0.5, 0.5); } }
-      else { deLado(k, M.x + 0.72, M.z + 0.22, -2.5); const g = Math.min(1, (t - c.cantaba + 0.12) / 0.2); k.bD.hombro.rotation.set(-2.3 * g, 0, -0.7 * g); k.bI.hombro.rotation.set(-2.3 * g, 0, 0.7 * g); k.bD.codo.rotation.x = k.bI.codo.rotation.x = -1.3 * g; k.boca.scale.set(1.6, 1.2 + 0.4 * Math.sin(t * 30), 0.6); k.cabeza.rotation.x = -0.25; k.raiz.rotation.x = -0.12; }
+        if (entre(t, c.camarero - 0.1, c.nada - 0.08)) { const q = prog(t, c.camarero - 0.1, c.camarero + 0.15); k.cabeza.rotation.x = -0.22 * q; k.cabeza.rotation.z = 0.12 * q; k.raiz.rotation.x = -0.05 * q; k.boca.scale.set(1.3, 0.35, 0.5); k.cejas.forEach((ce, q2) => { ce.rotation.z = (q2 ? -1 : 1) * 0.25 * q; ce.position.y = 0.1 + 0.015 * q; }); }
+        if (t > c.nada - 0.08) { const q = prog(t, c.nada - 0.08, c.nada + 0.12); [k.bD, k.bI].forEach((b, j) => { b.hombro.rotation.set(-0.25 * q, 0, (j ? -1 : 1) * 1.0 * q); b.codo.rotation.x = -0.7 * q; }); k.raiz.position.y = 0.03 * q; k.cejas.forEach((ce, q2) => { ce.rotation.z = (q2 ? -1 : 1) * 0.3; ce.position.y = 0.11; }); k.boca.scale.set(1.4, 0.5, 0.5); } }
+      else { deLado(k, M.x + 0.72, M.z + 0.22, -2.5); const g = Math.min(1, (t - c.cantaba + 0.12) / 0.2); k.bD.hombro.rotation.set(-2.4 * g, 0, 0.7 * g); k.bI.hombro.rotation.set(-2.4 * g, 0, -0.7 * g); k.bD.codo.rotation.x = k.bI.codo.rotation.x = 0; k.boca.scale.set(1.6, 1.2 + 0.4 * Math.sin(t * 30), 0.6); k.cabeza.rotation.x = -0.25; k.raiz.rotation.x = -0.12; }
       const bm = this.barman; bm.reset(); bm.respirar(t, 5); if (t > c.barra - 0.05) { const q = prog(t, c.barra - 0.05, c.barra + 0.15); bm.bD.hombro.rotation.set(-2.6 * q, 0, -0.3); bm.bD.codo.rotation.x = -0.6 * q; bm.raiz.position.y = 0.08 * Math.max(0, Math.sin((t - c.barra) * 14)); bm.boca.scale.set(1.5, 1.1, 0.5); } }
     // 1980: libreta y boli en la oreja
-    if (E === 'e80') { const k = this.k80; deLado(k, M.x + 0.72, M.z + 0.22, -Math.PI / 2); const enMano = t > c.boli - 0.05; this.boliOreja.visible = !enMano; this.boliMano.visible = enMano;
-      if (!enMano) { k.bD.hombro.rotation.set(-1.15, 0, -0.25); k.bD.codo.rotation.x = -0.9; const q = clamp((t - c.boli + 0.45) / 0.4); k.bI.hombro.rotation.set(-0.2 - 2.4 * q, 0, 0.2 + 0.5 * q); k.bI.codo.rotation.x = -1.4 * q; }
+    if (E === 'e80') { const k = this.k80; deLado(k, M.x + 0.8, M.z - 0.05, Math.PI + 0.5); const enMano = t > c.boli - 0.05; this.boliOreja.visible = !enMano; this.boliMano.visible = enMano;
+      if (!enMano) { k.bD.hombro.rotation.set(-1.25, 0, 0.12); k.bD.codo.rotation.x = -0.55; const q = clamp((t - c.boli + 0.45) / 0.4); k.bI.hombro.rotation.set(-0.2 - 2.75 * q, 0, -0.35 * q); k.bI.codo.rotation.x = -0.5 * q; }
       else apunta(k, t > c.letra - 0.1 ? 1.8 : 1); if (t > c.letra - 0.1) { k.boca.scale.set(1.2, 0.5, 0.5); k.cejas.forEach((ce, q) => (ce.rotation.z = (q ? 1 : -1) * 0.3)); } }
     // 2000: la maquinita que pita
-    if (E === 'e00') { const k = this.k00; deLado(k, M.x + 0.72, M.z + 0.22, -Math.PI / 2); const err = t > c.pitaba; this.pdaErr.visible = err && Math.floor(t * 8) % 2 === 0 || t > c.cuando - 0.12; this.pdaOk.visible = !this.pdaErr.visible;
+    if (E === 'e00') { const k = this.k00; deLado(k, M.x + 0.8, M.z - 0.05, Math.PI + 0.5); const err = t > c.pitaba; this.pdaErr.visible = err && Math.floor(t * 8) % 2 === 0 || t > c.cuando - 0.12; this.pdaOk.visible = !this.pdaErr.visible;
       if (t < c.cuando - 0.12) { apunta(k); if (err) { k.boca.scale.set(1.3, 1.1, 0.5); k.cejas.forEach((ce, q) => { ce.rotation.z = (q ? -1 : 1) * 0.35; ce.position.y = 0.11; }); } }
-      else { const s = Math.sin(t * 32); k.bD.hombro.rotation.set(-1.25, 0, -0.25 + s * 0.35); k.bD.codo.rotation.x = -0.9; const golpe = Math.max(0, Math.sin((t - c.cuando) * 10)); k.bI.hombro.rotation.set(-1.0 - golpe * 0.6, 0, 0.5); k.bI.codo.rotation.x = -0.9; k.boca.scale.set(1.6, 0.4, 0.5); k.cabeza.rotation.x = 0.35; k.cejas.forEach((ce, q) => { ce.rotation.z = (q ? 1 : -1) * 0.4; ce.position.y = 0.09; }); } }
+      else { const s = Math.sin(t * 32); k.bD.hombro.rotation.set(-2.5, 0, 0.15 + s * 0.3); k.bD.codo.rotation.x = -0.35; k.bI.hombro.rotation.set(-0.3, 0, -0.35); k.bI.codo.rotation.x = -0.3; k.boca.scale.set(1.6, 0.4, 0.5); k.cabeza.rotation.x = 0.35; k.cejas.forEach((ce, q) => { ce.rotation.z = (q ? 1 : -1) * 0.4; ce.position.y = 0.09; }); } }
     // 2020: el abuelo enfoca a la servilleta
-    if (E === 'e20') { const k = this.k20; deLado(k, M.x - 0.72, M.z + 0.3, Math.PI / 2); k.bD.hombro.rotation.set(-1.25, 0, -0.95); k.bI.hombro.rotation.set(-1.25, 0, 0.95); k.bD.codo.rotation.x = k.bI.codo.rotation.x = -1.2; k.pI.cadera.rotation.x = Math.max(0, Math.sin(t * 9)) * -0.15; k.cejas.forEach((ce, q) => (ce.rotation.z = (q ? -1 : 1) * 0.25));
-      const enfoca = t > c.qr + 0.3; this.movAbu.visible = enfoca; if (enfoca) { const busca = Math.sin(t * 2.5) * 0.25; cl.bD.hombro.rotation.set(-1.05, busca, 0.1); cl.bD.codo.rotation.x = -0.55; cl.cabeza.rotation.x = 0.35; cl.cabeza.rotation.y = busca * 0.6; cl.cejas.forEach((ce, q) => (ce.rotation.z = (q ? 1 : -1) * 0.35)); cl.boca.scale.set(1, 0.6, 0.5); } else { cl.cabeza.rotation.x = 0.25; cl.cejas.forEach((ce, q) => (ce.rotation.z = (q ? -1 : 1) * 0.3)); } }
+    if (E === 'e20') { const k = this.k20; deLado(k, M.x - 0.72, M.z + 0.3, Math.PI / 2); k.bD.hombro.rotation.set(0.1, 0, 0.25); k.bI.hombro.rotation.set(0.1, 0, -0.25); k.cabeza.rotation.z = 0.18; k.pI.cadera.rotation.x = Math.max(0, Math.sin(t * 9)) * -0.15; k.cejas.forEach((ce, q) => (ce.rotation.z = (q ? -1 : 1) * 0.25));
+      const enfoca = t > c.qr + 0.3; this.movAbu.visible = enfoca; if (enfoca) { const busca = Math.sin(t * 2.5) * 0.25; cl.bD.hombro.rotation.set(-1.5, busca * 0.6, 0.05); cl.bD.codo.rotation.x = -0.25; cl.cabeza.rotation.x = 0.35; cl.cabeza.rotation.y = busca * 0.6; cl.cejas.forEach((ce, q) => (ce.rotation.z = (q ? 1 : -1) * 0.35)); cl.boca.scale.set(1, 0.6, 0.5); } else { cl.cabeza.rotation.x = 0.25; cl.cejas.forEach((ce, q) => (ce.rotation.z = (q ? -1 : 1) * 0.3)); } }
     // ahora: el nieto toca la tarjeta y llega el camarero
     if (E === 'ya') { const n = this.nieto; n.reset(); n.sentar(); n.respirar(t, 4); n.g.rotation.y = 0; const toca = entre(t, c.ya + 0.3, c.tap + 0.4); this.mv.visible = toca; this.tjE.visible = true;
-      if (toca) { const q = prog(t, c.ya + 0.3, c.tap); const lejos = this.ph.clone().addScaledVector(this.nrm, 0.42).add(new THREE.Vector3(0, -0.04, 0)); this.mv.position.copy(lejos).lerp(this.ph, q); this.mv.position.x -= this.OFF.ya; this.mv.lookAt(this.mv.position.clone().add(this.nrm)); this.mv.userData.pantalla(t < c.tap + 0.1 ? 'bloqueo' : 'okVerde', t < c.tap + 0.1 ? { hora: '13:05', dia: 'sábado' } : { titulo: 'Pedido enviado', sub: 'Mesa 4 · 2 cañas', k: 1 }); }
+      if (toca) { const q = prog(t, c.ya + 0.3, c.tap); const lejos = this.ph.clone().addScaledVector(this.nrm, 0.42).add(new THREE.Vector3(0, -0.04, 0)); this.mv.position.copy(lejos).lerp(this.ph.clone().addScaledVector(this.nrm, 0.03), q); this.mv.position.x -= this.OFF.ya; this.mv.lookAt(this.mv.position.clone().add(this.nrm)); this.mv.userData.pantalla(t < c.tap + 0.1 ? 'bloqueo' : 'okVerde', t < c.tap + 0.1 ? { hora: '13:05', dia: 'sábado' } : { titulo: 'Pedido enviado', sub: 'Mesa 4 · 2 cañas', k: 1 }); }
       this.on.userData.actualizar(t, toca && t > c.tap - 0.05 && t < c.tap + 0.4 ? 1 : 0, this.mv.getWorldPosition(new THREE.Vector3()), this.cen);
-      const k = this.camK.ya; k.reset(); k.sentado = false; const q = clamp((t - c.tap - 0.2) / 0.9); k.g.position.set(lerp(-2.2, M.x - 0.8, q), 0, lerp(1.6, M.z + 0.45, q)); k.g.rotation.y = Math.PI / 2 - 0.2; if (q > 0 && q < 1) k.andar(t * 3, 1); else k.respirar(t, 2); k.bandeja.visible = true; k.bI.hombro.rotation.set(-1.4, 0, 0.1); k.boca.scale.set(1.4, 0.5, 0.5);
+      const k = this.camK.ya; k.reset(); k.sentado = false; const q = clamp((t - c.tap - 0.2) / 0.9); k.g.position.set(lerp(-2.6, M.x - 1.2, q), 0, lerp(1.9, M.z + 0.8, q)); k.g.rotation.y = Math.PI / 2 - 0.2; if (q > 0 && q < 1) k.andar(t * 3, 1); else k.respirar(t, 2); k.bandeja.visible = true; k.bI.hombro.rotation.set(-1.05, 0, 0.1); k.boca.scale.set(1.4, 0.5, 0.5);
       if (t > c.tap + 0.35) { cl.boca.scale.set(1.3, 1.6, 0.5); cl.cejas.forEach((ce, q2) => { ce.rotation.z = (q2 ? -1 : 1) * 0.3; ce.position.y = 0.11; }); cl.cabeza.rotation.y = -0.5; n.hablar(t, 0.6); } }
     // cámara
     let nC = 0; this.cortes.forEach((a, i) => { if (t >= a) nC = i; }); const d = t - this.cortes[nC]; let fov = 50; cam.up.set(0, 1, 0);
@@ -8413,10 +8413,10 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
       case 5: pon(M.x - 0.15 + d * 0.1, 1.28, M.z - 1.05 + d * 0.15, M.x + 0.72, 1.62, M.z + 0.22, 52 - d * 8); rol = -0.06; break;
       case 6: pon(-2.75, 1.75, -4.3 + d * 0.2, -3.1, 1.5, -6.05, 44 - d * 6); rol = 0.06; break;
       case 7: orb(M.x + 0.4, 1.3, M.z + 0.25, 1.65, -0.55 + d * 0.22, 1.62, 52); break;
-      case 8: mira(this.libreta, 0.32, 0.42, 0.3 - d * 0.05, 46, 0.02); rol = 0.05; break;
+      case 8: mira(this.k80.cabeza, -1.25 + d * 0.15, -0.05, -1.0 + d * 0.1, 48, -0.32); rol = 0.05; break;
       case 9: mira(this.k80.cabeza, -1.3 + d * 0.2, 0.05, -0.8 + d * 0.1, 46, -0.14); rol = -0.06; break;
       case 10: pon(M.x + 0.15, 1.6, M.z - 0.55 + d * 0.05, M.x + 0.72, 1.3, M.z + 0.22, 44); break;
-      case 11: orb(M.x + 0.4, 1.3, M.z + 0.25, 1.65, 0.25 - d * 0.3, 1.62, 52); break;
+      case 11: orb(M.x + 0.4, 1.25, M.z + 0.25, 1.95, -0.8 + d * 0.22, 1.7, 52); break;
       case 12: mira(this.pda, 0.32, 0.42, 0.3 - d * 0.05, 46, 0.02); rol = 0.06; break;
       case 13: mira(this.k00.cabeza, -1.2 + d * 0.25, 0.04, -0.72 + d * 0.15, 46 - d * 6, -0.12); break;
       case 14: pon(M.x + 0.05, 1.5, M.z - 0.95 + d * 0.1, M.x + 0.72, 1.38, M.z + 0.22, 50); rol = 0.08 * Math.sin(t * 18); break;
@@ -8437,7 +8437,7 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
     for (const [g, f] of [[c.cantaba, 9], [c.pitaba, 5], [c.cuando + 0.15, 6], [c.tap, 5]]) { const d = t - g; if (d >= 0 && d < 0.4) { temblor = Math.max(temblor, (1 - d / 0.4) * f); zoom = Math.max(zoom, 1 + 0.05 * (1 - d / 0.4)); } }
     { const d = t - this.ini.ya; if (d >= 0 && d < 0.15) flash = 0.7 * (1 - d / 0.15); }
     { const d = t - c.camara - 0.4; if (d >= 0 && d < 0.12) flash = Math.max(flash, 0.6 * (1 - d / 0.12)); }
-    if (this.nC > 0 && this.dC < 0.22) zoom = Math.max(zoom, 1 + 0.11 * (1 - ease(this.dC / 0.22)));
+    if (this.nC > 0 && this.dC < 0.22) zoom = Math.max(zoom, 1 + 0.07 * (1 - ease(this.dC / 0.2)));
     return { desenfoque: this.desenfoque, temblor, zoom, flash }; },
   capa(t) {
     const c = this.c, E = this.era(t), I = this.ini, fr = Math.floor(t * 30);
@@ -8453,7 +8453,7 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
     if (E === 'e80') { C.globalCompositeOperation = 'multiply'; C.fillStyle = '#ffdcb0'; C.fillRect(0, 0, W, H); C.globalCompositeOperation = 'source-over'; C.fillStyle = 'rgba(255,225,190,0.1)'; C.fillRect(0, 0, W, H);
       C.fillStyle = 'rgba(0,0,0,0.09)'; for (let y = 0; y < H; y += 6) C.fillRect(0, y, W, 2);
       const yb = ((t * 420) % (H + 200)) - 100; for (let i = 0; i < 40; i++) { C.fillStyle = `rgba(255,255,255,${az() * 0.25})`; C.fillRect(az() * W, yb + az() * 50, 30 + az() * 120, 3); }
-      C.font = `700 44px "DejaVu Sans Mono", monospace`; C.textAlign = 'left'; C.textBaseline = 'middle'; C.shadowColor = 'rgba(0,0,0,0.8)'; C.shadowBlur = 6; C.fillStyle = '#fff'; if (fr % 30 < 22) C.fillText('▶ PLAY', 60, 330); C.textAlign = 'right'; C.fillText('MAR.14 1986', W - 60, 1760); C.shadowBlur = 0; }
+      C.font = `700 44px "DejaVu Sans Mono", monospace`; C.textAlign = 'left'; C.textBaseline = 'middle'; C.shadowColor = 'rgba(0,0,0,0.8)'; C.shadowBlur = 6; C.fillStyle = '#fff'; if (fr % 30 < 22) { C.beginPath(); C.moveTo(60, 312); C.lineTo(92, 330); C.lineTo(60, 348); C.closePath(); C.fill(); C.fillText('PLAY', 110, 330); } C.textAlign = 'right'; C.fillText('MAR.14 1986', W - 60, 1760); C.shadowBlur = 0; }
     if (E === 'e00') { C.globalCompositeOperation = 'soft-light'; C.fillStyle = 'rgba(150,200,255,0.5)'; C.fillRect(0, 0, W, H); C.globalCompositeOperation = 'source-over';
       C.font = `700 46px "DejaVu Sans Mono", monospace`; C.textAlign = 'right'; C.textBaseline = 'middle'; C.fillStyle = '#ff9a1f'; C.shadowColor = 'rgba(0,0,0,0.6)'; C.shadowBlur = 4; C.fillText("'03 08 15  21:34", W - 60, 1760); C.shadowBlur = 0; }
     if (E === 'e20') { C.globalCompositeOperation = 'soft-light'; C.fillStyle = 'rgba(120,170,255,0.35)'; C.fillRect(0, 0, W, H); C.globalCompositeOperation = 'source-over'; }
@@ -8469,31 +8469,27 @@ V['decadas'] = { ...comunCapa, estilo: 'decadas',
       C.restore(); }
     // gancho
     if (t < I.e50 + 0.2) { C.save(); C.translate(W / 2, 360); C.textAlign = 'center'; C.textBaseline = 'middle'; C.font = `900 64px Inter, ${FUENTE}`;
-      [['¿CÓMO SE PEDÍA EN UN BAR', '#fff'], ['HACE 70 AÑOS? 😳', '#ffd34d']].forEach(([l, col], i) => { const w2 = C.measureText(l).width + 46; C.fillStyle = col; rr(C, -w2 / 2, i * 92 - 44, w2, 86, 16); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, i * 92 + 3); }); C.restore();
-      if (t > 0.9) { const k2 = entra(t, 0.9); C.save(); C.translate(W / 2, 1060); C.rotate(-0.05); C.scale(k2, k2); C.fillStyle = '#d62839'; rr(C, -330, -56, 660, 112, 56); C.fill(); C.textAlign = 'center'; C.textBaseline = 'middle'; T('📼 5 ÉPOCAS · 1 BAR', 0, 4, 50, '#fff'); C.restore(); } }
-    // pegatinas que saltan en las palabras clave
-    const pega = (em, X, Y, a, b, tam = 170, giro = 0.25) => { if (!entre(t, a, b)) return; const k = entra(t, a, 0.3); C.save(); C.translate(X, Y + Math.sin((t - a) * 9) * 8); C.rotate(Math.sin((t - a) * 7) * 0.12 + giro * (1 - k)); C.scale(k, k); C.font = `${tam}px ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; C.shadowColor = 'rgba(0,0,0,0.45)'; C.shadowBlur = 20; C.fillText(em, 0, 0); C.restore(); };
-    pega('🧠', W - 210, 760, c.camarero, c.nada - 0.08); pega('🤷', 210, 820, c.nada, c.cantaba - 0.12); pega('👍', W - 200, 820, c.barra, I.e80, 190); pega('🗒️', 220, 780, c.libreta, c.boli - 0.1); pega('✏️', W - 220, 760, c.boli, c.letra - 0.1);
-    pega('📟', 230, 800, c.maquinita, c.pitaba - 0.05); pega('💥', W - 230, 880, c.cuando + 0.12, I.e20, 200); pega('📱', W - 220, 780, c.qr + 0.1, c.abuelo - 0.12); pega('🧓', 220, 1000, c.abuelo, c.camara - 0.1); pega('⚡', W - 220, 820, c.tap, c.tap + 0.35, 200); pega('🤯', W - 210, 760, c.cual - 0.1, c.fin, 180);
+      [['¿CÓMO SE PEDÍA EN UN BAR', '#fff'], ['HACE 70 AÑOS?', '#ffd34d']].forEach(([l, col], i) => { const w2 = C.measureText(l).width + 46; C.fillStyle = col; rr(C, -w2 / 2, i * 92 - 44, w2, 86, 16); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, i * 92 + 3); }); C.restore();
+      if (t > 0.9) { const k2 = entra(t, 0.9); C.save(); C.translate(W / 2, 1060); C.rotate(-0.05); C.scale(k2, k2); C.fillStyle = '#d62839'; rr(C, -330, -56, 660, 112, 56); C.fill(); C.textAlign = 'center'; C.textBaseline = 'middle'; T('5 ÉPOCAS · 1 BAR', 0, 4, 50, '#fff'); C.restore(); } }
     // 1950
-    boc('📝❌ NI UNA NOTA', W / 2 - 40, 900, c.nada - 0.05, c.cantaba - 0.12, '#fff', 54);
-    if (entre(t, c.cantaba - 0.05, I.e80)) { const k = entra(t, c.cantaba - 0.05); C.save(); C.translate(W / 2 + (az() - 0.5) * 12, 600 + (az() - 0.5) * 12); C.rotate(-0.05); C.scale(k, k); C.textAlign = 'center'; C.textBaseline = 'middle'; C.fillStyle = '#fff'; C.strokeStyle = '#111'; C.lineWidth = 10; rr(C, -400, -120, 800, 240, 40); C.fill(); C.stroke(); T('📢 ¡MARCHANDO UNA', 0, -40, 66, '#111'); T('DE CALAMARES!', 0, 48, 74, '#d62839'); C.restore(); }
+    boc('NI UNA NOTA', W / 2 - 40, 900, c.nada - 0.05, c.cantaba - 0.12, '#fff', 54);
+    if (entre(t, c.cantaba - 0.05, I.e80)) { const k = entra(t, c.cantaba - 0.05); C.save(); C.translate(W / 2 + (az() - 0.5) * 12, 600 + (az() - 0.5) * 12); C.rotate(-0.05); C.scale(k, k); C.textAlign = 'center'; C.textBaseline = 'middle'; C.fillStyle = '#fff'; C.strokeStyle = '#111'; C.lineWidth = 10; rr(C, -400, -120, 800, 240, 40); C.fill(); C.stroke(); T('¡MARCHANDO UNA', 0, -40, 66, '#111'); T('DE CALAMARES!', 0, 48, 74, '#d62839'); C.restore(); }
     // 1980: la letra que solo entiende él
     if (entre(t, c.letra - 0.1, I.e00)) { const k = entra(t, c.letra - 0.1), giro = Math.PI * prog(t, c.entendia - 0.15, c.entendia + 0.3); C.save(); C.fillStyle = 'rgba(0,0,0,0.35)'; C.fillRect(0, 0, W, H); C.translate(W / 2, 820); C.scale(k, k); C.rotate(-0.06 + giro);
       C.fillStyle = '#fbf6e4'; C.shadowColor = 'rgba(0,0,0,0.5)'; C.shadowBlur = 30; C.fillRect(-270, -340, 540, 680); C.shadowBlur = 0; C.fillStyle = '#c0392b'; C.fillRect(-270, -340, 540, 46); C.strokeStyle = 'rgba(80,120,200,0.35)'; C.lineWidth = 3; for (let y = -250; y < 330; y += 58) { C.beginPath(); C.moveTo(-250, y); C.lineTo(250, y); C.stroke(); }
       C.strokeStyle = '#1d3a8a'; C.lineWidth = 7; C.lineCap = 'round'; let r2 = 3; const z = () => { r2 = (r2 * 9301 + 49297) % 233280; return r2 / 233280; };
       for (let l = 0; l < 8; l++) { const y = -270 + l * 58; C.beginPath(); C.moveTo(-230, y); let x = -230; while (x < 200 - z() * 150) { const nx = x + 14 + z() * 22; C.quadraticCurveTo((x + nx) / 2, y - 26 - z() * 30, nx, y + (z() - 0.5) * 10); x = nx; } C.stroke(); }
-      C.restore(); boc('🤔 ¿«2 CAÑAS» O «2 CAMAS»?', W / 2, 400, c.entendia, I.e00, '#ffd34d', 54); }
+      C.restore(); boc('¿«2 CAÑAS» O «2 CAMAS»?', W / 2, 400, c.entendia, I.e00, '#ffd34d', 54); }
     // 2000
-    boc('⚠️ ¡PIIIP! ERROR', W / 2 + 60, 560, c.pitaba, c.cuando - 0.12, '#ff5a5a', 58); boc('👊 …¡FUNCIONA, LECHE!', W / 2, 560, c.cuando + 0.3, I.e20, '#fff', 54);
+    boc('¡PIIIP! ERROR', W / 2 + 60, 560, c.pitaba, c.cuando - 0.12, '#ff5a5a', 58); boc('…¡FUNCIONA, LECHE!', W / 2, 560, c.cuando + 0.3, I.e20, '#fff', 54);
     // 2020: visor de la cámara del abuelo
     if (entre(t, c.abuelo - 0.12, I.ya)) { C.save(); C.strokeStyle = '#fff'; C.lineWidth = 12; C.lineCap = 'round'; const bx = W / 2, by = 860, s = 250 + Math.sin(t * 4) * 12;
       [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { C.beginPath(); C.moveTo(bx + a * s, by + b * (s - 70)); C.lineTo(bx + a * s, by + b * s); C.lineTo(bx + a * (s - 70), by + b * s); C.stroke(); }); C.restore();
-      boc(t < c.servilleta ? '🔍 Buscando QR…' : '🧻 …eso es una servilleta, abuelo', W / 2, 560, c.abuelo - 0.05, I.ya, '#fff', t < c.servilleta ? 54 : 46); }
-    boc('🤨 ¿Y esto cómo se abre?', W / 2, 360, c.qr + 0.1, c.abuelo - 0.12, '#fff', 52);
+      boc(t < c.servilleta ? 'Buscando QR…' : '…eso es una servilleta, abuelo', W / 2, 560, c.abuelo - 0.05, I.ya, '#fff', t < c.servilleta ? 54 : 46); }
+    boc('¿Y esto cómo se abre?', W / 2, 360, c.qr + 0.1, c.abuelo - 0.12, '#fff', 52);
     // ahora
-    if (t > c.tap + 0.1 && t < c.cual - 0.05) boc('✅ PEDIDO EN 2 SEG', W / 2, 470, c.tap + 0.1, c.cual - 0.05, '#86efac', 64);
-    if (t > c.cual - 0.12) { const k = entra(t, c.cual - 0.12); C.save(); C.translate(W / 2, 380); C.scale(k, k); C.font = `900 60px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = '¿Cuántas has vivido tú? 👇'; const w2 = C.measureText(l).width + 50; C.fillStyle = '#fff'; rr(C, -w2 / 2, -50, w2, 100, 18); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, 3); C.restore(); }
+    if (t > c.tap + 0.1 && t < c.cual - 0.05) { const a0 = c.tap + 0.1, k = entra(t, a0); C.save(); C.translate(W / 2, 470); C.scale(k, k); C.rotate(-0.04); C.font = `900 64px Inter, ${FUENTE}`; const w2 = C.measureText('PEDIDO EN 2 SEG').width + 150; C.fillStyle = '#86efac'; rr(C, -w2 / 2, -58, w2, 116, 40); C.fill(); C.fillStyle = '#16a34a'; C.beginPath(); C.arc(-w2 / 2 + 62, 0, 34, 0, 7); C.fill(); check(C, -w2 / 2 + 62, 2, 1.1, '#fff'); C.fillStyle = '#0b3d1e'; C.textAlign = 'left'; C.textBaseline = 'middle'; C.fillText('PEDIDO EN 2 SEG', -w2 / 2 + 112, 4); C.restore(); }
+    if (t > c.cual - 0.12) { const k = entra(t, c.cual - 0.12); C.save(); C.translate(W / 2, 380); C.scale(k, k); C.font = `900 60px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const l = '¿Cuántas has vivido tú?'; const w2 = C.measureText(l).width + 50; C.fillStyle = '#fff'; rr(C, -w2 / 2, -50, w2, 100, 18); C.fill(); C.fillStyle = '#111'; C.fillText(l, 0, 3); C.restore(); }
     C.save(); C.font = `600 26px Inter, ${FUENTE}`; C.textAlign = 'right'; C.fillStyle = 'rgba(255,255,255,0.75)'; C.fillText('*en clave de humor', W - 50, H - 60); C.restore();
   },
 };
