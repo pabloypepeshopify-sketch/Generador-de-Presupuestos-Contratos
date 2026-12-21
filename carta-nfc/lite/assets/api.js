@@ -37,6 +37,8 @@
     trivia_no_disponible: 'El trivial no está activo ahora mismo.',
     nombre_no_valido: 'Pon tu nombre (máx. 20 letras).',
     partida_no_valida: 'La partida ha caducado. Empieza otra.',
+    tpv_apagado: 'La conexión con el TPV está apagada.',
+    tpv_no_valido: 'Ese TPV no es válido.',
     no_encontrado: 'No encontrado. Recarga la página.',
     red: 'Sin conexión. Revisa el WiFi/datos e inténtalo de nuevo.',
   };

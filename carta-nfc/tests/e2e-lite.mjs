@@ -200,7 +200,7 @@ try {
   vigilar(a, 'gestión');
   await a.goto(`${BASE}/admin.html?r=martinez-demo&k=admin-l`);
   await a.getByRole('heading', { name: 'Martínez Bar (demo)' }).waitFor();
-  const tabs = await a.locator('[data-tab]').allTextContents();
+  const tabs = await a.locator('[data-tab]:visible').allTextContents();
   ok(tabs.join('|') === 'Carta|Mesas y NFC|Ajustes y claves|📊 Informes|⭐ Opiniones', 'gestión: Carta, Mesas y NFC, Ajustes, Informes, Opiniones (sin Facturación ni Stock)');
   ok(await a.locator('#nuevo-producto').isHidden() && await a.getByRole('button', { name: 'Editar' }).count() === 0
     && await a.locator('[data-cat-renombrar]').count() === 0 && await a.locator('#aviso-carta').isVisible(),

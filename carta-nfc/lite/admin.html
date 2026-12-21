@@ -37,6 +37,7 @@
         <button class="tab" role="tab" type="button" data-tab="ajustes" aria-selected="false">Ajustes y claves</button>
         <button class="tab" role="tab" type="button" data-tab="hoy" aria-selected="false">📊 Informes</button>
         <button class="tab" role="tab" type="button" data-tab="opiniones" aria-selected="false" id="tab-opiniones">⭐ Opiniones</button>
+        <button class="tab" role="tab" type="button" data-tab="tpv" aria-selected="false" id="tab-tpv" hidden>🔌 Conexión TPV</button>
       </div></div>
     </header>
 
@@ -130,6 +131,9 @@
         <div class="card pad" id="opiniones"><p class="muted">Cargando…</p></div>
       </section>
 
+      <!-- CONEXIÓN TPV (solo Modo VISAX) -->
+      <section id="t-tpv" hidden></section>
+
       <!-- INFORMES -->
       <section id="t-hoy" hidden>
         <div id="informes"></div>
@@ -178,6 +182,7 @@
   <script src="/assets/config.js"></script>
   <script src="/assets/api.js"></script>
   <script src="/assets/informes.js"></script>
+  <script src="/assets/tpv.js"></script>
   <script src="/assets/admin.js"></script>
 </body>
 </html>

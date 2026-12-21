@@ -3,6 +3,7 @@
 // con colores (ticket, liberar y código de mesa), agotados en un toque y modo "pantalla de cocina" (Nuevos →
 // Preparando → ¡Listo!), que puede ver solo unas categorías y recibir los pedidos al momento o cuando el camarero
 // los apunta. "¡Listo!" pasa el pedido a listo y el camarero lo ve en "Listos para servir".
+// Si el bar tiene conexión con su TPV (012), el pedido entra y se apunta solo; si no entra, sale en rojo.
 (function () {
   const { rpc, esc, dinero, hace, hora, toast, aplicarColor, aplicarTema, store, urlRestaurante, qr, imprimir } = window.Carta;
   const $ = (id) => document.getElementById(id);
@@ -17,6 +18,7 @@
   let sesion = null;     // { slug, clave }
   let datos = null;      // última respuesta de carta_cocina (pedidos abiertos)
   let panel = null;      // carta_panel: mesas, carta y código de mesa (null si no está disponible)
+  let tpv = null;        // carta_tpv_panel (012): conexión con el TPV del bar (null o activo:false = no tiene)
   let vista = 'pedidos';
   let vistos = null;     // ids ya notificados (null = primera carga)
   let timer = null;
@@ -90,6 +92,7 @@
     $('k-nombre').textContent = datos.restaurante.nombre;
     $('k-admin').hidden = !datos.es_admin;
     pintarSonido();
+    await cargarTpv();
     procesar(datos);
     programar();
     pedirWakeLock();
@@ -104,7 +107,10 @@
 
   async function sondear() {
     try {
-      const d = await rpc('carta_cocina', { p_slug: sesion.slug, p_clave: sesion.clave, p_accion: 'listar', p_datos: {} });
+      const [d] = await Promise.all([
+        rpc('carta_cocina', { p_slug: sesion.slug, p_clave: sesion.clave, p_accion: 'listar', p_datos: {} }),
+        tpv && tpv.activo ? cargarTpv() : null,
+      ]);
       fallos = 0;
       procesar(d);
     } catch (e) {
@@ -138,6 +144,29 @@
       if (nombre) toast(e.humano, 'error');
       return null;
     }
+  }
+
+  // Conexión con el TPV. Sin 012 en la base de datos, o apagada, el panel funciona como siempre.
+  async function cargarTpv(nombre, payload) {
+    try {
+      tpv = await rpc('carta_tpv_panel', { p_slug: sesion.slug, p_clave: sesion.clave, p_accion: nombre || 'estado', p_datos: payload || {} });
+      return true;
+    } catch (e) {
+      if (nombre) toast(e.humano, 'error');
+      return false;
+    }
+  }
+  const colaTpv = (p) => (tpv && tpv.activo && p.estado === 'nuevo' && tpv.cola[p.id]) || null;
+  const entrandoTpv = (p) => { const q = colaTpv(p); return !!q && ['pendiente', 'enviando'].includes(q.estado); };
+  const falloTpv = (p) => { const q = colaTpv(p); return !!q && q.estado === 'error'; };
+  const ERRORES_TPV = {
+    puente_apagado: 'El ordenador del TPV no responde.', tpv_apagado: 'El TPV está apagado o cerrado.', sin_respuesta: 'El TPV no ha contestado.',
+  };
+  function motivoTpv(q) {
+    const e = q.error || '';
+    if (e.startsWith('sin_emparejar:')) return `Falta emparejar "${e.slice(14)}" con el TPV: avisa a VISAX.`;
+    if (e.startsWith('rechazado: ')) return `El TPV lo ha rechazado: ${e.slice(11)}.`;
+    return ERRORES_TPV[e] || 'Error del TPV.';
   }
 
   // ---------------------------------------------------------- pantalla ----
@@ -182,14 +211,19 @@
       vistosListo = new Set(listos.map((p) => p.id + p.actualizado));
     } else {
       const llegan = nuevos.filter((p) => !vistos.has(p.id));
+      const rotos = enPuesto() ? [] : nuevos.filter((p) => falloTpv(p) && !vistos.has('tpv:' + p.id));
+      rotos.forEach((p) => vistos.add('tpv:' + p.id));
+      nuevos.filter(entrandoTpv).forEach((p) => vistos.delete('tpv:' + p.id));  // si vuelve a fallar, vuelve a sonar
+      const porHacer = enPuesto() ? nuevos : nuevos.filter((p) => !entrandoTpv(p));  // lo que está entrando no insiste
       const salen = listos.filter((p) => !vistosListo.has(p.id + p.actualizado));
       nuevos.forEach((p) => vistos.add(p.id));
       listos.forEach((p) => vistosListo.add(p.id + p.actualizado));
       llegan.concat(salen).forEach((p) => { recien.add(p.id); setTimeout(() => recien.delete(p.id), 5000); });
-      if (llegan.length) avisarLlegada(llegan);
+      if (rotos.length) { pitar('pedido'); toast(`⚠ ${rotos[0].mesa}: no ha entrado en el TPV`, 'error'); }
+      else if (llegan.length) avisarLlegada(llegan);
       else if (salen.length) { pitar('listo'); toast(`🍽 Listo para servir · ${salen[0].mesa}`); }
-      else if ((nuevos.length || listos.length) && Date.now() - ultimoPitido > (enPuesto() ? RECORDAR_COCINA_MS : RECORDAR_MS)) {
-        pitar(nuevos.some((p) => p.tipo === 'pedido') ? 'pedido' : nuevos.length ? 'aviso' : 'listo');
+      else if ((porHacer.length || listos.length) && Date.now() - ultimoPitido > (enPuesto() ? RECORDAR_COCINA_MS : RECORDAR_MS)) {
+        pitar(porHacer.some((p) => p.tipo === 'pedido') ? 'pedido' : porHacer.length ? 'aviso' : 'listo');
       }
     }
     if (enPuesto()) sincronizarListos();
@@ -235,6 +269,12 @@
     }
     $('k-puesto-chip').textContent = '🖥 Cocina' + (nombresCat.length ? ': ' + nombresCat.join(', ') : '');
 
+    $('k-tpv').hidden = !(tpv && tpv.activo);
+    if (tpv && tpv.activo) {
+      $('k-tpv').className = 'chip tpv ' + (tpv.conectado ? 'ok' : 'mal');
+      $('k-tpv').innerHTML = `<i class="dot ${tpv.conectado ? 'ok' : 'err'}"></i> TPV ${tpv.conectado ? 'conectado' : 'sin conexión'}`;
+    }
+
     const avisos = enPuesto() ? [] : d.pedidos.filter((p) => p.tipo !== 'pedido' && p.estado === 'nuevo');
     const pedidos = d.pedidos.filter((p) => p.tipo === 'pedido');
     const nuevos = pedidos.filter(pendiente);
@@ -250,7 +290,11 @@
           <small class="muted">${hace(a.creado, ahora)}</small></span>
         <button class="btn" type="button" data-atender="${esc(a.id)}">Atendido</button>
       </div>`;
-    }).join('');
+    }).join('') + (enPuesto() || !tpv || !tpv.activo ? [] : tpv.avisos).map((a) => `<div class="aviso tpv">
+        <span>⚠ <b>${esc(a.mesa)}</b> · #${esc(a.numero)} · ${a.aviso === 'doble' ? 'está dos veces en el TPV: borra una'
+          : 'cancelado aquí, pero puede estar en el TPV: anúlalo también allí'}</span>
+        <button class="btn" type="button" data-tpv-visto="${esc(a.id)}">Hecho</button>
+      </div>`).join('');
 
     if (enPuesto()) pintarCocina(pedidos, ahora);
     else pintarCamarero(pedidos, nuevos, ahora, r);
@@ -282,9 +326,11 @@
       .sort((a, b) => new Date(b.actualizado) - new Date(a.actualizado));
     $('apuntados').hidden = !atendidos.length;
     $('l-apuntados').innerHTML = atendidos.slice(0, 8).map((p) => `<div class="apuntado">
-      <span><b>${esc(p.mesa)}</b> · #${esc(p.numero)} · ${resumen(p)}${p.estado === 'preparando' ? '' : ` <span class="chip">${p.estado === 'listo' ? 'listo' : 'servido'}</span>`}</span>
+      <span><b>${esc(p.mesa)}</b> · #${esc(p.numero)} · ${resumen(p)}${p.estado === 'preparando' ? '' : ` <span class="chip">${p.estado === 'listo' ? 'listo' : 'servido'}</span>`}${enTpv(p) ? ' <span class="chip">en el TPV</span>' : ''}</span>
       <button class="btn sm ghost" type="button" data-deshacer="${esc(p.id)}" aria-label="Deshacer: volver a nuevo">↩</button></div>`).join('');
   }
+
+  const enTpv = (p) => !!(tpv && tpv.activo && tpv.cola[p.id] && tpv.cola[p.id].estado === 'ok');
 
   // Pantalla de cocina: tres columnas con el tiempo que lleva esperando cada pedido (verde, amarillo, rojo).
   function pintarCocina(pedidos, ahora) {
@@ -327,16 +373,22 @@
     const min = Math.floor((ahora - new Date(p.creado).getTime()) / 60000);
     const cls = min >= 10 ? 'muy-tarde' : min >= 5 ? 'tarde' : '';
     const lineas = lineasPuesto(p), otras = p.lineas.length - lineas.length;
-    return `<article class="ped${recien.has(p.id) ? ' recien' : ''}" data-id="${esc(p.id)}">
+    const q = colaTpv(p), entra = entrandoTpv(p), roto = falloTpv(p);
+    return `<article class="ped${roto ? ' tpv-error' : ''}${recien.has(p.id) ? ' recien' : ''}" data-id="${esc(p.id)}">
       <div class="p-head"><span class="p-mesa">${esc(p.mesa)}</span>
         <span class="p-meta">#${esc(p.numero)} · ${hora(p.creado)} · <span class="${cls}">${hace(p.creado, ahora)}</span></span></div>
       <ul class="p-lineas">${lineas.map((l) => `<li><b>${esc(l.cantidad)}×</b> ${esc(l.nombre)}${l.nota ? `<em>→ ${esc(l.nota)}</em>` : ''}</li>`).join('')}</ul>
       ${otras ? `<p class="p-otros">+ ${otras} línea${otras === 1 ? '' : 's'} de otra pantalla</p>` : ''}
       ${p.nota ? `<p class="p-nota">📝 ${esc(p.nota)}</p>` : ''}
+      ${roto ? `<div class="tpv-fallo"><b>⚠ No ha entrado en el TPV: apúntalo a mano</b>
+        <span>${esc(motivoTpv(q))}${q.dudoso ? ' <b>Mira antes si ya está en la mesa.</b>' : ''}</span></div>` : ''}
       <div class="p-foot">
         <span class="p-total num">${dinero(p.total, moneda)}</span>
         <button class="btn ghost danger" type="button" data-cancelar="${esc(p.id)}" aria-label="Cancelar pedido de ${esc(p.mesa)}">✕</button>
-        <button class="btn primary apuntar" type="button" data-apuntar="${esc(p.id)}">✓ Apuntado</button>
+        ${entra ? '<span class="tpv-entrando">⏳ Entrando en el TPV…</span>'
+          : roto ? `<button class="btn" type="button" data-tpv-reintentar="${esc(p.id)}">↻ Reintentar</button>
+            <button class="btn primary" type="button" data-tpv-manual="${esc(p.id)}">✓ Ya lo he apuntado</button>`
+            : `<button class="btn primary apuntar" type="button" data-apuntar="${esc(p.id)}">✓ Apuntado</button>`}
       </div>
     </article>`;
   }
@@ -593,8 +645,9 @@
     entrar();
   });
 
-  // Cualquier toque reactiva el audio (los navegadores lo exigen) y la pantalla encendida.
-  document.addEventListener('pointerdown', (ev) => {
+  // Cualquier toque reactiva el audio (los navegadores lo exigen) y la pantalla encendida. Con 'click' y no con
+  // 'pointerdown': al quitar el aviso de sonido se mueve todo, y el toque en "✓ Apuntado" se perdía.
+  document.addEventListener('click', (ev) => {
     if (sonidoOn && !sonando() && !ev.target.closest('#k-sonido')) activarAudio();
     pedirWakeLock();
   });
@@ -605,6 +658,11 @@
     const ds = b.dataset;
     if (ds.vista) cambiarVista(ds.vista);
     else if (ds.apuntar) { b.disabled = true; await accion('estado', { id: ds.apuntar, estado: 'preparando' }); }
+    else if (ds.tpvReintentar || ds.tpvManual || ds.tpvVisto) {
+      b.disabled = true;
+      const [acc, id] = ds.tpvReintentar ? ['reintentar', ds.tpvReintentar] : ds.tpvManual ? ['manual', ds.tpvManual] : ['visto', ds.tpvVisto];
+      if (await cargarTpv(acc, { id })) await sondear(); else b.disabled = false;
+    }
     else if (ds.servido) { b.disabled = true; await accion('estado', { id: ds.servido, estado: 'servido' }); }
     else if (ds.deshacer) { b.disabled = true; await accion('estado', { id: ds.deshacer, estado: 'nuevo' }); }
     else if (ds.empezar) marcar(ds.empezar, 'prep');
@@ -651,7 +709,7 @@
       if (abrirPedidos || confirm('¿Pausar los pedidos por móvil? Los clientes verán la carta pero no podrán pedir.')) await accion('pausa', { abiertos: abrirPedidos });
     } else if (b.id === 'k-salir') {
       if (confirm('¿Salir del panel? Tendrás que volver a introducir la clave.')) {
-        store.del(K_SESION); clearTimeout(timer); sesion = null; vistos = null; panel = null;
+        store.del(K_SESION); clearTimeout(timer); sesion = null; vistos = null; panel = null; tpv = null;
         cambiarVista('pedidos');
         mostrarLogin();
       }
@@ -667,7 +725,7 @@
   });
   window.addEventListener('offline', () => { if (sesion && datos) $('k-offline').hidden = false; });
   window.addEventListener('online', () => { if (sesion && datos) sondear(); else if (sesion) entrar(); });
-  setInterval(() => { if (sesion && datos && document.visibilityState === 'visible') cargarPanel(); }, 30000);
+  setInterval(() => { if (sesion && datos && document.visibilityState === 'visible') { cargarPanel(); if (!tpv || !tpv.activo) cargarTpv(); } }, 30000);
 
   iniciar();
 })();

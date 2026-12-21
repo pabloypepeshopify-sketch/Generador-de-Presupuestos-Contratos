@@ -83,6 +83,12 @@ Es una **pre-cuenta** de 80 mm con "IVA incluido. Pre-cuenta: no válida como fa
 `PIE_TICKET` en `assets/cocina.js`). Sin numeración fiscal ni VERI\*FACTU.
 TODO(gestoría): si un día se cobra con este ticket porque falla el TPV, el bar debe emitir después su factura en el TPV.
 
+### Conexión con el TPV del bar (`supabase/012_conexion_tpv.sql`)
+
+Apagada por defecto. Con ella el pedido entra solo en el TPV y se apunta solo; si no entra, sale en rojo con **↻ Reintentar**
+y **✓ Ya lo he apuntado**. Se configura en Gestión → Modo VISAX → **🔌 Conexión TPV**. Necesita el programa de
+[`../puente-tpv`](../puente-tpv/README.md) en el ordenador del bar. De momento solo hay TPV simulado.
+
 ## Montar un bar en 15 minutos
 
 1. **Alta** (2 min): `alta.html` → clave de plataforma → *Nuevo restaurante* (nombre, identificador, nº de mesas).

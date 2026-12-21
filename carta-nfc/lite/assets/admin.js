@@ -125,6 +125,8 @@
     $('editor-toolbar').hidden = !editor;
     $('editor-entrar').hidden = editor;
     $('aviso-carta').hidden = editor;
+    $('tab-tpv').hidden = !editor;
+    if (!editor && !$('t-tpv').hidden) document.querySelector('[data-tab="carta"]').click();
     if (d) pintarCarta();
     return editor;
   }
@@ -384,6 +386,7 @@
   }
 
   let informes = null;  // pestaña Informes (CartaInformes)
+  let conexion = null;  // pestaña Conexión TPV (CartaTpv), solo en Modo VISAX
 
   // --------------------------------------------------------------- eventos ----
   $('login-form').addEventListener('submit', (ev) => {
@@ -443,8 +446,12 @@
 
     if (ds.tab) {
       document.querySelectorAll('[data-tab]').forEach((t) => t.setAttribute('aria-selected', String(t === b)));
-      ['carta', 'mesas', 'ajustes', 'hoy', 'opiniones'].forEach((t) => { $('t-' + t).hidden = t !== ds.tab; });
+      ['carta', 'mesas', 'ajustes', 'hoy', 'opiniones', 'tpv'].forEach((t) => { $('t-' + t).hidden = t !== ds.tab; });
       if (ds.tab === 'opiniones') cargarOpiniones();
+      if (ds.tab === 'tpv') {
+        conexion = conexion || window.CartaTpv.montar($('t-tpv'), { slug: () => sesion.slug, clave: leerVisax, moneda: () => d.restaurante.moneda });
+        conexion.recargar();
+      }
       if (ds.tab === 'hoy') {
         if (informes) informes.recargar();
         else informes = window.CartaInformes.montar($('informes'), { sesion: () => sesion, moneda: () => (d ? d.restaurante.moneda : 'EUR') });

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPV simulado</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.4 system-ui,sans-serif;background:#1d2733;color:#eef2f6}
+  header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;background:#121a23}
+  h1{font-size:18px;margin:0 auto 0 0}h2{font-size:15px;margin:0 0 10px;color:#a9b8c7}
+  button{font:inherit;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid #3b4b5c;background:#273545;color:inherit;cursor:pointer}
+  header button[aria-pressed="true"]{background:#eef2f6;color:#121a23;font-weight:700}
+  main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;padding:16px}
+  @media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
+  #mesas{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;align-items:start}
+  .mesa{background:#273545;border-radius:10px;padding:12px}.mesa.llena{background:#1f5c46}
+  .mesa b{display:flex;justify-content:space-between}.mesa ul{margin:8px 0;padding:0;list-style:none}.mesa em{display:block;color:#cfe9dd;font-size:14px}
+  .ticket{background:#fffef8;color:#111;font:14px/1.45 ui-monospace,Consolas,monospace;padding:12px;margin-bottom:12px;overflow-wrap:anywhere}
+  .ticket b{font-size:16px}
+</style>
+</head>
+<body>
+<header><h1>TPV simulado (no es un TPV real)</h1>
+  <button data-modo="ok">Funciona</button><button data-modo="rechaza">Rechaza</button>
+  <button data-modo="apagado">Apagado</button><button data-modo="sin_respuesta">Apunta sin contestar</button></header>
+<main><section><h2>Mesas</h2><div id="mesas"></div></section><section><h2>Impresora de cocina</h2><div id="cocina"></div></section></main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const eur = (x) => x.toLocaleString('es-ES', { style: 'currency', currency: 'EUR' });
+  const lineas = (c) => c.lineas.map((l) => `<li>${esc(l.cantidad)}× ${esc(l.nombre)}${l.nota ? `<em>→ ${esc(l.nota)}</em>` : ''}</li>`).join('');
+  const post = (u, d) => fetch(u, { method: 'POST', body: JSON.stringify(d) }).then(pintar);
+  let antes = '';
+  async function pintar() {
+    const t = await (await fetch('/estado')).text();
+    if (t === antes) return;
+    antes = t;
+    const { modo, comandas, catalogo } = JSON.parse(t);
+    document.querySelectorAll('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.modo === modo));
+    $('mesas').innerHTML = catalogo.mesas.map((m) => {
+      const cs = comandas.filter((c) => c.mesa === m.id);
+      const total = cs.flatMap((c) => c.lineas).reduce((s, l) => s + l.precio * l.cantidad, 0);
+      return `<div class="mesa ${cs.length ? 'llena' : ''}"><b><span>${esc(m.nombre)}</span>${cs.length ? `<span>${eur(total)}</span>` : ''}</b>
+        ${cs.length ? `<ul>${cs.map(lineas).join('')}</ul><button data-cobrar="${esc(m.id)}">Cobrar</button>` : ''}</div>`;
+    }).join('');
+    $('cocina').innerHTML = [...comandas].reverse().map((c) => `<div class="ticket"><b>${esc(catalogo.mesas.find((m) => m.id === c.mesa).nombre)}</b> · ${esc(c.id)}
+      · ${new Date(c.hora).toLocaleTimeString('es-ES')}<ul style="list-style:none;padding:0;margin:6px 0 0">${lineas(c)}</ul>${c.nota ? `NOTA: ${esc(c.nota)}` : ''}</div>`).join('') || 'Sin comandas.';
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b && b.dataset.modo) post('/modo', { modo: b.dataset.modo });
+    else if (b && b.dataset.cobrar) post('/cobrar', { mesa: b.dataset.cobrar });
+  });
+  pintar(); setInterval(() => pintar().catch(() => {}), 1000);
+</script>
+</body>
+</html>

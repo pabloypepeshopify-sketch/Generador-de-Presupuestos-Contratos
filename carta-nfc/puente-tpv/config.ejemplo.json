@@ -1,0 +1,6 @@
+{
+  "supabaseUrl": "https://TU-PROYECTO.supabase.co",
+  "supabaseKey": "clave publicable (la de lite/assets/config.js)",
+  "token": "vxp_… (Gestión → Modo VISAX → Conexión TPV → Generar token)",
+  "tpv": { "url": "http://127.0.0.1:8990" }
+}

@@ -5,3 +5,5 @@ herramientas/node_modules/
 clientes/*/publicar/
 clientes/*/legal.local.mjs
 clientes/*/.netlify/
+# token del bar y datos de su TPV: nunca al repo (es público)
+puente-tpv/config.json

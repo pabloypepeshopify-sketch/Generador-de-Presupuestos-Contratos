@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 DB="${PGDATABASE:-carta_test}"
 P="psql -h ${PGHOST:-/tmp} -p ${PGPORT:-54329} -U postgres -v ON_ERROR_STOP=1 -q"
-$P -c "drop database if exists $DB with (force)" -c "create database $DB" >/dev/null 2>&1
+$P -d postgres -c "drop database if exists $DB with (force)" -c "create database $DB" >/dev/null 2>&1
 $P -d "$DB" -f tests/supabase-local.sql >/dev/null
 for f in supabase/0*.sql; do
   [ "$(basename "$f")" = "002_demo.sql" ] && continue   # la demo solo con --demo

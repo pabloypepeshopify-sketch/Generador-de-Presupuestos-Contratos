@@ -172,3 +172,13 @@ body { background: var(--bg); overflow-x: hidden; }
 }
 
 .nl-badge .pedidos, .nl-badge .v-mesas, .nl-badge .v-carta { padding-bottom: 100px; }
+
+/* Conexión con el TPV (012) */
+.chip.tpv { display: inline-flex; align-items: center; gap: 6px; }
+.chip.tpv.mal { color: var(--danger); font-weight: 700; }
+.ped.tpv-error { border-color: var(--danger); }
+.tpv-fallo { margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--danger); color: #fff; }
+.tpv-fallo > b { display: block; font-size: 19px; }
+.ped.tpv-error .p-foot { flex-wrap: wrap; justify-content: flex-end; }
+.tpv-entrando { min-height: 56px; display: flex; align-items: center; font-weight: 700; }
+.aviso.tpv { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); border-color: var(--danger); }
