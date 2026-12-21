@@ -445,6 +445,59 @@ def decadas(cues):  # «Así se pedía en 1950…»: swing de gramófono → syn
                 P.pon(t, hat(), 0.4); P.pon(t, guitarra([60, 64, 67, 72, 76, 72, 67, 64][i % 8], 0.12, 0.13))
         if t0 > 0.5: P.pon(t0 - 0.2, rebobina(0.35, 0.3))
     return P.x
+def boing(d=0.45, g=0.35):  # muelle cómico: seno que sube y baja con vibrato rápido
+    n = int(d * SR); t = np.arange(n) / SR; f = 220 + 520 * np.sin(np.pi * t / d) + 40 * np.sin(2 * np.pi * 18 * t); return g * np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, 0.005, d * 0.7, 0, 0.05)
+def raros(cues):  # «camareros más raros del mundo»: koto suave → polka con montaña rusa → vals que se apaga en la oscuridad → chiptune robot → repaso → espera → final brillante
+    D = cues['fin'] + 0.5; P = Pista(D); tap = cues['tap']
+    for t0, t1, k in cues['segs']:
+        if k == 'jp':
+            pen = [69, 72, 74, 76, 79, 81, 79, 76, 74, 72, 74, 76]
+            for i, t in enumerate(np.arange(t0, t1, 0.25)):
+                v = min(1.0, 0.35 + t / 1.6); P.pon(t, pluck(pen[i % 12], 0.4, 3200), 0.9 * v)
+                if t > 1.0:
+                    if i % 4 == 0: P.pon(t, kick(0.7))
+                    if i % 4 == 2: P.pon(t, tom(140), 0.5)
+                    P.pon(t + 0.125, hat(), 0.25)
+            P.pon(t0, pad([57, 64, 69], t1 - t0, 1400, 0.5), 0.8)
+            m = cues['mono']; P.pon(m, boing(0.45, 0.4)); P.pon(m, kick(1.1)); P.pon(m, clap(), 0.8); P.pon(m + 0.12, tom(110), 0.7); P.pon(m + 0.24, tom(90), 0.7)
+        elif k == 'de':
+            for i, t in enumerate(np.arange(t0, t1, 0.25)):
+                if i % 2 == 0: P.pon(t, bajo([45, 40][(i // 4) % 2], 0.2, 420), 1.4)
+                else: P.pon(t, acordeon([[57, 61, 64], [56, 59, 64]][(i // 4) % 2], 0.2), 1.1)
+                if i % 2 == 0: P.pon(t, kick(0.6))
+                P.pon(t + 0.125, hat(), 0.2)
+            a, b = cues['comida'], cues['rusa']; n = int((b - a) * SR); tt = np.arange(n) / SR; q = tt / (b - a)
+            f = 300 + 500 * (1 - q) + 140 * np.sin(2 * np.pi * (2.25 * q ** 1.6))
+            P.pon(a, 0.05 * np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.minimum(1, tt / 0.2) * (1 - q * 0.5))
+        elif k == 'fr':
+            osc = cues['oscuras']
+            for i, t in enumerate(np.arange(t0, osc - 0.05, 0.3)):
+                P.pon(t, bajo(45 if i % 3 == 0 else 52, 0.25, 500), 1.0) if i % 3 == 0 else P.pon(t, acordeon([[57, 60, 64], [57, 60, 64], [56, 59, 64]][(i // 3) % 3], 0.26), 1.2)
+            P.pon(osc, kick(1.0)); P.pon(osc, pad([33, 40], t1 - osc, 300, 0.3), 1.6)
+            for t in np.arange(osc + 0.5, t1 - 0.1, 0.75): P.pon(t, kick(0.35)); P.pon(t + 0.16, kick(0.22))
+        elif k == 'cn':
+            arp = [69, 72, 76, 79, 81, 79, 76, 72]
+            for i, t in enumerate(np.arange(t0, t1, 0.125)):
+                P.pon(t, chip(arp[i % 8] + (12 if (i // 16) % 2 else 0), 0.1, 0.07))
+                if i % 4 == 0: P.pon(t, kick(0.85))
+                if i % 8 == 4: P.pon(t, clap(), 0.6)
+                if i % 2 == 0: P.pon(t, hat(), 0.3)
+                if i % 4 == 0: P.pon(t, bajo([45, 45, 41, 43][(i // 8) % 4], 0.2, 700), 0.9)
+        elif k == 'repaso':
+            for j, t in enumerate(cues['flashes']): P.pon(t, tom(160 - j * 18), 0.9); P.pon(t, kick(0.7))
+            P.pon(t0, riser(t1 - t0, 0.25))
+        elif k == 'es':
+            for i, t in enumerate(np.arange(t0, t1, 0.4)): P.pon(t, pluck([64, 62, 60, 59][i % 4], 0.3, 1800), 0.6); P.pon(t + 0.2, hat(), 0.12)
+        elif k == 'ya':
+            P.pon(t0, pad([48, 55, 60], tap - t0, 1500, 0.1), 0.6)
+            for i, t in enumerate(np.arange(t0, tap, 0.25)): P.pon(t, pluck(79, 0.05, 4000), 0.15)
+            P.pon(tap - 0.5, riser(0.5, 0.22)); P.pon(tap, kick(1.2)); P.pon(tap, pad([60, 64, 67, 72], D - tap, 3200, 0.02), 1.2)
+            for i, m in enumerate([72, 76, 79, 84]): P.pon(tap + i * 0.1, sum(guitarra(x, 0.35, 0.09) for x in [m, m - 12]))
+            for i, t in enumerate(np.arange(tap + 0.4, D, 0.125)):
+                if i % 4 == 0: P.pon(t, kick(0.9))
+                if i % 8 == 4: P.pon(t, clap(), 0.7)
+                P.pon(t, hat(), 0.4); P.pon(t, guitarra([60, 64, 67, 72, 76, 72, 67, 64][i % 8], 0.12, 0.13))
+    return P.x
 def guarda(x, dst):
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.9; d = int(0.011 * SR); L = x; R = np.concatenate([np.zeros(d), x[:-d]]) * 0.92 + x * 0.08
     pcm = (np.stack([L, R], 1) * 32767).astype(np.int16); tmp = dst + '.wav'
@@ -455,4 +508,4 @@ if __name__ == '__main__':
     tema, dst = sys.argv[1], sys.argv[2]
     if tema == 'thriller': guarda(thriller(), dst)
     else:
-        import json; q = json.loads(sys.argv[3]); guarda({'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas}.get(tema, intenso)(q), dst)
+        import json; q = json.loads(sys.argv[3]); guarda({'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas, 'raros': raros}.get(tema, intenso)(q), dst)
