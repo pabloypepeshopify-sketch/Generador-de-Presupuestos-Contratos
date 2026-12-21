@@ -206,3 +206,11 @@ Confirma la regla: **países + costumbre real con gag visual** (no solo el idiom
 ## ✅ «¿Qué pasa al salir de un bar en cada país?» (`salir`, 19,4 s): bien en IG, regular en YouTube (18 dic)
 Parte 2 del mochilero. Gags: reverencias que no acaban (Japón), caja para llevar con 2 patatas (EE. UU.), limoncello cuando ya te ibas (Italia), barba que crece esperando la cuenta (Francia), «bueno, me voy» y 30 min en la puerta (España).
 → La serie del mochilero aguanta en IG. En YouTube rinde menos la «parte 2»: mejor que cada vídeo se entienda solo, sin depender de la serie.
+
+## ❌ «¿Cómo se pedía en un bar hace 70 años?» (`decadas`, 21,6 s): fue mal (21 dic)
+Hipótesis:
+- **Sin países y sin costumbre de hoy**: la nostalgia de épocas no da para reconocerse ni para etiquetar a alguien («este eres tú»).
+- **Gancho lento y abstracto**: «hace 70 años» no promete un gag; los primeros segundos (1950 en sepia) son lentos.
+- **Demasiado largo** (21,6 s, fuera de los 15–20 s) y con 5 bloques: menos bucle.
+- El giro (tarjeta) llega al final de una cronología que se ve venir.
+→ **Regla:** volver al patrón ganador: **países + costumbre real de hoy + gag visual**, 16–19 s, y gancho que prometa algo que el espectador no sabe.
