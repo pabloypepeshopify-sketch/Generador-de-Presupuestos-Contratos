@@ -8702,6 +8702,274 @@ V['raros'] = { ...comunCapa, estilo: 'raros',
   },
 };
 
+// ============ «Si te toca la Lotería en Sevilla… ¿dejas 100 € de propina?» ============
+PANT.pagoRonda = (x, w, h, s) => {
+  x.fillStyle = '#0b1410'; x.fillRect(0, 0, w, h); const k = s.k ?? 1; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#22c55e'; x.beginPath(); x.arc(w / 2, 300, 105 * k, 0, 7); x.fill(); check(x, w / 2 - 8, 300, 4.8 * k);
+  x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = `800 60px ${SANS}`; x.fillText('Pagado', w / 2, 500);
+  x.fillStyle = 'rgba(255,255,255,0.09)'; rr(x, 36, 560, w - 72, 300, 30); x.fill();
+  const fila = (a, b, y, col = '#fff') => { x.textAlign = 'left'; x.font = `600 31px ${SANS}`; x.fillStyle = 'rgba(255,255,255,0.78)'; x.fillText(a, 64, y); x.textAlign = 'right'; x.font = `800 34px ${SANS}`; x.fillStyle = col; x.fillText(b, w - 64, y); };
+  fila('Ronda · todo el bar', '86,00 €', 640); fila('Propina', '1.000,00 €', 720, '#facc15');
+  x.fillStyle = 'rgba(255,255,255,0.18)'; x.fillRect(64, 760, w - 128, 3); fila('Total', '1.086,00 €', 822);
+  x.textAlign = 'center'; x.font = `700 28px ${SANS}`; x.fillStyle = 'rgba(255,255,255,0.55)'; x.fillText('Mesa 4 · pagado desde la mesa', w / 2, 960);
+};
+// soporte de mesa con la marca arriba (el móvil toca la mitad de abajo y el nombre se sigue viendo)
+function soporteVisax() {
+  const g = new THREE.Group();
+  const cara = lienzo(620, 920, (x, w, h) => {
+    x.fillStyle = grad(x, 0, 0, w, h, DEGRADADO); rr(x, 0, 0, w, h, 30); x.fill();
+    x.fillStyle = '#0e0f1a'; rr(x, 12, 12, w - 24, h - 24, 22); x.fill();
+    logoVisax(x, w / 2 - 75, 46, 150);
+    x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = `900 92px ${SANS}`; x.letterSpacing = '4px'; x.fillText('VISAX NFC', w / 2 + 2, 222); x.letterSpacing = '0px';
+    x.fillStyle = grad(x, 120, 0, w - 120, 0, [VX.cian, VX.violeta]); x.fillRect(150, 282, w - 300, 6);
+    iconoNFC(x, w / 2 + 40, 440, 150, '#fff');
+    x.fillStyle = 'rgba(255,255,255,0.8)'; x.font = `700 36px ${SANS}`; x.fillText('ACERCA EL MÓVIL', w / 2, 600);
+    x.fillStyle = '#fff'; x.font = `900 66px ${SANS}`; x.fillText('PIDE Y PAGA', w / 2, 720);
+    x.font = `700 40px ${SANS}`; x.fillStyle = VX.cian; x.fillText('desde la mesa', w / 2, 790);
+  });
+  const lado = new THREE.MeshStandardMaterial({ color: '#141320', roughness: 0.5 });
+  const frente = new THREE.MeshStandardMaterial({ map: cara.tex, roughness: 0.4, emissive: '#ffffff', emissiveMap: cara.tex, emissiveIntensity: 0.35 });
+  const card = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.92, 0.02), [lado, lado, lado, lado, frente, lado]);
+  card.castShadow = true; card.position.y = 0.53; card.rotation.x = -0.1; g.add(card);
+  const peana = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.07, 0.26), new THREE.MeshStandardMaterial({ color: '#d7ecff', roughness: 0.1, transparent: true, opacity: 0.55 }));
+  peana.position.y = 0.035; g.add(peana);
+  const et = lienzo(512, 52, (x, w, h) => { x.fillStyle = '#0e0f1a'; x.fillRect(0, 0, w, h); x.fillStyle = '#fff'; x.font = `900 38px ${SANS}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.letterSpacing = '6px'; x.fillText('VISAX NFC', w / 2, h / 2 + 2); x.letterSpacing = '0px'; });
+  const etiq = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.06), new THREE.MeshBasicMaterial({ map: et.tex, toneMapped: false })); etiq.position.set(0, 0.035, 0.1305); g.add(etiq);
+  g.userData = { card, centro() { return card.localToWorld(new THREE.Vector3(0, 0, 0.011)); } };
+  return g;
+}
+V['loteria'] = { ...comunCapa, estilo: 'loteria',
+  // en el primer plano del camarero el décimo ocupa la zona baja: subtítulos entre la cara y el décimo
+  subtitulos(t) { const s = ESTILO?.subs; if (!s) return subtitulosIOS(t); const y0 = s.y, k = V.loteria.cortes; if (k && t >= k[2][0] && t < k[3][0]) s.y = 1140; subtitulosIOS(t); s.y = y0; },
+  async montar() {
+    ['loteria', 'propina', 'decimo', 'cinco', 'cincuenta', 'cien', 'mil', 'invito', 'bar'].forEach(w => CLAVES.add(w));
+    scene.background = new THREE.Color('#1a1512'); scene.fog = null; pared.visible = suelo.visible = bokeh.visible = false;
+    foco.intensity = relleno.intensity = lampara.intensity = contra.intensity = 0; hemi.color.set('#fff1e0'); hemi.groundColor.set('#5a4a40'); hemi.intensity = 1.6;
+    const sol = new THREE.DirectionalLight('#ffe6c4', 1.7); sol.position.set(-0.5, 9, 3); sol.target.position.set(-2, 0, -3); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 30 }); sol.shadow.bias = -0.0005; scene.add(sol); scene.add(sol.target);
+    const calida = new THREE.PointLight('#ffc98a', 3.5, 7, 1.5); calida.position.set(-3.0, 2.7, -4.2); scene.add(calida);
+    renderer.toneMappingExposure = 1.1;
+    let sem = 11; const rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
+    // tiempos
+    const w = palabras, c = this.c = { sevilla: cue('sevilla'), dejas: cue('dejas'), propina: cue('propina'), he: cue('he'), decimo: cue('decimo'), no: cue('no'), cinco: cue('cinco'), cincuenta: cue('cincuenta'), cien: cue('cien', 2), mil: cue('mil'), hoy: cue('hoy'), invito: cue('invito'), todo: cue('todo'), bar: cue('bar') };
+    c.tap = c.bar - 0.02; c.final = c.tap + 1.36; c.fin = c.final + 1.3; duracion = c.fin; c.atrapa = 0.85;
+    this.cortes = [[0, 'abre'], [c.sevilla - 0.08, 'decimo'], [c.dejas - 0.06, 'cara'], [c.propina - 0.1, 'platillo'], [c.he - 0.1, 'agarrado'], [c.no - 0.1, 'p0'], [c.cinco - 0.08, 'p5'], [c.cincuenta - 0.08, 'p50'], [c.cien - 0.08, 'p100'], [c.mil - 0.08, 'p1000'], [c.hoy - 0.1, 'generoso'], [c.todo - 0.05, 'tap'], [c.final, 'final']];
+    // bar sevillano (taberna con azulejos y jamones)
+    const r = construirRestaurante(scene, { pantalla3D, tpv, movil, tarjetaMenu, placaCuadrada, tema: 'taberna' }); const mundo = this.mundo = r.mundo; this.r = r;
+    r.placa.visible = r.tj.visible = r.pantBarra.visible = r.movCam.visible = false; if (r.puerta) r.puerta.parent.visible = false;
+    r.barra.children.slice().forEach(o => { if (Math.abs(o.position.z + 0.85) < 0.01) o.position.z = -0.98; else if (o.isGroup && Math.abs(o.position.z - 0.75) < 0.01 && o.position.x > -1) r.barra.remove(o); });
+    mundo.children.forEach(o => { const p = o.position; if (Math.abs(p.x + 5.2) < 0.01 && Math.abs(p.z + 5.6) < 0.01) o.visible = false; if (Math.abs(p.x + 4.7) < 0.01 && Math.abs(p.y - 1.3) < 0.01) o.visible = false; if (Math.abs(p.x + 2.4) < 0.01 && Math.abs(p.z + 5.35) < 0.01) o.visible = false; });
+    const M = this.M = r.mesas[0]; this.silla = mundo.children.find(o => Math.abs(o.position.x - M.x) < 0.01 && Math.abs(o.position.z - (M.z + 0.78)) < 0.01);
+    const p = poblar(mundo, r.mesas); this.gente = p.gente; p.camarero.g.visible = false; p.cocinero.g.visible = false;
+    // personajes
+    const cm = this.cm = muneco({ camisa: '#ffffff', chaleco: '#1d1b22', pantalon: '#1d1b22', pajarita: '#c0263a', pelo: '#1f1410', peinado: 'corto', piel: '#e2a77e' }); bigote(cm, '#1f1410'); cm.g.position.set(-3.0, 0, -5.99); mundo.add(cm.g);
+    const ag = this.ag = muneco({ camisa: '#6b5a48', pantalon: '#3d3a36', pelo: '#d4d4d4', peinado: 'corto', piel: '#e9b897', zapato: '#3a2a1e' }); gafas(ag); ag.g.position.set(-1.6, 0, -4.45); ag.g.rotation.y = 2.0; mundo.add(ag.g);
+    const boina = new THREE.Group(); boina.position.y = 0.16; boina.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.235, 0.225, 0.07, 28), matJ('#2b2b30', 0.9)), 0, 0, -0.01)); boina.add(enK(new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 6), matJ('#2b2b30', 0.9)), 0, 0.04, -0.01)); boina.rotation.x = -0.12; ag.cabeza.add(boina);
+    const ge = this.ge = muneco({ camisa: '#c8202c', pantalon: '#2f3a56', pelo: '#5a3a1a', peinado: 'corto', piel: '#f0c29a' }); ge.g.rotation.y = Math.PI; mundo.add(ge.g);
+    const torso = ge.raiz.children.find(o => o.isMesh && Math.abs(o.position.y - 1.08) < 0.001);
+    [[0.1, '#ffffff'], [0.03, '#1f7a3c'], [-0.04, '#ffffff']].forEach(([y, col]) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.213, 0.213, 0.035, 28, 1, true), matJ(col, 0.8)); b.position.y = y; torso.add(b); });
+    const gorro = new THREE.Group(); gorro.position.y = 0.13; ge.cabeza.add(gorro);
+    const ala = new THREE.Mesh(new THREE.TorusGeometry(0.205, 0.045, 10, 28), matJ('#ffffff', 0.9)); ala.rotation.x = Math.PI / 2; gorro.add(ala);
+    const punta = new THREE.Group(); punta.rotation.z = -0.45; gorro.add(punta); punta.add(enK(new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.38, 24), matJ('#d0202e', 0.7)), 0, 0.19, 0)); punta.add(enK(new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 12), matJ('#ffffff', 0.9)), 0, 0.39, 0));
+    gorro.traverse(o => { if (o.isMesh) o.castShadow = true; });
+    [cm, ag, ge].forEach(m => this.caraExtra(m));
+    // Navidad: guirnaldas de luces, espumillón, árbol, cartel de lotería y pancarta
+    const bombillas = this.bombillas = [], colores = ['#ff3b3b', '#3bff6a', '#ffd23b', '#3bb4ff', '#ffffff'];
+    const curva = (a, b, caida) => { const pts = []; for (let i = 0; i <= 30; i++) { const q = i / 30; pts.push(new THREE.Vector3().lerpVectors(a, b, q).add(new THREE.Vector3(0, -caida * 4 * q * (1 - q), 0))); } return new THREE.CatmullRomCurve3(pts); };
+    const bombilla = (pos) => { const col = colores[bombillas.length % 5], mt = new THREE.MeshBasicMaterial({ color: col, toneMapped: false }), b = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 8), mt); b.position.copy(pos); b.scale.y = 1.3; mundo.add(b); bombillas.push({ mt, base: new THREE.Color(col), f: bombillas.length * 1.7 }); };
+    const guirnalda = (a, b, caida, n) => { const cv = curva(a, b, caida); mundo.add(new THREE.Mesh(new THREE.TubeGeometry(cv, 40, 0.005, 5), matJ('#1d3a1d', 0.6))); for (let i = 0; i < n; i++) bombilla(cv.getPointAt((i + 0.5) / n).add(new THREE.Vector3(0, -0.02, 0))); };
+    const espumillon = (a, b, caida, col) => { const m = new THREE.Mesh(new THREE.TubeGeometry(curva(a, b, caida), 40, 0.022, 7), new THREE.MeshStandardMaterial({ color: col, metalness: 0.75, roughness: 0.3, emissive: col, emissiveIntensity: 0.15 })); mundo.add(m); };
+    for (let x = -5.25; x < -1.2; x += 0.82) guirnalda(new THREE.Vector3(x, 1.03, -5.02), new THREE.Vector3(x + 0.82, 1.03, -5.02), 0.1, 5);
+    for (let x = -5.1; x < -1.4; x += 1.27) guirnalda(new THREE.Vector3(x, 2.66, -6.42), new THREE.Vector3(x + 1.27, 2.66, -6.42), 0.12, 7);
+    for (let x = -5.3; x < -1.2; x += 1.37) espumillon(new THREE.Vector3(x, 3.1, -6.4), new THREE.Vector3(x + 1.37, 3.1, -6.4), 0.12, x < -3.5 ? '#d4a017' : '#c8202c');
+    for (let z = -6.2; z < 3.4; z += 1.6) guirnalda(new THREE.Vector3(-5.9, 3.08, z), new THREE.Vector3(-5.9, 3.08, z + 1.6), 0.2, 7);
+    for (let x = -4.4; x < 1.6; x += 1.5) guirnalda(new THREE.Vector3(x, 3.05, 3.92), new THREE.Vector3(x + 1.5, 3.05, 3.92), 0.18, 7);
+    const arbol = new THREE.Group(); arbol.position.set(-5.4, 0, -4.05); mundo.add(arbol);
+    arbol.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.13, 0.26, 18), matJ('#b3242c', 0.5)), 0, 0.13, 0)); arbol.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.2, 10), matJ('#6b3f22', 0.8)), 0, 0.33, 0));
+    [[0.5, 0.62, 0.72], [0.4, 0.55, 1.12], [0.28, 0.46, 1.48]].forEach(([rr2, hh, y]) => { arbol.add(enK(new THREE.Mesh(new THREE.ConeGeometry(rr2, hh, 22), matJ('#1f6b3a', 0.8)), 0, y, 0)); for (let i = 0; i < 7; i++) { const a = i * 0.9 + y * 3, hb = y - hh * 0.32, rb = rr2 * 0.68; const bola = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 8), matJ(['#c8202c', '#d4a017', '#e5e7eb'][i % 3], 0.3)); bola.position.set(Math.cos(a) * rb, hb, Math.sin(a) * rb); arbol.add(bola); } });
+    const estrellaG = new THREE.Mesh(new THREE.OctahedronGeometry(0.09), new THREE.MeshBasicMaterial({ color: '#ffd84d', toneMapped: false })); estrellaG.position.y = 1.78; estrellaG.scale.set(1, 1.3, 0.4); arbol.add(estrellaG);
+    arbol.traverse(o => { if (o.isMesh) o.castShadow = true; });
+    for (let i = 0; i < 16; i++) { const a = i * 1.37, y = 0.5 + (i / 16) * 1.15, rb = 0.5 * (1 - (y - 0.4) / 1.4) + 0.04; bombilla(new THREE.Vector3(arbol.position.x + Math.cos(a) * rb, y, arbol.position.z + Math.sin(a) * rb)); }
+    const cartel = (txt, w2, h2, dib) => { const tx = texK(Math.round(w2 * 600), Math.round(h2 * 600), dib); return new THREE.Mesh(new THREE.PlaneGeometry(w2, h2), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.7, emissive: '#ffffff', emissiveIntensity: 0.15, emissiveMap: tx })); };
+    const hay = cartel('', 0.6, 0.44, (x, W2, H2) => { x.fillStyle = '#b3242c'; x.fillRect(0, 0, W2, H2); x.strokeStyle = '#e8b931'; x.lineWidth = 12; x.strokeRect(10, 10, W2 - 20, H2 - 20); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `900 44px Inter, ${FUENTE}`; x.fillText('¡HAY LOTERÍA!', W2 / 2, 62); x.fillStyle = '#f4ecd8'; rr(x, 40, 100, W2 - 80, 120, 14); x.fill(); x.fillStyle = '#1b1b1b'; x.font = `900 92px Inter, ${FUENTE}`; x.fillText('07821', W2 / 2, 164); x.fillStyle = '#ffd84d'; x.font = `800 30px Inter, ${FUENTE}`; x.fillText('Navidad · 20 €', W2 / 2, 238); });
+    hay.position.set(-0.75, 1.9, -6.46); mundo.add(hay);
+    const pancarta = cartel('', 2.3, 0.42, (x, W2, H2) => { x.fillStyle = '#b3242c'; x.fillRect(0, 0, W2, H2); x.fillStyle = '#e8b931'; x.fillRect(0, 0, W2, 14); x.fillRect(0, H2 - 14, W2, 14); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `900 150px Inter, ${FUENTE}`; x.fillText('¡FELIZ NAVIDAD!', W2 / 2, H2 / 2 + 6); });
+    pancarta.position.set(-1.4, 2.55, 3.95); pancarta.rotation.y = Math.PI; mundo.add(pancarta);
+    // décimos
+    const estrella = (x, cx, cy, r1, r2) => { x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr3 = i % 2 ? r2 : r1; x.lineTo(cx + Math.cos(a) * rr3, cy + Math.sin(a) * rr3); } x.closePath(); x.fill(); };
+    const texDec = texK(512, 256, (x, w2, h2) => { x.fillStyle = '#f4ecd8'; x.fillRect(0, 0, w2, h2); x.fillStyle = '#b3242c'; x.fillRect(0, 0, w2, 52); x.fillStyle = '#e8b931'; x.fillRect(0, 52, w2, 6);
+      x.fillStyle = '#fff'; x.font = `900 32px Inter, ${FUENTE}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('LOTERÍA DE NAVIDAD', w2 / 2, 28);
+      x.fillStyle = '#1f7a3c'; x.beginPath(); x.moveTo(95, 84); x.lineTo(160, 206); x.lineTo(30, 206); x.closePath(); x.fill(); x.fillStyle = '#6b3f22'; x.fillRect(85, 206, 20, 24); x.fillStyle = '#e8b931'; estrella(x, 95, 82, 20, 8);
+      [[80, 150, '#c8202c'], [115, 170, '#e8b931'], [70, 190, '#e8b931'], [125, 195, '#c8202c'], [100, 128, '#c8202c']].forEach(([a, b, col]) => { x.fillStyle = col; x.beginPath(); x.arc(a, b, 7, 0, 7); x.fill(); });
+      x.fillStyle = '#1b1b1b'; x.font = `900 98px Inter, ${FUENTE}`; x.fillText('07821', 340, 132); x.font = `700 26px Inter, ${FUENTE}`; x.fillStyle = '#7a5a2a'; x.fillText('22 DE DICIEMBRE', 340, 196); x.font = `900 30px Inter, ${FUENTE}`; x.fillStyle = '#b3242c'; x.fillText('20 €', 340, 232);
+      x.strokeStyle = '#b3242c'; x.setLineDash([8, 8]); x.lineWidth = 3; x.strokeRect(6, 64, w2 - 12, h2 - 70); });
+    const matDec = new THREE.MeshStandardMaterial({ map: texDec, roughness: 0.85, side: THREE.DoubleSide }), geoDec = new THREE.PlaneGeometry(0.24, 0.12);
+    const decimo = (brillo = 0) => { const m = new THREE.Mesh(geoDec, brillo ? new THREE.MeshStandardMaterial({ map: texDec, roughness: 0.6, side: THREE.DoubleSide, emissive: '#fff2c0', emissiveMap: texDec, emissiveIntensity: brillo }) : matDec); m.castShadow = true; mundo.add(m); return m; };
+    this.dW = decimo(0.45); this.dW.scale.setScalar(1.1); this.dA = decimo(0.2); this.dG = decimo(0.35);
+    // lluvia de décimos: solo donde no atraviesan a nadie ni a nada
+    this.P = new THREE.Vector3(-3.35, 1.13, -5.25);
+    const jam = [-4.9, -4.22, -3.54, -2.86, -2.18, -1.5].map(x => [x, -5.25, 0.2]);
+    const lamp = [[-2.6, -2.9], [2.4, -3.2], [-3.6, 0.2], [3.4, -0.2], [0, -0.35], [0.2, -4.2], [-3.2, -4.4], [2.8, -5.2]].map(([x, z]) => [x, z, 0.36]);
+    const sillas = r.mesas.flatMap(m => [[m.x, m.z - 0.78, 0.3], [m.x, m.z + 0.78, 0.3]]), gentes = this.gente.map(g => [g.g.position.x, g.g.position.z, 0.45]);
+    const prohibido = [[-3.0, -5.99, 0.78], [-1.6, -4.45, 0.55], [-4.6, -4.65, 0.26], [-4.22, -5.35, 0.3], [this.P.x, this.P.z, 0.24], [-5.4, -4.05, 0.62], [-4.6, -1.3, 0.35], [-0.8, -6.2, 0.4], [-3.55, -3.4, 0.7], [-2.7, -4.8, 0.45], [-3.15, -4.0, 0.45], [-3.2, -3.1, 0.7], [-3.2, -3.6, 0.6], [-2.75, -3.6, 0.5], [-3.7, -3.6, 0.5], ...jam, ...lamp, ...sillas, ...gentes];
+    const aterriza = (x, z) => { if (x > -5.36 && x < -1.04 && z > -5.8 && z < -5.0) return 1.134; if (r.mesas.some(m => Math.hypot(x - m.x, z - m.z) < 0.7)) return -1; return 0.004; };
+    const cono = (u, l) => [-3.55 + 0.2425 * u + 0.97 * l, -3.4 - 0.97 * u + 0.2425 * l];  // dentro del plano de apertura/cierre
+    const lluvia = (n, a, b, pc) => { const L = []; let guarda = 0; while (L.length < n && guarda++ < 9000) { let x = -5.3 + rnd() * 4.5, z = -5.82 + rnd() * 2.7; if (rnd() < pc) { const u = 0.8 + rnd() * 1.9; [x, z] = cono(u, (rnd() * 2 - 1) * 0.3 * u); } if (prohibido.some(([px, pz, pr]) => Math.hypot(x - px, z - pz) < pr)) continue; const y1 = aterriza(x, z); if (y1 < 0) continue;
+      L.push({ m: decimo(), x, z, y1: y1 + rnd() * 0.004, t0: a + rnd() * (b - a), v: 0.8 + rnd() * 0.45, f: rnd() * 6.28, w: 2 + rnd() * 3, yaw: rnd() * 6.28, sw: 0.04 + rnd() * 0.06 }); } return L; };
+    this.lluvia = [...lluvia(100, -2.4, 1.6, 0.6), ...lluvia(95, c.final - 1.0, c.fin + 0.2, 0.75)];
+    // platillo de las propinas y billetes (dibujados, no reales)
+    const P = this.P, plat = new THREE.Group(); plat.add(enK(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.11, 0.02, 32), matJ('#f7f3ea', 0.25)), 0, 0.01, 0)); const filo = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.008, 8, 32), matJ('#d9b25a', 0.3)); filo.rotation.x = Math.PI / 2; filo.position.y = 0.02; plat.add(filo); plat.position.copy(P); plat.traverse(o => { if (o.isMesh) o.castShadow = true; }); mundo.add(plat);
+    const texBill = (v, c1, c2) => texK(340, 180, (x, w2, h2) => { const g = x.createLinearGradient(0, 0, w2, h2); g.addColorStop(0, c1); g.addColorStop(1, c2); x.fillStyle = g; x.fillRect(0, 0, w2, h2); x.strokeStyle = 'rgba(255,255,255,0.55)'; x.lineWidth = 8; x.strokeRect(10, 10, w2 - 20, h2 - 20);
+      x.fillStyle = 'rgba(255,255,255,0.25)'; x.beginPath(); x.ellipse(w2 * 0.66, h2 * 0.55, 56, 60, 0, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = `900 82px Inter, ${FUENTE}`; x.textBaseline = 'middle'; x.textAlign = 'left'; x.lineWidth = 6; x.strokeStyle = 'rgba(0,0,0,0.35)'; x.strokeText(v, 24, 66); x.fillText(v, 24, 66);
+      x.font = `800 28px Inter, ${FUENTE}`; x.fillText('EURO', 26, 142); x.textAlign = 'right'; x.font = `900 48px Inter, ${FUENTE}`; x.fillText('€', w2 - 24, 140); });
+    const billete = tex => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.106), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7, side: THREE.DoubleSide })); m.castShadow = true; m.visible = false; mundo.add(m); return m; };
+    const t100 = texBill('100', '#3aa55a', '#1f7a3c');
+    this.bill = { 5: billete(texBill('5', '#a3aea8', '#6f8279')), 50: billete(texBill('50', '#f08a2a', '#c4601a')), 100: billete(t100) };
+    const fajo = this.fajo = new THREE.Group(), canto = matJ('#d9ead9', 0.8), arriba = new THREE.MeshStandardMaterial({ map: t100, roughness: 0.7 });
+    fajo.add(new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.06, 0.106), [canto, canto, arriba, canto, canto, canto])); fajo.add(new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.064, 0.11), matJ('#f2c230', 0.5)));
+    [[-0.04, 0.04, 0.4], [0.05, 0.035, -0.5]].forEach(([dx, dy, a]) => { const b = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.106), new THREE.MeshStandardMaterial({ map: t100, roughness: 0.7, side: THREE.DoubleSide })); b.rotation.set(-Math.PI / 2, 0, a); b.position.set(dx, dy, 0); fajo.add(b); });
+    fajo.traverse(o => { if (o.isMesh) o.castShadow = true; }); fajo.visible = false; mundo.add(fajo);
+    // soporte VISAX NFC en la mesa del generoso + móvil
+    const tj = this.tj = soporteVisax(); tj.scale.setScalar(0.36); tj.position.set(M.x + 0.3, 0.79, M.z + 0.12); tj.rotation.y = 0.6; mundo.add(tj);
+    const cana1 = cana(); cana1.position.set(M.x - 0.22, 0.79, M.z + 0.2); mundo.add(cana1);
+    mundo.updateMatrixWorld(true); this.cen = tj.userData.centro().clone(); this.nrm = new THREE.Vector3(Math.sin(0.6), 0, Math.cos(0.6)); this.ph = this.cen.clone().addScaledVector(this.nrm, 0.03).add(new THREE.Vector3(0, -0.05, 0));
+    this.mv = movil(); this.mv.scale.setScalar(0.24); this.mv.visible = false; mundo.add(this.mv); this.on = ondas();
+    // sonido
+    efectos = [['whoosh', 0.02], ['murmullo1', 0.05], ['pop', c.atrapa], ['tick', c.propina - 0.08], ['tick', c.he - 0.08], ['miss', c.no + 0.3], ['pop', c.cinco + 0.1], ['moneda', c.cinco + 0.42], ['pop', c.cincuenta + 0.1], ['caja', c.cincuenta + 0.68], ['pop', c.cien + 0.1], ['xp', c.cien + 0.5],
+      ['hit', c.mil + 0.1], ['hit', c.mil + 0.62], ['murmullo2', c.hoy - 0.05], ['whoosh', c.todo - 0.12], ['tap', c.tap], ['ding', c.tap + 0.33], ['caja', c.tap + 0.6], ['whoosh', c.final - 0.08], ['murmullo3', c.final - 0.05]];
+    this.musica = 'loteria_sevilla'; this.volMusica = 0.4;
+  },
+  // ojos alegres, ojos en X, sonrisa y mueca para las reacciones
+  caraExtra(m) {
+    const F = { ojos: [], brillos: [] }; m.cabeza.children.forEach(o => { if (!o.isMesh) return; const q = o.position; if (Math.abs(Math.abs(q.x) - 0.075) < 0.003 && Math.abs(q.y - 0.03) < 0.003 && Math.abs(q.z - 0.19) < 0.003) F.ojos.push(o); if (Math.abs(q.z - 0.215) < 0.003 && Math.abs(q.y - 0.042) < 0.003) F.brillos.push(o); });
+    const negro = matJ('#141018', 0.3), labio = matJ('#5a1f22', 0.6), arco = (r2, tb, mt) => new THREE.Mesh(new THREE.TorusGeometry(r2, tb, 8, 20, Math.PI), mt);
+    F.sonrisa = arco(0.05, 0.012, labio); F.sonrisa.rotation.set(-0.25, 0, Math.PI); F.sonrisa.position.set(0, -0.06, 0.19); m.cabeza.add(F.sonrisa);
+    F.mueca = arco(0.045, 0.011, labio); F.mueca.rotation.x = -0.35; F.mueca.position.set(0, -0.118, 0.182); m.cabeza.add(F.mueca);
+    F.felices = [-1, 1].map(s => { const a = arco(0.03, 0.009, negro); a.position.set(0.075 * s, 0.02, 0.196); m.cabeza.add(a); return a; });
+    F.equis = [-1, 1].map(s => { const g = new THREE.Group(); [-1, 1].forEach(k => { const b = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.014, 0.012), negro); b.rotation.z = k * 0.785; g.add(b); }); g.position.set(0.075 * s, 0.03, 0.198); m.cabeza.add(g); return g; });
+    m.F = F;
+  },
+  gesto(m, tipo) {
+    const F = m.F; F.ojos.forEach(o => { o.visible = true; o.scale.setScalar(1); }); F.brillos.forEach(o => { o.visible = true; o.scale.setScalar(1); }); F.felices.forEach(o => (o.visible = false)); F.equis.forEach(o => (o.visible = false));
+    F.sonrisa.visible = F.mueca.visible = false; m.boca.visible = true; m.boca.scale.set(1.1, 0.25, 0.5);
+    const ceja = (a, y) => m.cejas.forEach((ce, s) => { ce.rotation.z = (s ? -1 : 1) * a; ce.position.y = y; }); ceja(0, 0.1);
+    const sinOjos = () => { F.ojos.forEach(o => (o.visible = false)); F.brillos.forEach(o => (o.visible = false)); };
+    if (tipo === 'sorpresa') { F.ojos.forEach(o => o.scale.setScalar(1.3)); F.brillos.forEach(o => o.scale.setScalar(1.3)); m.boca.scale.set(0.75, 0.95, 0.5); ceja(0.12, 0.135); }
+    else if (tipo === 'triste') { F.mueca.visible = true; m.boca.visible = false; ceja(0.34, 0.1); }
+    else if (tipo === 'feliz') { F.sonrisa.visible = true; m.boca.visible = false; ceja(-0.05, 0.11); }
+    else if (tipo === 'ilusion') { F.sonrisa.visible = true; m.boca.visible = false; ceja(0.18, 0.125); }
+    else if (tipo === 'euforia') { sinOjos(); F.felices.forEach(o => (o.visible = true)); m.boca.scale.set(1.3, 1.25, 0.5); ceja(0.1, 0.13); }
+    else if (tipo === 'ko') { sinOjos(); F.equis.forEach(o => (o.visible = true)); m.boca.scale.set(0.8, 0.8, 0.5); ceja(0.2, 0.12); }
+    else if (tipo === 'enfado') { F.mueca.visible = true; m.boca.visible = false; ceja(-0.3, 0.092); }
+    else if (tipo === 'grunon') { ceja(-0.3, 0.092); }
+    else if (tipo === 'grito') { m.boca.scale.set(1.25, 1.35, 0.5); ceja(-0.12, 0.118); }
+  },
+  actualizar(t) {
+    const c = this.c, M = this.M, P = this.P, v3 = () => new THREE.Vector3();
+    let nC = 0; this.cortes.forEach(([a], i) => { if (t >= a) nC = i; }); const d = t - this.cortes[nC][0];
+    this.bombillas.forEach(b => { b.mt.color.copy(b.base).multiplyScalar(0.5 + 0.5 * Math.max(0, Math.sin(t * 5 + b.f))); });
+    const brazo = (b, hx, hy, hz, cx, cz = 0) => { b.hombro.rotation.set(hx, hy, hz); b.codo.rotation.set(cx, 0, cz); };
+    // gente del bar: charla y, cuando invita el generoso, fiesta
+    const fiesta = t > c.hoy - 0.05;
+    this.gente.forEach((g, i) => { g.reset(); g.sentar(); g.respirar(t, i); if (fiesta) { const s = Math.sin(t * 9 + i * 1.3); brazo(g.bD, -2.4, 0, 0.7 + 0.12 * s, -0.2); brazo(g.bI, -2.4, 0, -0.7 - 0.12 * s, -0.2); g.boca.scale.set(1.2, 1.1, 0.5); g.raiz.position.y += 0.03 * Math.abs(s); } else if (Math.sin(t * 1.3 + i * 2) > 0.2) g.hablar(t + i); });
+    // CAMARERO
+    const m = this.cm; m.reset(); m.sentado = false; m.respirar(t, 0.5); this.gesto(m, 'neutro');
+    const sujeta = [-1.75, 0, -0.3, -0.9];
+    if (t < c.atrapa) { brazo(m.bD, -2.85, 0, 0.3, -0.15); m.cabeza.rotation.set(-0.42, 0.12, 0); this.gesto(m, 'sorpresa'); }
+    else if (t < c.propina - 0.1) { const q = ease(clamp((t - c.atrapa) / 0.35)); brazo(m.bD, lerp(-2.85, sujeta[0], q) + (t > c.sevilla ? 0.025 * Math.sin(t * 38) : 0), 0, lerp(0.3, sujeta[2], q), lerp(-0.15, sujeta[3], q));
+      m.cabeza.rotation.set(lerp(-0.42, 0.12, q), lerp(0.12, 0.22, q), 0); this.gesto(m, t > c.sevilla - 0.12 ? 'sorpresa' : 'neutro'); if (t > c.dejas - 0.06) { const b = 1; /* cambia en el corte, sin cruzar la cara */ brazo(m.bD, lerp(sujeta[0], -1.0, b), 0, -0.3, lerp(sujeta[3], -1.0, b)); m.cabeza.rotation.set(0.02, 0.05, -0.06); m.raiz.rotation.x = -0.04; } }
+    else if (t < c.no - 0.1) { brazo(m.bD, -1.1, 0, -0.1, -0.45); brazo(m.bI, -1.1, 0, 0.1, -0.45); m.raiz.rotation.x = 0.06; m.cabeza.rotation.set(0.2, -0.15, 0); this.gesto(m, 'ilusion'); }
+    else if (t < c.cinco - 0.08) { this.gesto(m, 'triste'); m.cabeza.rotation.set(0.32, 0.14 * Math.sin((t - c.no) * 8), 0); m.raiz.rotation.x = 0.04; brazo(m.bD, 0.05, 0, -0.04, -0.1); brazo(m.bI, 0.05, 0, 0.04, -0.1); }
+    else if (t < c.cincuenta - 0.08) { this.gesto(m, 'feliz'); m.cabeza.rotation.set(0.12 + 0.08 * Math.abs(Math.sin((t - c.cinco) * 8)), -0.1, 0.05); brazo(m.bD, -1.3, 0, 0.15, -1.3); }
+    else if (t < c.cien - 0.08) { this.gesto(m, 'sorpresa'); m.raiz.rotation.x = -0.07; m.cabeza.rotation.set(-0.12, 0, 0.04 * Math.sin(t * 20)); brazo(m.bD, -0.2, 0, 1.45, 0, 1.6); brazo(m.bI, -0.2, 0, -1.45, 0, -1.6); }
+    else if (t < c.mil - 0.08) { this.gesto(m, 'euforia'); const s = Math.sin(t * 14); brazo(m.bD, -2.8, 0, 0.5 + 0.12 * s, -0.2); brazo(m.bI, -2.8, 0, -0.5 - 0.12 * s, -0.2); m.raiz.position.y += 0.1 * Math.abs(Math.sin((t - c.cien) * 9)); m.cabeza.rotation.set(-0.15, 0, 0); }
+    else if (t < c.final) { const s = t - c.mil; this.gesto(m, s < 0.2 ? 'sorpresa' : 'ko'); const q = clamp((s - 0.2) / 0.45); m.raiz.rotation.z = -1.5 * q * q + (q >= 1 ? 0.05 * Math.sin((s - 0.65) * 16) * Math.exp(-(s - 0.65) * 6) : 0); m.cabeza.rotation.set(0, 0, 0); brazo(m.bD, 0, 0, 0.1, 0); brazo(m.bI, 0, 0, -0.1, 0); }
+    else { this.gesto(m, 'euforia'); const s = Math.sin(t * 13); brazo(m.bD, -2.8, 0, 0.5 + 0.12 * s, -0.2); brazo(m.bI, -2.8, 0, -0.5 - 0.12 * s, -0.2); m.raiz.position.y += 0.08 * Math.abs(Math.sin((t - c.final) * 8)); m.cabeza.rotation.set(-0.12, 0, 0); }
+    // AGARRADO (en la barra, se aferra a su décimo)
+    const a = this.ag; a.reset(); a.respirar(t, 2.3); this.gesto(a, 'neutro'); this.dA.visible = t > c.he - 0.1;
+    if (t < c.he - 0.1) { a.cabeza.rotation.set(-0.35, -0.3, 0); a.boca.scale.set(0.8, 0.7, 0.5); }
+    else { brazo(a.bD, -0.6, 0, -0.5, -1.6);
+      if (t < c.no + 0.45) { this.gesto(a, 'grunon'); a.hablar(t, 0.9); a.cabeza.rotation.set(-0.08, -0.25, 0.08); } else { this.gesto(a, 'enfado'); a.cabeza.rotation.set(-0.12, -0.7 + 0.1 * Math.sin(t * 3), 0.05); } }
+    // GENEROSO (se levanta de la silla con su décimo)
+    const g = this.ge; g.reset(); g.respirar(t, 1.1); this.gesto(g, 'neutro'); const pie = ease(clamp((t - (c.hoy - 0.15)) / 0.25)), sq = 1 - pie;
+    g.pI.cadera.rotation.x = g.pD.cadera.rotation.x = -Math.PI / 2 * sq; g.pI.rodilla.rotation.x = g.pD.rodilla.rotation.x = Math.PI / 2 * sq; g.raiz.position.y = -0.33 * sq + (t > c.hoy && t < c.hoy + 0.7 ? 0.07 * Math.abs(Math.sin((t - c.hoy) * 9)) : 0);
+    g.g.position.set(M.x, 0, M.z + 0.72 + 0.2 * pie); if (this.silla) this.silla.position.z = M.z + 0.78 + 0.6 * pie; this.dG.visible = pie > 0.5;
+    if (pie > 0) { const s = Math.sin(t * 11); brazo(g.bD, lerp(0, -2.8, pie), 0, lerp(-0.08, 0.5, pie) + 0.12 * s * pie, -0.2); brazo(g.bI, lerp(0, -2.8, pie), 0, lerp(0.08, -0.5, pie) - 0.12 * s * pie, -0.2); this.gesto(g, 'grito'); if (t < c.bar + 0.3) g.boca.scale.y = 0.9 + 0.5 * Math.abs(Math.sin(t * 17)); g.cabeza.rotation.set(-0.12, 0.25, 0); }
+    // billetes cayendo en el platillo
+    [[this.bill[5], c.cinco - 0.08, c.cincuenta - 0.08, 0.024], [this.bill[50], c.cincuenta - 0.08, c.cien - 0.08, 0.024], [this.bill[100], c.cien - 0.08, c.mil - 0.08, 0.024], [this.fajo, c.mil - 0.08, 99, 0.05]].forEach(([o, a0, b0, base], i) => {
+      o.visible = t >= a0 && t < b0; if (!o.visible) return; const s = t - a0, q = clamp(s / (i === 3 ? 0.16 : 0.24)), alto = (1 - q * q) * (i === 3 ? 0.6 : 0.42), bote = q >= 1 ? 0.018 * Math.abs(Math.sin((s - 0.24) * 14)) * Math.exp(-(s - 0.24) * 8) : 0;
+      o.position.set(P.x + (i === 3 ? 0 : 0.01), P.y + base + alto + bote, P.z + 0.01); if (i < 3) o.rotation.set(-Math.PI / 2 + 0.55 + (1 - q) * 0.7 * Math.sin(s * 22), 0, 0.15 + i * 0.25 + (1 - q) * 0.4 * Math.sin(s * 13)); else o.rotation.set(0.12, 0.3, 0); });
+    // lluvia
+    for (const L of this.lluvia) { const s = t - L.t0; if (s < 0) { L.m.visible = false; continue; } L.m.visible = true; const tl = (3.1 - L.y1) / L.v, sl = Math.min(s, tl), y = 3.1 - L.v * sl, amp = clamp((y - L.y1) / 0.3);
+      L.m.position.set(L.x + L.sw * Math.sin(sl * 2.2 + L.f), y, L.z + L.sw * 0.6 * Math.cos(sl * 1.7 + L.f)); L.m.rotation.set(-Math.PI / 2 + 1.1 * amp * Math.sin(sl * L.w + L.f), 0.8 * amp * Math.sin(sl * L.w * 0.7 + L.f * 2), L.yaw + sl * 1.2); }
+    // móvil que paga en el soporte
+    const toca = nC === 11 && t > c.todo + 0.2; this.mv.visible = toca; this.on.visible = nC === 11;
+    if (toca) { const q = ease(prog(t, c.todo + 0.2, c.tap)), lejos = this.ph.clone().addScaledVector(this.nrm, 0.42).add(new THREE.Vector3(0.05, -0.02, 0)); this.mv.position.copy(lejos).lerp(this.ph, q); this.mv.lookAt(this.mv.position.clone().add(this.nrm));
+      this.mv.userData.pantalla(t < c.tap + 0.05 ? 'bloqueo' : 'pagoRonda', t < c.tap + 0.05 ? { hora: '21:47', dia: 'lunes' } : { k: 0.6 + 0.4 * ease(clamp((t - c.tap - 0.05) / 0.25)) }); }
+    this.on.userData.actualizar(t, toca && t > c.tap - 0.05 && t < c.tap + 0.7 ? 1 : 0, this.mv.getWorldPosition(v3()), this.cen);
+    // décimos en las manos
+    this.mundo.updateMatrixWorld(true); const hW = m.bD.mano.getWorldPosition(v3());
+    if (t < c.atrapa) { const q = clamp((t - (c.atrapa - 1.25)) / 1.25); this.dW.position.set(hW.x + 0.15 * (1 - q) * Math.sin(t * 5), lerp(3.1, hW.y + 0.08, q), hW.z + 0.05 * (1 - q)); }
+    else this.dW.position.copy(hW).add(new THREE.Vector3(0, 0.1, 0.085));
+    this.dW.visible = t < c.propina - 0.1;
+    this.dA.position.copy(a.bD.mano.getWorldPosition(v3())).add(new THREE.Vector3(0, 0.08, 0)); this.dG.position.copy(g.bD.mano.getWorldPosition(v3())).add(new THREE.Vector3(0, 0.08, 0));
+    // cámara
+    let fov = 50, rol = 0; cam.up.set(0, 1, 0); const vv = v3();
+    const pon = (px, py, pz, lx, ly, lz, f) => { cam.position.set(px, py, pz); cam.lookAt(lx, ly, lz); fov = f; };
+    const A0 = [-3.55, 1.72, -3.4, -2.95, 1.5, -5.8];
+    switch (nC) {
+      case 0: { const q = ease(clamp(t / 1.2)); pon(A0[0] + 0.15 * q, A0[1] - 0.04 * q, A0[2] - 0.35 * q, A0[3], A0[4] + 0.1 * q, A0[5], 50 - 4 * q); break; }
+      case 1: { this.dW.getWorldPosition(vv); pon(vv.x + 0.12 - d * 0.04, vv.y + 0.04, vv.z + 0.82 - d * 0.12, vv.x, vv.y, vv.z, 40); rol = 0.04; break; }
+      case 2: { m.cabeza.getWorldPosition(vv); pon(vv.x + 0.35 - d * 0.1, vv.y + 0.02, vv.z + 1.15 - d * 0.2, vv.x, vv.y - 0.1, vv.z, 44); break; }
+      case 3: pon(P.x + 0.1, 1.45, -3.9 - d * 0.25, P.x + 0.15, 1.38, -5.6, 50); break;
+      case 4: { a.cabeza.getWorldPosition(vv); pon(0.1, 1.5, -5.3, vv.x, vv.y - 0.3, vv.z, 46 - d * 4); rol = -0.03; break; }
+      case 5: pon(-3.2, 1.5, -3.6, -3.15, 1.33, -5.8, 56); break;
+      case 6: pon(-2.75, 1.5, -3.65, -3.2, 1.33, -5.8, 54); rol = 0.04; break;
+      case 7: pon(-3.7, 1.5, -3.65, -3.1, 1.33, -5.8, 54); rol = -0.04; break;
+      case 8: pon(-3.2, 1.55, -3.35 - d * 0.15, -3.1, 1.5, -5.8, 60); break;
+      case 9: pon(-2.95, 1.5, -3.45, -2.6, 1.32, -5.8, 60); break;
+      case 10: pon(M.x + 0.6, 1.62, M.z - 1.25 + d * 0.1, M.x - 0.05, 1.68, M.z + 0.92, 54 - d * 4); rol = 0.03; break;
+      case 11: { const q = this.cen, pp = new THREE.Vector3(this.nrm.z, 0, -this.nrm.x), k = 1 - d * 0.05; pon(q.x + pp.x * 0.45 * k + this.nrm.x * 0.7 * k, q.y + 0.24, q.z + pp.z * 0.45 * k + this.nrm.z * 0.7 * k, q.x + this.nrm.x * 0.12, q.y - 0.01, q.z + this.nrm.z * 0.12, 50); break; }
+      case 12: { const q = ease(clamp(d / 1.3)); pon(A0[0] + 0.35 * (1 - q), A0[1], A0[2] + 0.3 * (1 - q), A0[3], A0[4], A0[5], lerp(46, 50, q)); break; }
+    }
+    if (rol) cam.rotateZ(rol);
+    if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
+    cam.updateMatrixWorld(true);
+    [this.dW, this.dA, this.dG].forEach((o, i) => { o.quaternion.copy(cam.quaternion); o.rotateZ(i === 0 && t < c.atrapa ? 0.5 * Math.sin(t * 6) : [0.05, -0.12, 0.1][i]); });
+    this.desenfoque = nC > 0 && d < 0.08 ? 10 * (1 - d / 0.08) : 0; this.nC = nC; this.dC = d;
+    vigilarCamara(t, [this.cm, this.ag, this.ge]);
+  },
+  fx(t) { const c = this.c; let temblor = 0, zoom = 1, flash = 0;
+    for (const [g, f] of [[c.atrapa, 3], [c.no - 0.05, 2], [c.cien, 4], [c.mil, 9], [c.mil + 0.63, 6], [c.hoy, 4], [c.tap, 4], [c.final, 4]]) { const d = t - g; if (d >= 0 && d < 0.4) { temblor = Math.max(temblor, (1 - d / 0.4) * f); zoom = Math.max(zoom, 1 + 0.05 * (1 - d / 0.4)); } }
+    { const d = t - c.mil; if (d >= 0 && d < 0.1) flash = 0.45 * (1 - d / 0.1); }
+    if (this.nC > 0 && this.dC < 0.22) zoom = Math.max(zoom, 1 + 0.06 * (1 - ease(this.dC / 0.2)));
+    return { desenfoque: this.desenfoque, temblor, zoom, flash }; },
+  capa(t) {
+    const c = this.c, nC = this.nC;
+    const pill = (txt, X, Y, tam, fondo, tinta, k = 1, rot = 0, icono = null) => { C.save(); C.translate(X, Y); C.rotate(rot); C.scale(k, k); C.font = `900 ${tam}px Inter, ${FUENTE}`; C.textAlign = 'center'; C.textBaseline = 'middle'; const ic = icono ? tam * 0.95 : 0, w2 = C.measureText(txt).width + 50 + ic;
+      C.shadowColor = 'rgba(0,0,0,0.35)'; C.shadowBlur = 16; C.fillStyle = fondo; rr(C, -w2 / 2, -tam * 0.72, w2, tam * 1.44, tam * 0.34); C.fill(); C.shadowBlur = 0; if (icono) icono(-w2 / 2 + 25 + ic * 0.45, 0, tam * 0.4); C.fillStyle = tinta; C.fillText(txt, ic / 2, tam * 0.05); C.restore(); };
+    // brillo del décimo premiado
+    if (this.dW.visible && t > c.atrapa - 0.05 && nC <= 2) { const [x, y, vis] = proyectar(this.dW.getWorldPosition(new THREE.Vector3())); if (vis) { C.save(); C.globalCompositeOperation = 'lighter'; const R = nC === 1 ? 520 : 260, gr = C.createRadialGradient(x, y, 10, x, y, R); gr.addColorStop(0, 'rgba(255,214,90,0.35)'); gr.addColorStop(1, 'rgba(255,214,90,0)'); C.fillStyle = gr; C.fillRect(x - R, y - R, 2 * R, 2 * R);
+      C.fillStyle = '#fff6c8'; for (let i = 0; i < 7; i++) { const a = i * 0.9 + t * 1.5, rr4 = (nC === 1 ? 300 : 150) + 40 * Math.sin(t * 4 + i), s = (10 + 9 * Math.abs(Math.sin(t * 6 + i * 2))) * (nC === 1 ? 2 : 1), cx = x + Math.cos(a) * rr4, cy = y + Math.sin(a) * rr4 * 0.6; C.beginPath(); C.moveTo(cx, cy - s * 2); C.lineTo(cx + s * 0.45, cy - s * 0.45); C.lineTo(cx + s * 2, cy); C.lineTo(cx + s * 0.45, cy + s * 0.45); C.lineTo(cx, cy + s * 2); C.lineTo(cx - s * 0.45, cy + s * 0.45); C.lineTo(cx - s * 2, cy); C.lineTo(cx - s * 0.45, cy - s * 0.45); C.closePath(); C.fill(); } C.restore(); } }
+    // gancho: legible desde el fotograma 0
+    if (t < c.he - 0.1) { const lineas = [['SI TE TOCA LA LOTERÍA', '#ffffff'], ['EN SEVILLA…', '#ffffff'], ['¿DEJAS 100 € DE PROPINA?', '#ffd34d']]; C.save(); C.font = `900 72px Inter, ${FUENTE}`; const ancho = Math.max(...lineas.map(([l]) => C.measureText(l).width)), esc = Math.min(1, 960 / (ancho + 50)); C.translate(W / 2, 250); C.scale(esc, esc); C.textAlign = 'center'; C.textBaseline = 'middle';
+      lineas.forEach(([l, col], i) => { const w2 = C.measureText(l).width + 50, y = i * 102; C.shadowColor = 'rgba(0,0,0,0.4)'; C.shadowBlur = 18; C.fillStyle = col; rr(C, -w2 / 2, y - 46, w2, 92, 18); C.fill(); C.shadowBlur = 0; C.fillStyle = '#111'; C.fillText(l, 0, y + 4); }); C.restore(); }
+    // cantidades de propina
+    const cant = [[5, '0 €', '#e5e7eb', '#374151', 120], [6, '5 €', '#ffffff', '#111', 128], [7, '50 €', '#fb923c', '#1a0f05', 136], [8, '100 €', '#22c55e', '#052e14', 144], [9, '1.000 €', '#facc15', '#2a1d00', 152]].find(([n]) => n === nC);
+    if (cant) { const [, txt, fondo, tinta, tam] = cant, k = entra(t, this.cortes[nC][0], 0.3); pill(txt, W / 2, 1035, tam, fondo, tinta, k, nC % 2 ? -0.04 : 0.04);
+      if (nC === 5) { C.save(); C.strokeStyle = '#dc2626'; C.lineWidth = 16; C.lineCap = 'round'; C.globalAlpha = clamp((t - this.cortes[5][0] - 0.15) / 0.1); C.beginPath(); C.moveTo(W / 2 - 150, 1105); C.lineTo(W / 2 + 150, 965); C.stroke(); C.restore(); } }
+    // bandos
+    const candado = (x, y, s) => { C.save(); C.strokeStyle = '#fff'; C.lineWidth = s * 0.28; C.beginPath(); C.arc(x, y - s * 0.35, s * 0.5, Math.PI, 0); C.stroke(); C.fillStyle = '#fff'; rr(C, x - s * 0.8, y - s * 0.35, s * 1.6, s * 1.25, s * 0.22); C.fill(); C.restore(); };
+    const estrellita = (x, y, s) => { C.save(); C.fillStyle = '#fff'; C.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr5 = i % 2 ? s * 0.45 : s; C.lineTo(x + Math.cos(a) * rr5, y + Math.sin(a) * rr5); } C.closePath(); C.fill(); C.restore(); };
+    if (nC === 4) { const [x, y] = proyectar(this.ag.cabeza.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.42, 0))); pill('AGARRADO', clamp(x, 260, W - 260), clamp(y, 420, 1250), 64, '#dc2626', '#fff', entra(t, this.cortes[4][0], 0.3), -0.05, candado); }
+    if (nC === 10) { const [x, y] = proyectar(this.ge.cabeza.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, 0.75, 0))); pill('GENEROSO', clamp(x, 260, W - 260), clamp(y, 420, 1250), 64, '#16a34a', '#fff', entra(t, this.cortes[10][0], 0.3), 0.05, estrellita); }
+    // texto final (no se dice en voz alta)
+    if (t >= c.final) { const k = Math.min(1, entra(t, c.final, 0.25)); C.save(); C.translate(W / 2, 360); C.scale(k, k); C.rotate(-0.03); C.font = `900 86px Inter, ${FUENTE}`; C.textBaseline = 'middle';
+      const trozos = [['¿', '#111'], ['100 €', '#16a34a'], [' o ', '#111'], ['ni un euro', '#dc2626'], ['?', '#111']], anchos = trozos.map(([s]) => C.measureText(s).width), total = anchos.reduce((p2, q2) => p2 + q2, 0);
+      C.shadowColor = 'rgba(0,0,0,0.45)'; C.shadowBlur = 22; C.fillStyle = '#fff'; rr(C, -total / 2 - 34, -66, total + 68, 132, 28); C.fill(); C.shadowBlur = 0; let X = -total / 2; C.textAlign = 'left'; trozos.forEach(([s, col], i) => { C.fillStyle = col; C.fillText(s, X, 6); X += anchos[i]; }); C.restore(); }
+  },
+};
+
 window.init = async (id, pal, dur) => {
   palabras = pal || []; duracion = dur || 0; efectos = [];
   cue = (p, n = 1) => { const q = norm(p); let k = 0; for (const w of palabras) if (norm(w.p) === q && ++k === n) return w.t; console.warn('cue no encontrado', p, n); return 9999; };

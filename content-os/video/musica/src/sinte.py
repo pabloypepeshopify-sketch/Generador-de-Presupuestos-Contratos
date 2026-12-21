@@ -498,6 +498,43 @@ def raros(cues):  # «camareros más raros del mundo»: koto suave → polka con
                 if i % 8 == 4: P.pon(t, clap(), 0.7)
                 P.pon(t, hat(), 0.4); P.pon(t, guitarra([60, 64, 67, 72, 76, 72, 67, 64][i % 8], 0.12, 0.13))
     return P.x
+def cascabel(g=0.1):  # cascabeles navideños: ráfaga de ruido agudo con trémolo
+    n = int(0.14 * SR); t = np.arange(n) / SR; x = hp(rng.standard_normal(n), 5500) * (0.6 + 0.4 * np.sin(2 * np.pi * 40 * t)); return g * x * env(n, 0.003, 0.05)
+def campana(m, d=0.6, g=0.1):  # campanilla: parciales inarmónicos que se apagan
+    n = int(d * SR); t = np.arange(n) / SR; f = nota(m); x = np.sin(2 * np.pi * f * t) + 0.45 * np.sin(2 * np.pi * 2.756 * f * t) * np.exp(-t * 6) + 0.25 * np.sin(2 * np.pi * 5.4 * f * t) * np.exp(-t * 12); return g * x * np.exp(-t * 4.5)
+def rasgueo(ms, g=0.1, sep=0.012):  # acorde de guitarra rasgueado (cada cuerda un pelín después)
+    n = int(0.5 * SR); y = np.zeros(n + int(sep * SR * len(ms)) + 1)
+    for i, m in enumerate(ms): k = int(i * sep * SR); y[k:k + n] += guitarra(m, 0.5, 1.0)[:n]
+    return g * y
+def loteria(cues):  # «Lotería en Sevilla»: guitarra andaluza y cascabeles suaves → palmas por sevillanas con un golpe que sube en cada propina → golpe y muelle en el desmayo → rumba navideña con campanillas → acorde en el pago → fiesta hasta el bucle
+    D = cues['fin'] + 0.5; P = Pista(D); he, no, tips, mil, hoy, tap, final = cues['he'], cues['no'], cues['tips'], cues['mil'], cues['hoy'], cues['tap'], cues['final']
+    cad = [[57, 64, 69, 72], [55, 62, 67, 71], [53, 60, 65, 69], [52, 59, 64, 68]]   # La m - Sol - Fa - Mi (cadencia andaluza)
+    for i, t in enumerate(np.arange(0, he - 0.05, 0.3)):
+        v = min(1.0, 0.3 + t / 1.6); ch = cad[(i // 3) % 4]
+        P.pon(t, rasgueo(ch if i % 3 == 0 else ch[1:], 0.5 if i % 3 == 0 else 0.25), v); P.pon(t, cascabel(0.08), v)
+        if t > 1.0 and i % 3 == 0: P.pon(t, kick(0.6), v)
+        if t > 1.0 and i % 3 == 2: P.pon(t, clap(), 0.4 * v)
+    for i, t in enumerate(np.arange(he, mil - 0.05, 0.2)):           # palmas por sevillanas sobre Mi
+        if i % 3 == 0: P.pon(t, bajo(40, 0.18, 500), 1.0)
+        P.pon(t, clap(), 0.6 if i % 3 == 0 else 0.32); P.pon(t, cascabel(0.05))
+    P.pon(no - 0.1, bajo(28, 0.5, 300), 1.4); P.pon(no - 0.1, tom(70), 0.8)
+    for j, t in enumerate(tips):                                      # 5, 50, 100: cada vez más arriba
+        r0 = 52 + 2 * j; P.pon(t, kick(1.0)); P.pon(t, rasgueo([r0, r0 + 7, r0 + 12, r0 + 16, r0 + 19], 0.55)); P.pon(t + 0.12, tom(120 + 25 * j), 0.6)
+    P.pon(mil, kick(1.5)); P.pon(mil, clap(), 0.9); n = int(0.9 * SR); P.pon(mil, 0.25 * hp(rng.standard_normal(n), 3000) * env(n, 0.002, 0.3))
+    P.pon(mil, rasgueo([57, 61, 64, 69, 73], 0.6)); P.pon(mil + 0.22, boing(0.5, 0.4))
+    prog = [[57, 64, 69, 73], [50, 57, 62, 66], [52, 59, 64, 68], [57, 64, 69, 73]]   # La - Re - Mi - La
+    mel = [76, 78, 80, 81, 80, 78, 76, 73, 74, 76, 78, 76, 73, 71, 69, 71]
+    for i, t in enumerate(np.arange(hoy - 0.05, D, 0.125)):           # rumba navideña
+        ch = prog[(i // 8) % 4]
+        if i % 8 in (0, 3, 6): P.pon(t, kick(0.85))
+        if i % 4 == 2: P.pon(t, clap(), 0.7)
+        if i % 2 == 0: P.pon(t, guitarra(ch[1 + (i // 2) % 3], 0.14, 0.15))
+        P.pon(t, cascabel(0.07 if i % 2 else 0.1))
+        if i % 2 == 0 and t > hoy + 0.4: P.pon(t, campana(mel[(i // 2) % 16], 0.4, 0.06))
+    P.pon(tap - 0.5, riser(0.5, 0.25)); P.pon(tap, kick(1.3)); P.pon(tap, rasgueo([57, 64, 69, 73, 76], 0.7)); P.pon(tap, pad([57, 61, 64, 69], D - tap, 2800, 0.02), 1.0)
+    P.pon(final, kick(1.3)); P.pon(final, clap(), 0.9)
+    for k, dm in enumerate([0, 4, 7, 12]): P.pon(final + k * 0.08, campana(81 + dm, 0.6, 0.08))
+    return P.x
 def guarda(x, dst):
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.9; d = int(0.011 * SR); L = x; R = np.concatenate([np.zeros(d), x[:-d]]) * 0.92 + x * 0.08
     pcm = (np.stack([L, R], 1) * 32767).astype(np.int16); tmp = dst + '.wav'
@@ -508,4 +545,4 @@ if __name__ == '__main__':
     tema, dst = sys.argv[1], sys.argv[2]
     if tema == 'thriller': guarda(thriller(), dst)
     else:
-        import json; q = json.loads(sys.argv[3]); guarda({'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas, 'raros': raros}.get(tema, intenso)(q), dst)
+        import json; q = json.loads(sys.argv[3]); guarda({'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas, 'raros': raros, 'loteria': loteria}.get(tema, intenso)(q), dst)
