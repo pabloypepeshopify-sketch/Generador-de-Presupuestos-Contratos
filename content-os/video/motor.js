@@ -8998,7 +8998,7 @@ function mapaEspana(cx, cy, s, k, { pins = 0, puntos = 0, alfa = 1 } = {}) {
 }
 V['papanoel'] = { ...comunCapa, estilo: 'papanoel',
   async montar() {
-    ['noel', 'bar', 'casa', 'cafelito', 'minutos', 'horas', 'espana', 'tres', 'anos', 'regalo', '2030'].forEach(w => CLAVES.add(w));
+    ['noel', 'bar', 'casa', 'cafelito', 'minutos', 'horas', 'espana', 'tres', 'anos', 'regalo', '2030', 'tarjeta', 'ahorraria', 'nochebuena'].forEach(w => CLAVES.add(w));
     scene.background = new THREE.Color('#0b1430'); scene.fog = null; pared.visible = suelo.visible = bokeh.visible = false;
     foco.intensity = relleno.intensity = lampara.intensity = contra.intensity = 0; this.hemi = hemi;
     const sol = this.sol = new THREE.DirectionalLight('#ffe6c4', 1.6); sol.position.set(-0.5, 9, 3); sol.target.position.set(-1.5, 0, -2); sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048); Object.assign(sol.shadow.camera, { left: -9, right: 9, top: 11, bottom: -9, near: 1, far: 34 }); sol.shadow.bias = -0.0005; scene.add(sol); scene.add(sol.target);
@@ -9007,8 +9007,8 @@ V['papanoel'] = { ...comunCapa, estilo: 'papanoel',
     renderer.toneMappingExposure = 1.1;
     let sem = 23; const rnd = this.rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
     // tiempos
-    const c = this.c = { cada: cue('cada'), llegaria: cue('llegaria'), un1: cue('un'), ahora: cue('ahora'), un2: cue('un', 2), diez2: cue('diez', 2), todos: cue('todos'), tres: cue('tres'), tu: cue('tu', 2), en2: cue('en', 2), marzo: cue('marzo'), y2030: cue('2030'), jo: cue('jo') };
-    const w2030 = palabras.find(p => norm(p.p) === '2030'); c.rebob = (w2030 ? w2030.fin : c.y2030 + 0.9) + 0.03; c.tap = c.rebob + 0.36; c.trae = c.tap + 0.62; c.despega = c.jo + 1.2; c.fin = c.despega + 1.05; duracion = c.fin;
+    const c = this.c = { cada: cue('cada'), llegaria: cue('llegaria'), un1: cue('un'), ahora: cue('ahora'), un2: cue('un', 2), diez2: cue('diez', 2), todos: cue('todos'), tres: cue('tres'), tu: cue('tu', 2), en2: cue('en', 2), marzo: cue('marzo'), y2030: cue('2030'), jo: cue('jo'), tarjeta: cue('tarjeta'), ahorra: cue('ahorraria'), tres2: cue('tres', 2), noche: cue('nochebuena') };
+    const w2030 = palabras.find(p => norm(p.p) === '2030'); c.rebob = (w2030 ? w2030.fin : c.y2030 + 0.9) + 0.03; c.tap = c.tarjeta + 0.15; c.trae = c.ahorra + 0.05; c.subB = c.tap + 0.45; c.subC = c.tres2 - 0.06; c.subD = c.jo - 0.05; const y3 = palabras.find(p => norm(p.p) === 'y' && p.t > c.jo); c.despega = (y3 ? y3.t : c.jo + 1.4) - 0.05; c.wf = palabras[palabras.length - 1].fin; c.fin = c.wf + 0.95; duracion = c.fin;
     this.cortes = [[0, 'abre'], [c.cada - 0.05, 'puerta'], [c.llegaria - 0.05, 'barra'], [c.un1 - 0.06, 'cafelito'], [c.ahora - 0.06, 'pasa'], [c.un2 - 0.06, 'reloj'], [c.diez2 - 0.06, 'renos'], [c.todos - 0.06, 'mapa'], [c.tres - 0.05, 'barba'], [c.tu - 0.06, 'nino'], [c.en2 - 0.04, 'mayor'], [c.rebob, 'mesa'], [c.despega, 'despega']];
     // ---------- BAR por dentro (moderno, de noche) con Navidad ----------
     const r = construirRestaurante(scene, { pantalla3D, tpv, movil, tarjetaMenu, placaCuadrada, tema: 'moderno' }); const mundo = this.mundo = r.mundo; this.r = r;
@@ -9162,7 +9162,7 @@ V['papanoel'] = { ...comunCapa, estilo: 'papanoel',
     mundo.updateMatrixWorld(true); this.cen = tj.userData.centro().clone(); this.nrm = new THREE.Vector3(Math.sin(0.3), 0, Math.cos(0.3));
     // sonido
     efectos = [['whoosh', 0.02], ['whoosh', 0.95], ['puerta', c.cada + 0.05], ['murmullo1', c.llegaria - 0.05], ['pop', c.un1 + 0.05], ['whoosh', c.ahora - 0.12], ['tick', c.un2], ['pop', c.diez2 + 0.12], ['pop', c.diez2 + 0.32], ['pop', c.diez2 + 0.52], ['pop', c.diez2 + 0.72], ['pop', c.diez2 + 0.92], ['hit', c.tres], ['murmullo2', c.rebob + 0.1],
-      ['rayado', c.rebob - 0.02], ['tap', c.tap], ['ding', c.tap + 0.3], ['whoosh', c.trae - 0.25], ['clink', c.trae + 0.12], ['whoosh', c.despega - 0.05]];
+      ['rayado', c.rebob - 0.02], ['tap', c.tap], ['ding', c.tap + 0.3], ['whoosh', c.trae - 0.25], ['clink', c.trae + 0.12], ['whoosh', c.despega - 0.05], ['whoosh', c.subB - 0.06], ['cofre', c.tres2 - 0.03], ['whoosh', c.subD - 0.08], ['pop', c.noche + 0.05]];
     this.musica = 'papanoel_navidad'; this.volMusica = 0.4;
   },
   gesto(m, tipo) { if (tipo === 'dormido') { V.loteria.gesto(m, 'neutro'); m.F.ojos.forEach(o => (o.visible = false)); m.F.brillos.forEach(o => (o.visible = false)); m.F.cerrados.forEach(o => (o.visible = true)); m.boca.scale.set(0.7, 0.5, 0.5); return; } m.F.cerrados.forEach(o => (o.visible = false)); V.loteria.gesto(m, tipo); },
@@ -9224,7 +9224,7 @@ V['papanoel'] = { ...comunCapa, estilo: 'papanoel',
     this.cafe.visible = nC === 11 && t > c.trae - 0.3; if (this.cafe.visible) { cm.g.updateMatrixWorld(true); const mano = cm.bD.mano.getWorldPosition(v3()), mesa = new THREE.Vector3(M.x - 0.32, 0.79, M.z + 0.25); if (t < c.trae + 0.12) this.cafe.position.copy(mano).add(new THREE.Vector3(0, -0.06, 0)); else this.cafe.position.copy(mesa); if (t < c.trae - 0.08) this.cafe.position.copy(mano).add(new THREE.Vector3(0, -0.06, 0)); if (t >= c.trae - 0.08 && t < c.trae + 0.12) this.cafe.position.lerpVectors(mano.clone().add(new THREE.Vector3(0, -0.06, 0)), mesa, prog(t, c.trae - 0.08, c.trae + 0.12)); }
     // ---- ELFO: en el trineo no; en la mesa señala la tarjeta ----
     const el = this.el; el.reset(); el.respirar(t, 2.2); this.gesto(el, 'feliz'); el.g.visible = nC === 11;
-    if (nC === 11) { const salto = prog(t, c.rebob, c.rebob + 0.22); el.g.position.set(M.x - 0.18, 0.79 + 0.25 * Math.sin(Math.PI * salto) * (salto < 1 ? 1 : 0), M.z - 0.12); el.g.rotation.y = 0.75; brazo(el.bD, -1.45, 0, 0.25, -0.1); brazo(el.bI, -2.6, 0, -0.5, -0.2); if (t > c.tap) { this.gesto(el, 'euforia'); brazo(el.bI, -2.8, 0, -0.5, -0.2); brazo(el.bD, -2.8, 0, 0.5, -0.2); el.raiz.position.y += 0.06 * Math.abs(Math.sin(t * 12)); } }
+    if (nC === 11) { const salto = prog(t, c.rebob, c.rebob + 0.22); el.g.position.set(M.x - 0.18, 0.79 + 0.25 * Math.sin(Math.PI * salto) * (salto < 1 ? 1 : 0), M.z - 0.12); el.g.rotation.y = 0.75; brazo(el.bD, -1.45, 0, 0.25, -0.1); brazo(el.bI, -2.6, 0, -0.5, -0.2); if (t >= c.subD) el.g.rotation.y = 2.6; if (t > c.tap) { this.gesto(el, 'euforia'); brazo(el.bI, -2.8, 0, -0.5, -0.2); brazo(el.bD, -2.8, 0, 0.5, -0.2); el.raiz.position.y += 0.06 * Math.abs(Math.sin(t * 12)); } }
     // ---- NIÑO y ADOLESCENTE ----
     const ni = this.ni, ad = this.ad, K = this.K; ni.reset(); ad.reset(); ni.g.visible = nC === 9; ad.g.visible = nC === 10; this.hojas[0].visible = nC !== 10; this.hojas[1].visible = nC === 10;
     if (nC === 9) { ni.respirar(t, 0.8); ni.g.position.set(K.x - 0.1, 0, K.z - 0.15); ni.g.rotation.y = 0.35; this.gesto(ni, 'ilusion'); brazo(ni.bD, -0.6, 0, -0.5, -1.6); brazo(ni.bI, -0.6, 0, 0.5, -1.6); ni.cabeza.rotation.set(-0.15, 0.3 * Math.sin(t * 2), 0); if (d > 0.5) { this.gesto(ni, 'triste'); ni.cabeza.rotation.set(0.1, 0.45, 0); } }
@@ -9253,19 +9253,23 @@ V['papanoel'] = { ...comunCapa, estilo: 'papanoel',
       case 8: pon(-1.05, 1.05, -4.66, -3.2, 1.05 - 0.03 * d, -4.7, 62 - d * 3); rol = 0.04; break;
       case 9: pon(K.x + 0.05, 1.05, K.z + 2.6 - d * 0.2, K.x - 0.05, 0.8, K.z - 0.4, 50); break;
       case 10: pon(K.x + 0.2, 1.25, K.z + 2.9 - d * 0.15, K.x + 0.05, 0.98, K.z - 0.3, 50); rol = -0.04; break;
-      case 11: { if (t < c.trae - 0.05) { const q = ease(clamp(d / (c.trae - c.rebob))); pon(M.x + 0.88 - 0.06 * q, 1.78 - 0.05 * q, M.z + 1.5 - 0.1 * q, M.x + 0.04, 0.92, M.z - 0.1, 50); } else { const q = ease(clamp((t - c.trae) / (c.despega - c.trae))); pon(M.x + 1.4 - 0.1 * q, 1.48, M.z - 0.85 + 0.05 * q, M.x - 0.14, 1.05, M.z + 0.55, 56 - 3 * q); } break; }
+      case 11: { if (t < c.subB) { const q = ease(clamp(d / (c.subB - c.rebob))); pon(M.x + 0.88 - 0.06 * q, 1.78 - 0.05 * q, M.z + 1.5 - 0.1 * q, M.x + 0.04, 0.92, M.z - 0.1, 50); }
+        else if (t < c.subC) { const q = ease(clamp((t - c.subB) / (c.subC - c.subB))); pon(M.x + 1.4 - 0.1 * q, 1.48, M.z - 0.85 + 0.05 * q, M.x - 0.14, 1.05, M.z + 0.55, 56 - 3 * q); }
+        else if (t < c.subD) { const h = pn.cabeza.getWorldPosition(v3()), e = t - c.subC; pon(h.x + 0.35, h.y + 0.02, h.z - 1.2 + 0.12 * e, h.x, h.y - 0.12, h.z, 46 - 3 * e); rol = -0.04; }
+        else { const e = t - c.subD; pon(M.x + 0.75 - 0.08 * e, 1.6, M.z - 1.95 + 0.12 * e, M.x - 0.1, 1.15, M.z + 0.2, 52); rol = 0.03; } break; }
       case 12: { const q = ease(clamp(d / (c.fin - c.despega))); pon(A0[0] + 0.25 * (1 - q), A0[1], A0[2] - 0.5 * (1 - q), A0[3], A0[4], A0[5], lerp(49, 52, q)); break; }
     }
     if (rol) cam.rotateZ(rol);
     if (cam.fov !== fov) { cam.fov = fov; cam.updateProjectionMatrix(); }
     cam.updateMatrixWorld(true);
     if (nC === 8) { const [zx, zy] = proyectar(pn.cabeza.getWorldPosition(v3())); this.zzz = [zx, zy]; }
-    this.desenfoque = nC > 0 && d < 0.08 ? 10 * (1 - d / 0.08) : 0; this.nC = nC; this.dC = d;
+    let dc = d; if (nC === 11) for (const s2 of [c.subB, c.subC, c.subD]) if (t >= s2) dc = t - s2;
+    this.desenfoque = nC > 0 && dc < 0.08 ? 10 * (1 - dc / 0.08) : 0; this.nC = nC; this.dC = dc;
     vigilarCamara(t, [this.pn, this.cm, this.el, this.ni, this.ad]);
     if (nC === 11) vigilarPaso(t, this.cm, this.r.mesas, [this.pn]);
   },
   fx(t) { const c = this.c; let temblor = 0, zoom = 1, flash = 0;
-    for (const [g, f] of [[1.05, 4], [c.un1, 3], [c.ahora, 2], [c.tres, 9], [c.tap, 4], [c.despega, 5]]) { const d = t - g; if (d >= 0 && d < 0.4) { temblor = Math.max(temblor, (1 - d / 0.4) * f); zoom = Math.max(zoom, 1 + 0.05 * (1 - d / 0.4)); } }
+    for (const [g, f] of [[1.05, 4], [c.un1, 3], [c.ahora, 2], [c.tres, 9], [c.tap, 4], [c.tres2, 5], [c.despega, 5]]) { const d = t - g; if (d >= 0 && d < 0.4) { temblor = Math.max(temblor, (1 - d / 0.4) * f); zoom = Math.max(zoom, 1 + 0.05 * (1 - d / 0.4)); } }
     { const d = t - c.tres; if (d >= 0 && d < 0.1) flash = 0.45 * (1 - d / 0.1); }
     { const d = t - c.rebob; if (d >= 0 && d < 0.12) flash = Math.max(flash, 0.3 * (1 - d / 0.12)); }
     if (this.nC > 0 && this.dC < 0.22) zoom = Math.max(zoom, 1 + 0.06 * (1 - ease(this.dC / 0.2)));
@@ -9296,8 +9300,11 @@ V['papanoel'] = { ...comunCapa, estilo: 'papanoel',
     // rebobinado hacia la otra vida
     { const dd = t - c.rebob; if (dd >= -0.05 && dd < 0.28) { const a = clamp(1 - Math.abs(dd - 0.08) / 0.2); C.save(); C.globalAlpha = 0.55 * a; for (let i = 0; i < 14; i++) { const y = ((i * 151 + t * 2600) % H); C.fillStyle = i % 2 ? '#ffffff' : '#7dd3fc'; C.fillRect(0, y, W, 6 + (i % 3) * 5); } C.globalAlpha = a; C.fillStyle = '#fff';
       [0, 70].forEach(dx => { C.beginPath(); C.moveTo(W / 2 - 10 - dx, 960); C.lineTo(W / 2 + 60 - dx, 910); C.lineTo(W / 2 + 60 - dx, 1010); C.closePath(); C.fill(); }); C.restore(); } }
+    // se ahorraría tres años
+    if (nC === 11 && t >= c.subC) pill('−3 AÑOS', W / 2, 340, 124, '#16a34a', '#fff', entra(t, c.subC, 0.3), -0.04, reloj);
+    if (nC === 12 && t > c.noche - 0.08 && t < c.wf + 0.02) pill('¡EN NOCHEBUENA!', W / 2, 360, 92, '#16a34a', '#fff', entra(t, c.noche - 0.08, 0.3), 0.03);
     // texto final (no se dice en voz alta)
-    if (t >= c.despega) { const k = Math.min(1, entra(t, c.despega, 0.25)); C.save(); C.translate(W / 2, 360); C.scale(k, k); C.rotate(-0.03); C.font = `900 86px Inter, ${FUENTE}`; C.textBaseline = 'middle';
+    if (t >= c.wf + 0.02) { const k = Math.min(1, entra(t, c.wf + 0.02, 0.25)); C.save(); C.translate(W / 2, 360); C.scale(k, k); C.rotate(-0.03); C.font = `900 86px Inter, ${FUENTE}`; C.textBaseline = 'middle';
       const trozos = [['¿', '#111'], ['Papá Noel', '#c8202c'], [' o ', '#111'], ['Reyes', '#7c3aed'], ['?', '#111']], anchos = trozos.map(([s]) => C.measureText(s).width), total = anchos.reduce((p2, q2) => p2 + q2, 0);
       C.shadowColor = 'rgba(0,0,0,0.45)'; C.shadowBlur = 22; C.fillStyle = '#fff'; rr(C, -total / 2 - 34, -66, total + 68, 132, 28); C.fill(); C.shadowBlur = 0; let X = -total / 2; C.textAlign = 'left'; trozos.forEach(([s, col], i) => { C.fillStyle = col; C.fillText(s, X, 6); X += anchos[i]; }); C.restore(); }
   },
@@ -9454,13 +9461,13 @@ V['salud'] = { ...comunCapa, estilo: 'salud',
     switch (nC) {
       case 0: { const q = ease(clamp(t / 1.0)); pon(C0[0] - 0.05 * q, C0[1], C0[2] - 0.25 * q, C0[3], C0[4], C0[5], 50 - 4 * q); break; }
       case 1: pon(0.12, 1.32, -0.72 + 0.08 * d, cabP.x, cabP.y - 0.06, cabP.z, 46 - 4 * d); rol = 0.03; break;
-      case 2: { const h = A.cabeza.getWorldPosition(v3()); pon(0.42, 1.5, 0.9 - 0.06 * d, h.x, h.y - 0.05, h.z, 46); break; }
+      case 2: { const h = A.cabeza.getWorldPosition(v3()), q = ease(clamp(d / dur)); pon(0.6 - 0.2 * q, 1.56 - 0.06 * q, 1.05 - 0.35 * q, h.x, h.y - 0.05, h.z, 48 - 6 * q); rol = 0.03 * q; break; }
       case 3: pon(0.1, 1.33, -0.78, cabP.x, cabP.y, cabP.z, lerp(52, 34, ease(clamp(d / 0.22)))); rol = 0.06 * ease(clamp(d / 0.22)); break;
       case 4: if (t < c.con - 0.06) { pon(-0.75 - 0.05 * d, 1.32, -0.55, -0.25, 1.55, 0.37, 52); rol = 0.03; } else { const e = t - c.con; pon(-0.72, 1.75, -2.9 + 0.15 * e, -0.6, 2.12, -6.1, 60); } break;
       case 5: pon(-0.55 - 0.05 * d, 1.25, -0.78, -0.2, 1.5, 0.6, 54); rol = -0.05; break;
       case 6: { const cams = [[-0.85, 1.45, -0.55, -0.1, 1.4, 0.37, 50], [-0.3, 1.1, -0.9, -0.15, 1.45, 0.37, 52], [0.0, 2.15, -0.8, -0.1, 1.25, 0.37, 52]][sub]; pon(...cams); rol = [0.04, -0.04, 0][sub]; break; }
       case 7: { const a = lerp(-1.3, 1.1, ease(clamp(d / dur))); pon(Math.sin(a) * 1.7, 1.45, 0.37 - Math.cos(a) * 1.7, 0, 1.35, 0.37, 52); break; }
-      case 8: pon(-0.85 + 0.08 * d, 1.45, -0.62 + 0.05 * d, -0.25, 1.45, 0.3, 52 - 3 * d); rol = -0.03; break;
+      case 8: { const q = ease(clamp(d / dur)); pon(-1.25 + 0.25 * q, 1.25 + 0.05 * q, -1.0 + 0.22 * q, -0.25, 1.1 + 0.1 * q, 0.3, 54 - 6 * q); rol = -0.03; break; }
       case 9: { const q = ease(clamp(d / dur)); pon(M.x + 0.88 - 0.06 * q, 1.78 - 0.05 * q, M.z + 1.5 - 0.1 * q, M.x + 0.04, 0.92, M.z - 0.1, 50); break; }
       case 10: pon(2.6 - 0.12 * d, 1.6, -0.35, -0.3, 1.1, -0.35, 56); break;
       case 11: pon(0.55 - 0.05 * d, 1.42, -0.55, 0, 1.45, 0.37, 52 - 4 * d); rol = 0.04 * Math.sin(t * 10); break;
