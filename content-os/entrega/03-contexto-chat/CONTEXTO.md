@@ -20,6 +20,10 @@
   - **Otoño:** vuelta al cole y a la rutina (septiembre), Halloween (31 oct), Black Friday (noviembre).
   - **Todo el año:** partidos importantes y finales de fútbol.
   Ya hecho: «loteria» (víspera del sorteo, 21 dic 2026).
+- **La tarjeta de la mesa sin logo (22 dic 2026):** usar la de siempre, `tarjetaMenu()` (negra, cubiertos, «TOCA PARA VER · MENÚ»).
+  Nunca el logo ni el nombre «VISAX NFC» en la tarjeta: de momento no se hacen personalizadas con el logo.
+  (En «loteria» salía el soporte con el logo porque el encargo lo pedía; no repetirlo).
+- **Siempre en español** (el 22 dic se me fue al inglés y no le gustó).
 - Habla en español, respuestas cortas y directas.
 - **Cada vídeo con un estilo 3D distinto**, sin limitarse a cambiar colores; la cuenta tiene que tener variedad.
 - Sí gustan los **muñecotes 3D** (los del POV / juguete) con fondos de bar distintos.
