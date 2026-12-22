@@ -228,6 +228,8 @@ const ESTILOS = {
     subs: { tam: 68, fuente: tam => `900 ${tam}px Inter, sans-serif`, pill: ['#dc2626', '#f59e0b'], texto: '#ffffff', textoClave: '#ffffff', sombra: 'rgba(0,0,0,0.9)', radio: 18, y: 1440 } },
   papanoel: { post: { brillo: 0.2, desenfoqueBrillo: 12, filtro: 'saturate(1.2) contrast(1.08)' },
     subs: { tam: 68, fuente: tam => `900 ${tam}px Inter, sans-serif`, pill: ['#dc2626', '#16a34a'], texto: '#ffffff', textoClave: '#ffffff', sombra: 'rgba(0,0,0,0.9)', radio: 18, y: 1440 } },
+  salud: { post: { brillo: 0.16, desenfoqueBrillo: 10, filtro: 'saturate(1.2) contrast(1.06)' },
+    subs: { tam: 68, fuente: tam => `900 ${tam}px Inter, sans-serif`, pill: ['#1d4ed8', '#d4a017'], texto: '#ffffff', textoClave: '#ffffff', sombra: 'rgba(0,0,0,0.9)', radio: 18, y: 1440 } },
   precio: { post: { brillo: 0.15, desenfoqueBrillo: 10, filtro: 'saturate(1.22) contrast(1.08)' },
     subs: { tam: 68, fuente: tam => `900 ${tam}px Inter, sans-serif`, pill: ['#16a34a', '#22c55e'], texto: '#ffffff', textoClave: '#ffffff', sombra: 'rgba(0,0,0,0.9)', radio: 18, y: 1440 } },
   turista: { post: { brillo: 0.15, desenfoqueBrillo: 10, filtro: 'saturate(1.22) contrast(1.08)' },
