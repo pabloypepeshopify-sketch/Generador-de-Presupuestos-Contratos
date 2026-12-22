@@ -9,6 +9,17 @@
 - Se publican en **Instagram Reels** (y TikTok).
 
 ## Preferencias del usuario (importante)
+- **VÍDEOS DE LA ÉPOCA Y LA FECHA (muy importante, lo pidió el usuario el 22 dic 2026):** antes de proponer ideas, mirar la fecha de hoy
+  y buscar qué se vive esos días en España y Latinoamérica. La idea tiene que ir de eso y publicarse en su fecha.
+  Calendario de referencia (siempre en un bar):
+  - **Diciembre:** cenas de empresa, Lotería (22), Nochebuena (24), Navidad (25), Inocentes (28), Nochevieja y uvas (31).
+  - **Enero:** Año Nuevo y resaca (1), Reyes y roscón (5-6), rebajas y cuesta de enero, propósitos de año nuevo.
+  - **Febrero:** San Valentín (14), Carnaval.
+  - **Primavera:** Semana Santa, Feria de Abril, puentes de mayo.
+  - **Verano:** terrazas, chiringuitos, vacaciones.
+  - **Otoño:** vuelta al cole y a la rutina (septiembre), Halloween (31 oct), Black Friday (noviembre).
+  - **Todo el año:** partidos importantes y finales de fútbol.
+  Ya hecho: «loteria» (víspera del sorteo, 21 dic 2026).
 - Habla en español, respuestas cortas y directas.
 - **Cada vídeo con un estilo 3D distinto**, sin limitarse a cambiar colores; la cuenta tiene que tener variedad.
 - Sí gustan los **muñecotes 3D** (los del POV / juguete) con fondos de bar distintos.

@@ -14,6 +14,7 @@ Los guiones tratan **solo** de estos productos:
 - El producto aparece como **protagonista del experimento o del dato**, no como anuncio. Ni precio ni «compra ya» en el vídeo.
 - Público del vídeo: cualquiera con un móvil. Público que convierte: dueños y camareros que lo ven y piensan «esto en mi bar».
 - Tono: cercano, rápido, con gracia; español de España. Nada de jerga técnica sin explicar en la misma frase.
+- **De temporada:** cada idea parte de la fecha en que se publica (Navidad, Lotería, Nochevieja, Reyes, San Valentín, Semana Santa, verano, Halloween, partidos…). Antes de proponer, mirar qué día es.
 - Firma recurrente opcional: palabra clave en comentarios (p. ej. **MESA**) para mandar más info por DM.
 
 ## Formato preferido
