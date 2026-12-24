@@ -29,7 +29,7 @@ existen siguen igual.
 | `kit.html` | Tú (desde Gestión → Mesas y NFC) | **Kit de instalación**: un adhesivo por mesa (nombre, QR, zona del NFC, logo) en A4 o para imprenta, y el QR de la carta general en PNG para la galería del camarero. |
 | `alta.html` | Tú | Alta de bares (te da los 3 enlaces) y activar/desactivar (impagos). |
 | `clientes.html` | Tú | **Mis clientes y cobros**: cuota de cada bar (29 €/mes por defecto), quién debe, marcar "Pagado" y desactivar por impago (`supabase/008_cuotas.sql`). |
-| `papeles/` | Tú | Hoja de venta (con QR a la demo), guía del camarero, checklist de instalación y contrato (TODO gestoría). |
+| `papeles/` | Tú | Hojas de visita (rápida y completa), hoja de venta (con QR a la demo), guía del camarero, checklist de instalación y contrato (TODO gestoría). |
 
 **Código del día** (Gestión → Ajustes → Código para pedir, recomendado): 4 cifras que cambian solas cada día a las 5:00
 (hora del bar) y salen arriba en el panel del bar (🔑 1234). El camarero lo dice o lo pone en la pizarra; el cliente lo
