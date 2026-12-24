@@ -41,7 +41,7 @@ td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabul
 @media screen and (max-width: 820px) { .hoja, .antes, .ops { width: auto; margin-left: 8px; margin-right: 8px; } .hoja { padding: 8mm; } }
 @media print {
   body { background: #fff; }
-  .hoja { margin: 0; box-shadow: none; break-after: page; height: 296.5mm; min-height: 0; overflow: hidden; }
+  .hoja, .hoja + .hoja { margin: 0; box-shadow: none; break-after: page; height: 296.5mm; min-height: 0; overflow: hidden; }
   .hoja:last-of-type { break-after: auto; }
   .antes, .ops, .no-print { display: none !important; }
   [contenteditable] { background: none; border: 0; padding: 0; }
