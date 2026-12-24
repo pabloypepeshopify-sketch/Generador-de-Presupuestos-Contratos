@@ -8,45 +8,58 @@
 <link rel="stylesheet" href="visita.css">
 <style>
   .hoja { padding: 0 14mm; font-size: 11pt; }
-  .media { height: 148mm; padding: 8mm 0 4mm; }
-  h1 { font-size: 17pt; } .sub { margin-top: 1mm; }
+  .media { height: 148mm; padding: 7mm 0 3mm; }
+  h1 { font-size: 16pt; } .sub { margin-top: .5mm; }
   .media + .media { border-top: 1px dashed #7d868b; }
-  .l { min-height: 9.6mm; } .op { min-height: 9.6mm; } .clave { margin: 2mm 0; }
+  .hoja { font-size: 10.5pt; }
+  .l { min-height: 8.6mm; } .op { min-height: 7.2mm; } .clave { margin: 2mm 0 1mm; }
 </style>
 </head>
 <body>
 <div class="ops"><span>Para entregar al bar. Dos copias por folio: imprime y corta. Comprueba tu nombre y teléfono (en amarillo).</span><button id="imprimir" type="button">🖨 Imprimir / PDF</button></div>
 <div class="hoja">
   <section class="media">
-    <div class="marca"><b>VISAX AI</b><span>Web · Menú con pedidos · NFC en mesas</span></div>
+    <div class="marca"><b>VISAX AI</b><span>Webs y menús con NFC para bares</span></div>
     <h1>Cuéntanos cómo es tu bar</h1>
     <p class="sub">Con esto te preparamos un presupuesto a tu medida.</p>
     <div class="l"><span>Bar</span><i></i><span>Fecha</span><i style="flex:.4"></i></div>
     <div class="l"><span>Tu nombre</span><i></i><span>Teléfono</span><i></i></div>
-    <div class="op"><b>Me interesa</b><label>Web</label><label>Menú con pedidos</label><label>NFC en mesas</label><label>Conexión con mi TPV</label></div>
+    <div class="op int"><b>Me interesa</b><label>Web premium</label><label>Menú con pedidos</label><label>Solo menú personalizado</label><label>Menú con pedidos conectado a mi TPV</label></div>
+    <div class="op extra"><b>Extra</b><label>QR en cada mesa, además del NFC</label></div>
     <div class="l"><span>TPV: marca y versión</span><i></i></div>
     <div class="l"><span>Quién te lleva el TPV y su teléfono</span><i></i></div>
     <div class="clave op"><b>¿Ya te entran solos en el TPV pedidos de Glovo, Uber Eats o tu web?</b><label>Sí</label><label>No</label></div>
-    <div class="op"><b>El pedido llega a cocina por</b><label>Impresora</label><label>Pantalla</label><label>A voces o en papel</label></div>
-    <div class="l"><span>N.º de mesas</span><i></i><span>Lo quiero para</span><i></i></div>
-    <div class="op"><b>Fotos que ayudan</b><label>"Acerca de" del TPV</label><label>Impresora de cocina</label><label>Carta con precios</label></div>
+    <div class="op"><b>El pedido llega a cocina por</b><label>Impresora</label><label>Pantalla</label><label>A voces o en papel</label><label>Otros:</label><i class="raya"></i></div>
+    <div class="l"><span>N.º de mesas</span><i></i></div>
+    <p class="tit">Haz estas 3 fotos con el móvil y mándalas por WhatsApp:</p>
+    <ul class="fotos tres">
+      <li><b>Marca y versión del TPV.</b> En "Ayuda" o "Acerca de".</li>
+      <li><b>Pegatina de la impresora de cocina.</b> Debajo o detrás.</li>
+      <li><b>Tu carta entera.</b> Que se lean los precios.</li>
+    </ul>
     <p class="contacto"><b>¿Dudas o ya la tienes?</b> Mándala por WhatsApp a <span data-campo="vendedor" contenteditable data-placeholder="Pablo">Pablo</span>: <b data-campo="telefono" contenteditable data-placeholder="teléfono">656 999 241</b>.</p>
     <!-- TODO(gestoría): revisar este aviso de protección de datos -->
     <p class="datos">Usamos estos datos solo para preparar tu presupuesto. No escribas contraseñas: no hacen falta.</p>
   </section>
   <section class="media">
-    <div class="marca"><b>VISAX AI</b><span>Web · Menú con pedidos · NFC en mesas</span></div>
+    <div class="marca"><b>VISAX AI</b><span>Webs y menús con NFC para bares</span></div>
     <h1>Cuéntanos cómo es tu bar</h1>
     <p class="sub">Con esto te preparamos un presupuesto a tu medida.</p>
     <div class="l"><span>Bar</span><i></i><span>Fecha</span><i style="flex:.4"></i></div>
     <div class="l"><span>Tu nombre</span><i></i><span>Teléfono</span><i></i></div>
-    <div class="op"><b>Me interesa</b><label>Web</label><label>Menú con pedidos</label><label>NFC en mesas</label><label>Conexión con mi TPV</label></div>
+    <div class="op int"><b>Me interesa</b><label>Web premium</label><label>Menú con pedidos</label><label>Solo menú personalizado</label><label>Menú con pedidos conectado a mi TPV</label></div>
+    <div class="op extra"><b>Extra</b><label>QR en cada mesa, además del NFC</label></div>
     <div class="l"><span>TPV: marca y versión</span><i></i></div>
     <div class="l"><span>Quién te lleva el TPV y su teléfono</span><i></i></div>
     <div class="clave op"><b>¿Ya te entran solos en el TPV pedidos de Glovo, Uber Eats o tu web?</b><label>Sí</label><label>No</label></div>
-    <div class="op"><b>El pedido llega a cocina por</b><label>Impresora</label><label>Pantalla</label><label>A voces o en papel</label></div>
-    <div class="l"><span>N.º de mesas</span><i></i><span>Lo quiero para</span><i></i></div>
-    <div class="op"><b>Fotos que ayudan</b><label>"Acerca de" del TPV</label><label>Impresora de cocina</label><label>Carta con precios</label></div>
+    <div class="op"><b>El pedido llega a cocina por</b><label>Impresora</label><label>Pantalla</label><label>A voces o en papel</label><label>Otros:</label><i class="raya"></i></div>
+    <div class="l"><span>N.º de mesas</span><i></i></div>
+    <p class="tit">Haz estas 3 fotos con el móvil y mándalas por WhatsApp:</p>
+    <ul class="fotos tres">
+      <li><b>Marca y versión del TPV.</b> En "Ayuda" o "Acerca de".</li>
+      <li><b>Pegatina de la impresora de cocina.</b> Debajo o detrás.</li>
+      <li><b>Tu carta entera.</b> Que se lean los precios.</li>
+    </ul>
     <p class="contacto"><b>¿Dudas o ya la tienes?</b> Mándala por WhatsApp a <span data-campo="vendedor" contenteditable data-placeholder="Pablo">Pablo</span>: <b data-campo="telefono" contenteditable data-placeholder="teléfono">656 999 241</b>.</p>
     <!-- TODO(gestoría): revisar este aviso de protección de datos -->
     <p class="datos">Usamos estos datos solo para preparar tu presupuesto. No escribas contraseñas: no hacen falta.</p>

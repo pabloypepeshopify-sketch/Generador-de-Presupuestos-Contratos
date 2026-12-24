@@ -10,15 +10,16 @@
 <body>
 <div class="ops"><span>Para entregar al bar. Comprueba tu nombre y teléfono abajo (en amarillo).</span><button id="imprimir" type="button">🖨 Imprimir / PDF</button></div>
 <div class="hoja">
-  <div class="marca"><b>VISAX AI</b><span>Web · Menú con pedidos · NFC en mesas</span></div>
+  <div class="marca"><b>VISAX AI</b><span>Webs y menús con NFC para bares</span></div>
   <h1>Cuéntanos cómo trabaja tu bar</h1>
   <p class="sub">Con esto te preparamos un presupuesto a tu medida. Si algo no lo sabes, déjalo en blanco.</p>
 
   <div class="dos" style="gap:0 8mm;margin-top:1mm">
-    <div class="l"><span>Bar</span><i></i></div><div class="l"><span>Fecha</span><i></i><span>Localidad</span><i></i></div>
+    <div class="l"><span>Bar</span><i></i></div><div class="l"><span>Fecha</span><i></i></div>
     <div class="l"><span>Tu nombre</span><i></i></div><div class="l"><span>Teléfono</span><i></i></div>
   </div>
-  <div class="op"><b>Me interesa</b><label>Web</label><label>Menú con pedidos</label><label>NFC en mesas</label><label>Conexión con mi TPV</label></div>
+  <div class="op int"><b>Me interesa</b><label>Web premium</label><label>Menú con pedidos</label><label>Solo menú personalizado</label><label>Menú con pedidos conectado a mi TPV</label></div>
+  <div class="op extra"><b>Extra</b><label>QR en cada mesa, además del NFC</label></div>
 
   <h2>1. Tu TPV</h2>
   <div class="dos" style="gap:0 8mm">
@@ -28,37 +29,36 @@
   <div class="op"><b>Aparato</b><label>Ordenador Windows</label><label>Tablet Android</label><label>iPad</label><label>Otro</label></div>
   <div class="op"><b>¿Encendido todo el servicio?</b><label>Sí</label><label>No</label><b style="margin-left:4mm">¿Pagas mantenimiento?</b><label>Sí</label><label>No</label></div>
   <div class="clave">
-    <div class="op"><b>¿Ya te entran solos en el TPV pedidos de Glovo, Uber Eats o tu web?</b><label>Sí</label><label>No</label></div>
-    <div class="l"><span>¿Cuáles?</span><i></i></div>
+    <div class="op"><b>¿Ya te entran solos en el TPV pedidos de Glovo, Uber Eats o tu web?</b><label>No</label><label>Sí, de:</label><i class="raya"></i></div>
   </div>
 
   <h2>2. Mesas y cocina</h2>
   <div class="l"><span>N.º de mesas</span><i></i><span>Terraza</span><i></i><span>Barra</span><i></i></div>
   <div class="l"><span>Cómo se llaman en el TPV (Mesa 1, T1…)</span><i></i></div>
-  <div class="op"><b>El pedido llega a cocina por</b><label>Impresora</label><label>Pantalla</label><label>A voces o en papel</label></div>
+  <div class="op"><b>El pedido llega a cocina por</b><label>Impresora</label><label>Pantalla</label><label>A voces o en papel</label><label>Otros:</label><i class="raya"></i></div>
   <div class="l"><span>Impresora: marca y modelo</span><i></i></div>
   <div class="op"><b>Prefiero que el pedido</b><label>Entre directo</label><label>Lo acepte antes el camarero</label></div>
 
-  <h2>3. Cómo apuntáis</h2>
-  <div class="l"><span>"Sin cebolla" y otras notas</span><i></i></div>
-  <div class="l"><span>Tapa, media y ración</span><i></i></div>
-  <div class="l"><span>Extras y suplementos</span><i></i></div>
+  <h2>3. Cuando un cliente pide algo especial, ¿qué hacéis en el TPV?</h2>
+  <div class="op caso"><b>"Un serranito sin tomate"</b><label>Hay un botón</label><label>Se escribe una nota</label><label>Se avisa de voz</label></div>
+  <div class="op caso"><b>"¿Tapa, media o ración?"</b><label>Un botón por tamaño</label><label>Se elige después</label><label>No hay tamaños</label></div>
+  <div class="op caso"><b>"Con extra de queso"</b><label>Hay un botón</label><label>Precio a mano</label><label>No se cobra</label></div>
 
   <h2>4. Internet</h2>
   <div class="op"><b>¿Falla?</b><label>Nunca</label><label>A veces</label><label>Mucho</label><b style="margin-left:4mm">¿Llega a la terraza?</b><label>Sí</label><label>No</label><label>No hay terraza</label></div>
 
-  <h2>5. Fotos que nos ayudan</h2>
+  <h2>5. Haz estas fotos con el móvil y mándalas por WhatsApp</h2>
   <ul class="fotos">
-    <li>TPV: pantalla de mesas</li><li>TPV: "Acerca de" (marca y versión)</li>
-    <li>TPV: una mesa abierta con platos</li><li>Pegatina de la impresora de cocina</li>
-    <li>Una comanda de cocina</li><li>Un ticket (tapa el NIF y datos de clientes)</li>
-    <li>Carta completa con precios</li><li>Router y sitio donde está el TPV</li>
+    <li><b>Marca y versión del TPV.</b> Suele salir en el menú "Ayuda" o "Acerca de".</li>
+    <li><b>Pantalla de mesas del TPV.</b> Donde eliges la mesa para apuntar.</li>
+    <li><b>Una mesa abierta en el TPV.</b> Con algún plato ya apuntado.</li>
+    <li><b>Pegatina de la impresora de cocina.</b> Está debajo o detrás, con el modelo.</li>
+    <li><b>Un papel de los que salen en cocina.</b> Con cualquier pedido.</li>
+    <li><b>Tu carta entera.</b> Todas las páginas, que se lean los precios.</li>
   </ul>
 
-  <h2>6. Para terminar</h2>
-  <div class="l"><span>Me gustaría tenerlo para</span><i></i><span>Mejor hora para llamarme</span><i></i></div>
+  <div class="l" style="margin-top:2mm"><span>Mejor hora para llamarte</span><i></i></div>
   <div class="l"><span>Algo más que debamos saber</span><i></i></div>
-  <div class="l"><i></i></div>
   <p class="contacto"><b>¿Dudas o ya la tienes?</b> Mándala por WhatsApp a <span data-campo="vendedor" contenteditable data-placeholder="Pablo">Pablo</span>: <b data-campo="telefono" contenteditable data-placeholder="teléfono">656 999 241</b>.</p>
     <!-- TODO(gestoría): revisar este aviso de protección de datos -->
     <p class="datos">Usamos estos datos solo para preparar tu presupuesto. No escribas contraseñas: no hacen falta.</p>
