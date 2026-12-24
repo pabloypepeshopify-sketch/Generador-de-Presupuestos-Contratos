@@ -104,7 +104,7 @@ Tablas que interesan:
 **Lo que ya sabemos de los TPV** (sin confirmar con cada empresa):
 - **Revo (Cegid)**: tiene catálogo de integraciones certificadas. Otras empresas, como Waitry, se conectan con un usuario y un token de API del bar.
 - **Ágora**: tiene una API HTTP, pero el bar debe tener **activado y con licencia el módulo de "servicios de integración"**.
-- **Last.app**: tiene "Open API"; la documentación se pide a ventas.
+- **Last.app**: tiene "Open API"; la documentación es pública (ver `tpv-investigacion.md`).
 - Agregadores (Deliverect, Chift…): conectan con muchos TPV a la vez, pero cobran cada mes por local.
 
 ## 5. Diseño técnico propuesto

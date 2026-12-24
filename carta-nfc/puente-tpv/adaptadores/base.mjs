@@ -1,6 +1,6 @@
 // Lo común a todos los adaptadores. Un adaptador es un módulo que exporta crear(tpv) → { catalogo, buscar, enviar }:
 //   catalogo()       → { articulos: [{ id, nombre, precio }], mesas: [{ id, nombre }] }
-//   buscar(ref)      → referencia del TPV si ese pedido ya entró, o null
+//   buscar(ref, pedido) → referencia del TPV si ese pedido ya entró, o null. Ante la duda, lanzar: null hace que se reenvíe
 //   enviar(pedido)   → referencia del TPV. Tiene que usar la orden que además lo manda a cocina.
 // Si algo falla lanzan ErrorTpv: `definitivo` = reintentar no lo arregla; `dudoso` = puede que haya entrado.
 export class ErrorTpv extends Error {

@@ -49,7 +49,7 @@ export function crearPuente(cfg, { cargar = (tipo) => import(`./adaptadores/${ti
     let previo = p.comprobar;  // un intento anterior pudo entrar: hasta comprobarlo, sigue la duda
     try {
       const tpv = await adaptador(tipo);
-      if (p.comprobar) { ref = await tpv.buscar(p.ref); previo = false; }
+      if (p.comprobar) { ref = await tpv.buscar(p.ref, p); previo = false; }
       if (ref === null) ref = await tpv.enviar(p);
       log(`✓ #${p.numero} ${p.mesa.nombre} → TPV ${ref}`);
       return ['confirmar', { ref: p.ref, tpv_ref: String(ref) }];

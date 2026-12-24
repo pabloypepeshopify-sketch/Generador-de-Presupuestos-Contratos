@@ -9,8 +9,9 @@ Mete en el TPV del bar los pedidos que los clientes hacen desde la mesa.
 
 Solo hace conexiones de salida. Sin dependencias: Node 18 o superior.
 
-**Estado:** funciona con el TPV simulado. Todavía no hay adaptador de ningún TPV real, ni `.exe`, ni arranque con
-Windows, ni actualización automática.
+**Estado:** funciona con el TPV simulado. `lastapp` y `revo` son **borradores**: siguen la documentación pública pero no
+se han probado con el TPV de verdad, y por eso no salen en Gestión. Falta también `.exe`, arranque con Windows y
+actualización automática. Lo que se sabe de cada TPV: `../docs/tpv-investigacion.md`.
 
 ## Probarlo en local
 
@@ -22,6 +23,7 @@ Windows, ni actualización automática.
 5. `node puente.mjs`, y en Gestión: *Probar y traer artículos* → *Emparejar por nombre* → repasar → *Activa* → *Guardar*.
 
 La prueba automática hace todo eso: `cd ../tests && node e2e-conexion-tpv.mjs`.
+Adaptadores y cortes de internet (sin base de datos): `node adaptadores-tpv.mjs`.
 
 ## Reglas para no perder ni duplicar
 
