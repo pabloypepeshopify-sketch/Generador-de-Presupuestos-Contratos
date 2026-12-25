@@ -130,14 +130,19 @@ if (ambiente && await existe(ambiente)) {
   entradas.push('-stream_loop', '-1', '-t', String(dur), '-i', ambiente);
   filtros.push(`[${idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=${info.volAmbiente ?? 0.3},afade=t=in:d=0.3,afade=t=out:st=${(dur - 1.0).toFixed(2)}:d=1.0[amb]`); etiquetas.push('[amb]'); idx++;
 }
-info.efectos.forEach(([n, t], i) => {
+info.efectos.forEach(([n, t, g = 1], i) => { // g = volumen de ese efecto (para no tapar la voz)
   if (!(t >= 0 && t < dur)) return;
   entradas.push('-i', path.join(dirSfx, `${n}.wav`)); const ms = Math.round(t * 1000);
-  filtros.push(`[${idx}:a]adelay=${ms}|${ms}[s${i}]`); etiquetas.push(`[s${i}]`); idx++;
+  filtros.push(`[${idx}:a]volume=${g},adelay=${ms}|${ms}[s${i}]`); etiquetas.push(`[s${i}]`); idx++;
 });
 filtros.push(`${etiquetas.join('')}amix=inputs=${etiquetas.length}:normalize=0:duration=first,apad,atrim=0:${dur},loudnorm=I=-14:TP=-1.5:LRA=11[a]`);
 
 const mp4 = path.join(SALIDA, `${id}.parcial.mp4`); // se renombra al terminar
+if (args.includes('--sonido')) { // rehace solo el sonido sobre el vídeo ya renderizado
+  const hecho = path.join(SALIDA, `${id}.mp4`);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', hecho, ...entradas, '-filter_complex', filtros.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', String(dur), mp4]);
+  await navegador.close(); srv.close(); await rename(mp4, hecho); console.error(`→ sonido nuevo en ${hecho}`); process.exit(0);
+}
 const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
   ...entradas, '-filter_complex', filtros.join(';'), '-map', '0:v', '-map', '[a]',
   '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', String(FPS),
