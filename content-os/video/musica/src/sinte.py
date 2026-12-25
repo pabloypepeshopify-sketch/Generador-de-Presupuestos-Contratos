@@ -612,6 +612,50 @@ def salud(cues):  # «Este premio sí te toca»: bombo de sorteo suave → groov
     for i, t in enumerate(np.arange(c['ese'] + 0.25, D, 0.14)): P.pon(t, cascabel(0.07 if i % 2 else 0.1))
     P.pon(c['salud4'], pad([60, 64, 67, 72], D - c['salud4'], 2600, 0.05), 0.9)
     return P.x
+def paloma(cues):  # «En mi bar todo el mundo come… menos yo»: chasquidos y contrabajo → golpe por cada comensal → frenazo con la paloma → funk chulo → tic-tac → coro de ángeles → trombón. 128 BPM, 36 tiempos justos (bucle exacto)
+    B = 60 / 128; D = 36 * B; P = Pista(D + 1.0)
+    chasq = lambda g=0.35: (lambda n: g * hp(lp(rng.standard_normal(n), 5000), 1500) * env(n, 0.0008, 0.018))(int(0.09 * SR))
+    contra = lambda m, d=0.4, g=0.5: (lambda n: g * lp((0.7 * saw(nota(m), n) + sine(nota(m), n)) * env(n, 0.004, d * 0.6, 0.15, 0.04), 520))(int(d * SR))
+    marimba = lambda m, g=0.16: (lambda n: g * (sine(nota(m), n) + 0.35 * sine(nota(m) * 3.93, n) * env(n, 0.001, 0.03)) * env(n, 0.001, 0.16))(int(0.4 * SR))
+    metal = lambda ms, d=0.22, g=0.1: (lambda n: g * lp(sum(saw(nota(m), n) + saw(nota(m) * 1.006, n) for m in ms) * env(n, 0.008, d * 0.7, 0.2, 0.05), 3200))(int(d * SR))
+    LINEA = [(0, 45), (0.75, 45), (1.5, 48), (2, 50), (2.75, 51), (3.25, 52), (3.5, 48)]           # riff de bajo (4 tiempos)
+    def riff(a, b, tr=0, v=1.0):
+        k = a
+        while k < b:
+            for o, m in LINEA:
+                if k + o < b: P.pon((k + o) * B, contra(m - 12 + tr), v)
+            k += 4
+    def bateria(a, b, v=1.0):
+        for i in range(int((b - a) * 4)):
+            t = (a + i / 4) * B
+            if i % 4 == 0: P.pon(t, kick(0.9), v)
+            if i % 8 == 4: P.pon(t, clap(), 0.9 * v)
+            if i % 2 == 0: P.pon(t, hat(i % 4 == 2), 0.7 * v)
+            elif i % 4 == 3: P.pon(t, hat(), 0.35 * v)
+    def gancho(a, b, tr=0, v=1.0):                                                                 # melodía pegadiza de marimba
+        M = [(0, 69), (0.5, 72), (1, 74), (1.25, 75), (1.5, 74), (2, 72), (2.5, 69), (3, 67), (3.5, 69)]
+        k = a
+        while k < b:
+            for o, m in M:
+                if k + o < b: P.pon((k + o) * B, marimba(m + tr), v)
+            k += 4
+    riff(0, 6, 0, 0.75); [P.pon((i + 0.0) * B, chasq(), 0.8) for i in (1, 3, 5)]; gancho(4.5, 6, 0, 0.5)     # entrada suave
+    P.pon(4.7 * B, trombon(50, 0.5, 0.07)); P.pon(5 * B, riser(B, 0.25))
+    for j, tr in enumerate((0, 1, 2)):                                                              # abuela, bebé, perro: sube medio tono cada vez
+        a = 6 + 2 * j; bateria(a, a + 2, 1.0); riff(a, a + 2, tr); P.pon(a * B, metal([57 + tr, 60 + tr, 64 + tr, 69 + tr], 0.3, 0.13)); P.pon((a + 1) * B, metal([60 + tr, 64 + tr, 69 + tr], 0.16, 0.11)); P.pon((a + 1.5) * B, metal([62 + tr, 66 + tr, 71 + tr], 0.12, 0.09)); gancho(a, a + 2, tr + 12, 0.8)
+    P.pon(12 * B, kick(1.3)); P.pon(12 * B, metal([48, 54, 60, 66], 1.6 * B, 0.12)); P.pon(12 * B, riser(2 * B, 0.4))
+    for i in range(8): P.pon((12 + i / 4) * B, tom(90 + 14 * i), 0.5 + 0.06 * i)
+    P.pon(15.5 * B, contra(33, 1.2, 0.7)); P.pon(15.5 * B, pad([45, 51], 0.9, 600, 0.02), 0.7); P.pon(17 * B, tom(80), 0.7)                                       # silencio incómodo y nota de duelo
+    bateria(17.5, 23.5, 0.62); riff(17.5, 23.5, 0, 0.85); gancho(18.5, 23.5, 0, 0.55); [P.pon((18 + k) * B, metal([57, 60, 64], 0.1, 0.06)) for k in (0.5, 2.5, 4.5)]
+    P.pon(18.45 * B, campana(88, 0.6, 0.1)); [P.pon((22 + k * 0.12) * B, campana(m, 0.6, 0.07)) for k, m in enumerate([76, 81, 85])]
+    for i in range(8): P.pon((24 + i / 2) * B, tic(2700 if i % 2 else 1900, 0.3))                   # una hora: tic, tac
+    for i in range(4): P.pon((24 + i) * B, contra(45 - i, 0.45, 0.5)); P.pon((24 + i) * B, marimba(57 - i, 0.1))
+    P.pon(28 * B, riser(2 * B, 0.4)); bateria(28, 29.9, 0.6); [P.pon((28 + i / 4) * B, marimba(69 + i, 0.13)) for i in range(8)]
+    P.pon(30 * B, kick(1.5)); P.pon(30 * B, clap(), 1.0); P.pon(30 * B, pad([57, 61, 64, 69, 73, 76, 81], 2.1 * B, 3500, 0.02), 1.7); [P.pon((30 + k * 0.09) * B, campana(m, 1.0, 0.1)) for k, m in enumerate([69, 73, 76, 81, 85, 88, 93])]   # ¡ángeles!
+    [P.pon((32 + k * 0.09) * B, marimba(88 - 2 * k, 0.16)) for k in range(12)]; P.pon(32 * B, kick(1.2)); P.pon(32 * B, clap(), 0.8)                              # se la lleva: escala abajo
+    P.pon(33.2 * B, contra(33, 0.6, 0.5))
+    for k, m in enumerate([57, 56, 55]): P.pon((34 + 0.62 * k) * B, trombon(m, 0.27 if k < 2 else 0.55, 0.13))
+    x = P.x[:int(D * SR)]; return x
 def guarda(x, dst):
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.9; d = int(0.011 * SR); L = x; R = np.concatenate([np.zeros(d), x[:-d]]) * 0.92 + x * 0.08
     pcm = (np.stack([L, R], 1) * 32767).astype(np.int16); tmp = dst + '.wav'
@@ -622,4 +666,4 @@ if __name__ == '__main__':
     tema, dst = sys.argv[1], sys.argv[2]
     if tema == 'thriller': guarda(thriller(), dst)
     else:
-        import json; q = json.loads(sys.argv[3]); guarda({'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas, 'raros': raros, 'loteria': loteria, 'papanoel': papanoel, 'salud': salud}.get(tema, intenso)(q), dst)
+        import json; q = json.loads(sys.argv[3]); guarda({'paloma': paloma, 'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas, 'raros': raros, 'loteria': loteria, 'papanoel': papanoel, 'salud': salud}.get(tema, intenso)(q), dst)
