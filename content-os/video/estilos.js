@@ -228,6 +228,8 @@ const ESTILOS = {
     subs: { tam: 68, fuente: tam => `900 ${tam}px Inter, sans-serif`, pill: ['#dc2626', '#f59e0b'], texto: '#ffffff', textoClave: '#ffffff', sombra: 'rgba(0,0,0,0.9)', radio: 18, y: 1440 } },
   papanoel: { post: { brillo: 0.2, desenfoqueBrillo: 12, filtro: 'saturate(1.2) contrast(1.08)' },
     subs: { tam: 68, fuente: tam => `900 ${tam}px Inter, sans-serif`, pill: ['#dc2626', '#16a34a'], texto: '#ffffff', textoClave: '#ffffff', sombra: 'rgba(0,0,0,0.9)', radio: 18, y: 1440 } },
+  uva: { post: { brillo: 0.13, desenfoqueBrillo: 14, filtro: 'saturate(1.18) contrast(1.05)' },
+    subs: { tam: 84, fuente: tam => `900 ${tam}px Inter, sans-serif`, voces: { l: '#ffe14d', a: '#ff9ed2', d: '#8fe3ff', g: '#ffd0a0', n: '#c8ff7a', c: '#ffb36b', t: '#ffffff', x: '#ffffff' }, pill: ['#e11d2e', '#ff7a1a'], texto: '#ffffff', textoClave: '#ffffff', sombra: 'rgba(0,0,0,0.95)', borde: 14, radio: 22, y: 1470 } },
   paloma: { post: { brillo: 0.1, desenfoqueBrillo: 14, filtro: 'saturate(1.2) contrast(1.06)' },
     subs: { tam: 84, fuente: tam => `900 ${tam}px Inter, sans-serif`, voces: { p: '#ffe14d' }, pill: ['#e11d2e', '#ff7a1a'], texto: '#ffffff', textoClave: '#ffffff', sombra: 'rgba(0,0,0,0.95)', borde: 14, radio: 22, y: 1430 } },
   papanoel2: { post: { brillo: 0.14, desenfoqueBrillo: 14, filtro: 'saturate(1.16) contrast(1.05)' },

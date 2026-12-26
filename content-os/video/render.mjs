@@ -73,6 +73,16 @@ const SFX = {
   zas: ['anoisesrc=c=pink:d=0.34:a=0.9', 'highpass=f=500,lowpass=f=5000,afade=t=in:d=0.16:curve=exp,afade=t=out:st=0.17:d=0.17,volume=1.1'],
   tripas: ['aevalsrc=0.7*sin(2*PI*(70+25*sin(2*PI*3.1*t)+18*sin(2*PI*7.7*t))*t+1.8*sin(2*PI*19*t))*sin(PI*t/0.8):d=0.8', 'lowpass=f=420,volume=1.2'],
   grillo: ['aevalsrc=0.16*sin(2*PI*4300*t)*gt(sin(2*PI*28*t)\\,0)*lt(mod(t\\,0.36)\\,0.2):d=0.75', 'afade=t=out:st=0.6:d=0.15'],
+  rueda: ['aevalsrc=0.5*(random(0)-0.5)*(0.55+0.45*sin(2*PI*17*t))+0.16*sin(2*PI*(150+20*sin(2*PI*17*t))*t):d=1.6', 'lowpass=f=900,highpass=f=90,afade=t=in:d=0.1,afade=t=out:st=1.2:d=0.4,volume=1.5'],
+  boing: ['aevalsrc=0.5*sin(2*PI*(190+230*t)*t+3.2*sin(2*PI*17*t)*exp(-4*t))*exp(-5*t):d=0.6', 'volume=1.0'],
+  copa1: ['aevalsrc=0.34*(sin(2*PI*1568*t)+0.5*sin(2*PI*4390*t))*exp(-6*t):d=0.8'],
+  copa2: ['aevalsrc=0.34*(sin(2*PI*1976*t)+0.5*sin(2*PI*5530*t))*exp(-6*t):d=0.8'],
+  copa3: ['aevalsrc=0.34*(sin(2*PI*2349*t)+0.5*sin(2*PI*6570*t))*exp(-6*t):d=0.8'],
+  matasuegras: ['aevalsrc=0.3*sgn(sin(2*PI*(310+190*min(1\\,t*3.2))*t+1.6*sin(2*PI*31*t)))*min(1\\,t*30):d=0.75', 'highpass=f=350,lowpass=f=2600,afade=t=out:st=0.6:d=0.15,volume=1.0'],
+  ptu: ['aevalsrc=0.8*(random(0)-0.5)*exp(-28*t)+0.6*sin(2*PI*(170+500*exp(-30*t))*t)*exp(-22*t):d=0.28', 'highpass=f=150,lowpass=f=4200,volume=1.4'],
+  eructo: ['aevalsrc=0.6*sgn(sin(2*PI*(74+16*sin(2*PI*2.1*t))*t))*(0.6+0.4*sin(2*PI*23*t))*sin(PI*t/0.95):d=0.95', 'lowpass=f=620,volume=1.3'],
+  campanada: ['aevalsrc=0.34*(sin(2*PI*196*t)*exp(-1.5*t)+0.7*sin(2*PI*392*t)*exp(-2.2*t)+0.55*sin(2*PI*466*t)*exp(-2.6*t)+0.5*sin(2*PI*588*t)*exp(-3.2*t)+0.35*sin(2*PI*784*t)*exp(-4*t)+0.25*sin(2*PI*1061*t)*exp(-6*t)):d=2.2', 'volume=1.4'],
+  petardo: ['aevalsrc=0.9*(random(0)-0.5)*exp(-24*t)+0.5*sin(2*PI*(90+300*exp(-40*t))*t)*exp(-20*t):d=0.3', 'highpass=f=120,volume=1.3'],
   riser: ['anoisesrc=c=white:d=1.0:a=0.35', 'highpass=f=600,afade=t=in:d=0.95:curve=exp,afade=t=out:st=0.95:d=0.05,volume=0.6'],
 };
 const dirSfx = path.join(DIR, '.sfx'); await mkdir(dirSfx, { recursive: true });
@@ -142,6 +152,12 @@ if (args.includes('--sonido')) { // rehace solo el sonido sobre el vídeo ya ren
   const hecho = path.join(SALIDA, `${id}.mp4`);
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', hecho, ...entradas, '-filter_complex', filtros.join(';'), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', String(dur), mp4]);
   await navegador.close(); srv.close(); await rename(mp4, hecho); console.error(`→ sonido nuevo en ${hecho}`); process.exit(0);
+}
+const tramo = opt('--tramo', ''); // «a,b» (fotogramas): solo imagen de ese trozo, para renderizar varios a la vez y luego unirlos (render-tramos.sh)
+if (tramo) {
+  const [a, b] = tramo.split(',').map(Number), sale = path.join(SALIDA, `${id}.tramo${String(a).padStart(5, '0')}.mp4`), g = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-r', String(FPS), sale], { stdio: ['pipe', 'inherit', 'inherit'] });
+  for (let f = a; f < Math.min(b, Math.ceil(dur * FPS)); f++) { const u = await pag.evaluate(tt => window.frame(tt), f / FPS); if (!g.stdin.write(Buffer.from(u.split(',')[1], 'base64'))) await new Promise(r => g.stdin.once('drain', r)); if ((f - a) % 60 === 0) console.error(`${id}: ${f}`); }
+  g.stdin.end(); await new Promise(r => g.on('close', r)); await navegador.close(); srv.close(); process.exit(0);
 }
 const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
   ...entradas, '-filter_complex', filtros.join(';'), '-map', '0:v', '-map', '[a]',
