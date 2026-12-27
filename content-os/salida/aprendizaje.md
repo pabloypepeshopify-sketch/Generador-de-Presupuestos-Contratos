@@ -187,7 +187,15 @@ forma parte de la escena (escalator lo dice y tiene 4,2 M). Propuesta: probarlo 
   personajes, un misterio desde el primer segundo, giro al final y tema de la fecha (Nochevieja).
   → Priorizar historias así: misterio o cuenta atrás, varios personajes, giro final y época del año.
 - **«Salva el bar» 1** (hecho el 27 dic. 2026): misma receta más participación (comentar «YO»; 100 sillas, sin votación A/B).
-  Falta el resultado.
+  **Resultado: bastante mal en las tres plataformas** (dato del usuario, sin cifras ni retención). No seguir la serie.
+  Diferencias con la uva, como hipótesis (sin gráfica de retención no está comprobado):
+  - Arranca con unos 14 s de pena, sin risa ni misterio; la uva empieza con un problema y un reloj («queda un minuto y falta UNA uva»).
+  - No se resuelve: acaba pidiendo algo («escribe yo») en vez de dar un final. La uva es historia cerrada con giro.
+  - Pide el comentario en lugar de provocarlo, y no llevaba ningún «¡nooo!».
+  - La premisa (viejo, bar vacío, el nieto lo salva) ya estaba usada en «Paco».
+  - Las 4 h extra de imagen en Blender no lo salvaron: primero guion, luego acabado.
+  → Hasta nuevo aviso: problema + reloj en la primera frase, humor antes que pena, historia cerrada en un vídeo, giro final,
+    un detalle «¡nooo!», y nada de «capítulo 1» ni de pedir comentarios.
 
 ### Regla fija: el «¡nooo!» que hace comentar
 
