@@ -806,6 +806,53 @@ def salva1(cues):  # «Salva el bar» 1: piano triste → campanilla → rumba a
         t = 59.15 + i * 0.9; P.pon(t, piano(b, 1.9, 0.13)); P.pon(t, piano(m, 1.6, 0.11)); [P.pon(t + 0.3 * k, piano(x, 1.2, 0.055)) for k, x in enumerate(ac)]
     P.pon(59.1, pad([60, 64, 67, 72], 3.6, 900, 0.8), 0.6)
     return P.x[:int(D * SR)]
+def abuelo(cues):  # «Nos hemos dejado al abuelo»: golpe y nervios en el coche → violín de pena → rumba de Nochevieja → galope → violín → silencio → pizzicato pícaro → redoble → fiesta → nana que se para de golpe
+    D = 42.4; P = Pista(D + 1.5); B = 60 / 129
+    def piano(m, d=1.6, g=0.16):
+        n = int(d * SR); f = nota(m); return g * lp(sum(sine(f * k * (1 + 0.0004 * k * k), n) * a * env(n, 0.003, d * 0.45 / (0.6 + 0.4 * k), 0, 0.08) for k, a in ((1, 1), (2, 0.45), (3, 0.22), (4, 0.12))), 2600)
+    contra = lambda m, d=0.35, g=0.42: (lambda n: g * lp((0.7 * saw(nota(m), n) + sine(nota(m), n)) * env(n, 0.004, d * 0.6, 0.15, 0.04), 520))(int(d * SR))
+    piz = lambda m, g=0.13, d=0.3: (lambda n: g * lp((0.7 * saw(nota(m), n) + 0.6 * sine(nota(m), n)) * env(n, 0.002, 0.09), 2600))(int(d * SR))
+    metal = lambda ms, d=0.2, g=0.08: (lambda n: g * lp(sum(saw(nota(m), n) + saw(nota(m) * 1.006, n) for m in ms) * env(n, 0.008, d * 0.7, 0.2, 0.05), 3200))(int(d * SR))
+    guit = lambda m, g=0.12, d=0.5: (lambda n: g * lp((saw(nota(m), n) * 0.6 + sq(nota(m), n) * 0.25) * env(n, 0.002, 0.14), 3400))(int(d * SR))
+    caja_ = lambda g=0.3: (lambda n: g * hp(lp(rng.standard_normal(n), 6500), 900) * env(n, 0.001, 0.05))(int(0.14 * SR))
+    palma = lambda g=0.35: (lambda n: g * hp(lp(rng.standard_normal(n), 5200), 1300) * env(n, 0.001, 0.025))(int(0.09 * SR))
+    # 0-7.8 s: susto, discusión y la niña que ya lo había dicho
+    P.pon(0.0, metal([57, 60, 63, 66], 0.5, 0.05)); P.pon(0.0, kick(0.7))
+    for i in range(int(2.0 / 0.125)): P.pon(0.1 + i * 0.125, piz(57 + i % 2 + (i // 4), 0.05 + 0.002 * i)); (i % 4 == 0) and P.pon(0.1 + i * 0.125, contra(45, 0.2, 0.3))
+    for i, m in enumerate([69, 68, 69, 72, 71, 68, 64, 63, 64, 68, 71, 74, 72, 71, 69, 68, 69, 64]): P.pon(2.1 + i * 0.125, piz(m + 5 * (i > 8), 0.1)); (i % 3 == 0) and P.pon(2.1 + i * 0.125, contra(45 + 5 * (i > 8), 0.2, 0.36)); P.pon(2.1 + i * 0.125, tic(2200, 0.06))
+    for t, m in ((4.45, 57), (4.95, 52), (5.45, 56), (5.95, 52), (6.45, 57)): P.pon(t, contra(m - 12, 0.3, 0.36)); P.pon(t, piz(m + 12, 0.09)); P.pon(t + 0.25, tic(1900, 0.1))
+    for i in range(10): t = 6.62 + i * 0.116; P.pon(t, piz([69, 71, 72, 74, 76, 77, 79, 81, 83, 84][i], 0.12)); P.pon(t, caja_(0.12 + 0.012 * i)); (i % 2 == 0) and P.pon(t, kick(0.8))
+    # 7.8-12.6 s: la película que se monta ella (violín y piano)
+    for t, m, d in ((7.85, 76, 0.8), (8.6, 74, 0.5), (9.05, 72, 0.75), (9.75, 71, 0.6), (10.3, 77, 1.0), (11.25, 76, 0.45), (11.65, 72, 0.4), (12.0, 71, 0.6)): P.pon(t, cuerdas(m, d + 0.12, 0.06, 2600)); P.pon(t, cuerdas(m - 12, d + 0.12, 0.03, 1600))
+    for t, b, ac in ((7.85, 45, [57, 60, 64]), (9.05, 41, [57, 60, 65]), (10.3, 38, [57, 62, 65]), (11.45, 40, [56, 59, 64])): P.pon(t, piano(b, 1.5, 0.13)); [P.pon(t + 0.28 * (k + 1), piano(x, 1.0, 0.055)) for k, x in enumerate(ac)]
+    # rumba de Nochevieja a 129
+    R = [(48, [60, 64, 67, 72]), (43, [59, 62, 67, 71]), (45, [60, 64, 69, 72]), (41, [60, 65, 69, 72])]; TEMA = [79, 79, 0, 81, 79, 0, 76, 0, 74, 74, 0, 76, 74, 0, 71, 0, 72, 72, 0, 74, 76, 0, 79, 0, 81, 0, 79, 77, 76, 74, 72, 74]
+    def rumba(a, b, tr=0, v=1.0, lleno=True, ini=0):
+        for i in range(int(round((b - a) / (B / 2)))):
+            t = a + i * B / 2; r, ac = R[((i + ini) // 8) % 4]
+            if i % 8 in (0, 3, 6): P.pon(t, contra(r - 12 * (r > 44) + tr, 0.28, 0.42), v); P.pon(t, kick(0.75), v)
+            for k, m in enumerate(ac if i % 2 == 0 else reversed(ac)): P.pon(t + k * 0.012, guit(m + tr, 0.045 if i % 4 else 0.065, 0.3), v)
+            P.pon(t, palma(0.36 if i % 4 == 2 else 0.13), v); P.pon(t + B / 4, palma(0.1), v); m = TEMA[(i + ini) % 32]
+            if m and lleno: P.pon(t, metal([m + tr, m + tr - 12, m + tr - 5], 0.2, 0.05), v)
+            if lleno: P.pon(t, hat(i % 2 == 1), 0.45 * v)
+    P.pon(12.6, kick(1.1)); P.pon(12.6, metal([60, 64, 67, 72, 76], 0.5, 0.05)); rumba(12.65, 16.35); rumba(16.37, 22.65, 0, 0.72, False, 16)
+    [P.pon(20.3 + k * 0.05, campana(m, 1.1, 0.07)) for k, m in enumerate([76, 79, 84, 88])]; P.pon(21.75, campana(91, 0.8, 0.06)); P.pon(22.72, kick(1.0)); P.pon(22.72, metal([60, 64, 67, 72], 0.4, 0.06)); rumba(22.75, 23.85, 0, 0.85, True, 24)
+    # 23.85-25.1 s: galope del coche
+    for i in range(10): t = 23.87 + i * 0.12; P.pon(t, piz([69, 72, 76, 81, 80, 76, 71, 77, 83, 86][i], 0.12)); (i % 2 == 0) and (P.pon(t, contra(45 if i < 5 else 40, 0.18, 0.42)), P.pon(t, kick(0.85))); P.pon(t, caja_(0.2 if i % 2 else 0.08))
+    rumba(25.1, 26.45, 2, 1.0, True, 0); P.pon(26.45, kick(1.0)); rumba(26.55, 28.5, 2, 0.26, True, 8)
+    # 28.65 s: silencio · 30.3 s: violín tierno · 32.05 s: silencio
+    for t, m, d in ((30.35, 72, 0.55), (30.85, 76, 0.6), (31.4, 74, 0.7)): P.pon(t, cuerdas(m, d + 0.1, 0.05, 2400)); P.pon(t, piano(m - 24, 1.0, 0.09))
+    P.pon(32.95, contra(33, 0.5, 0.4))
+    # 33.2-35 s: pizzicato pícaro · redoble y papel que corre · 37.25 s: campanadas y fiesta
+    for i, m in enumerate([57, 0, 60, 61, 62, 0, 64, 0, 63, 62, 60, 0, 57, 56]): t = 33.25 + i * 0.125; m and (P.pon(t, piz(m + 12, 0.11)), P.pon(t, contra(m - 12, 0.16, 0.3))); (i % 2 == 0) and P.pon(t, tic(2400, 0.1))
+    P.pon(35.02, kick(1.1)); P.pon(35.02, metal([57, 61, 64, 69], 0.35, 0.07))
+    for i in range(34): P.pon(35.1 + i * 0.0625, caja_(0.04 + 0.0045 * i))
+    for i, m in enumerate([60, 62, 64, 65, 67, 69, 71, 72, 74]): P.pon(35.15 + i * 0.232, piz(m, 0.11)); P.pon(35.15 + i * 0.232, contra(36 + i // 2, 0.2, 0.3))
+    P.pon(37.25, kick(1.2)); P.pon(37.25, metal([60, 64, 67, 72, 79], 0.7, 0.055)); rumba(37.27, 38.9, 3, 1.05, True, 16); [P.pon(37.3 + k * 0.4, campana(75, 1.4, 0.09)) for k in range(4)]
+    # 38.9 s: nana de vuelta a casa que se frena al echar cuentas
+    for k, (b, ac, m) in enumerate(((48, [64, 67], 79), (43, [62, 67], 76), (41, [65, 69], 77), (43, [62, 65], 74))): t = 39.0 + k * 0.6; P.pon(t, piano(b, 1.0, 0.12)); P.pon(t, campana(m, 0.9, 0.05)); P.pon(t + 0.3, campana(m - 3 - k % 2, 0.7, 0.03)); [P.pon(t + 0.2 * (j + 1), piano(x, 0.8, 0.05)) for j, x in enumerate(ac)]
+    P.pon(41.42, piano(48, 0.8, 0.1)); P.pon(41.62, piano(47, 0.8, 0.1)); P.pon(41.82, piano(46, 0.6, 0.1)); P.pon(41.7, riser(0.68, 0.3)); P.pon(41.95, cuerdas(81, 0.42, 0.05, 3500)); P.pon(41.95, cuerdas(80, 0.42, 0.05, 3500))
+    return P.x[:int(D * SR)]
 def guarda(x, dst):
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.9; d = int(0.011 * SR); L = x; R = np.concatenate([np.zeros(d), x[:-d]]) * 0.92 + x * 0.08
     pcm = (np.stack([L, R], 1) * 32767).astype(np.int16); tmp = dst + '.wav'
@@ -816,4 +863,4 @@ if __name__ == '__main__':
     tema, dst = sys.argv[1], sys.argv[2]
     if tema == 'thriller': guarda(thriller(), dst)
     else:
-        import json; q = json.loads(sys.argv[3]); guarda({'uva': uva, 'salva1': salva1, 'paloma': paloma, 'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas, 'raros': raros, 'loteria': loteria, 'papanoel': papanoel, 'salud': salud}.get(tema, intenso)(q), dst)
+        import json; q = json.loads(sys.argv[3]); guarda({'abuelo': abuelo, 'uva': uva, 'salva1': salva1, 'paloma': paloma, 'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas, 'raros': raros, 'loteria': loteria, 'papanoel': papanoel, 'salud': salud}.get(tema, intenso)(q), dst)
