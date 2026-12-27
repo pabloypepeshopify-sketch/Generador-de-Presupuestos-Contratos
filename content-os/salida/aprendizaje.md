@@ -217,3 +217,8 @@ nombrarlo ya en el guion («¿qué va a escribir la gente aquí?»). Formas de c
 
 Límites: que sea inofensivo, que nadie sufra de verdad y que no deje mal la tarjeta ni al bar. Si puede imitarse y hacer
 daño (como dar uvas a un perro), se aclara en el comentario fijado, que además da más conversación.
+
+- **«Nos hemos dejado al abuelo»** (hecho el 27 dic. 2026, Nochevieja; `videos/abuelo.mp4`, 42 s): comedia con historia cerrada. Arranca con el frenazo y los gritos (regla del primer segundo).
+  Detalles para comentar: el padre acaba olvidado en el bar (se le ve de fiesta en la foto de los catorce y ya no está en el coche) y la cuenta «PAGA MI HIJA».
+  La tarjeta lo dice con voz: «a mi edad no se espera a nadie: toco aquí, pido y me lo traen». Resultado: pendiente.
+- **En YouTube comentaron dos personas en el de las 100 sillas**: el usuario quiere segunda parte («solo han venido dos»). Faltan los nombres. Siguiente guion listo: `guion-la-tele.md`.
