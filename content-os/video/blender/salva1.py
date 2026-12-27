@@ -81,6 +81,9 @@ def quita(r, x, y, d=.95):
             for q in hijos(o) + hijos(r['sillas'][2 * i]) + hijos(r['sillas'][2 * i + 1]): q.hide_render = True
 def base(modo, x=0, y=-.6, luz=(0, -.3, 1.1), esc=1.0, mesa_=True, despeja=True):
     r = bar(tex=T); quita(r, x, y); despeja and (quita(r, -1.05, -2.1, .3), quita(r, 1.05, -2.1, .3), quita(r, -2.35, -1.7, .3), quita(r, 2.4, -1.6, .3)); luces(modo, luz, esc); r['near'] = hijos(mesa(x, y)) if mesa_ else []
+    for i, (a, b, o) in enumerate(r['mesas']):   # las sillas pegadas al protagonista le atravesaban la espalda
+        if despeja and abs(abs(a) - .95) < .01 and abs(b - .1) < .01:
+            for q in hijos(r['sillas'][2 * i + (1 if a < 0 else 0)]): q.hide_render = True
     for l in r['lamp']: l.data.energy = 16 if modo == 'alegre' else 7
     letrero('barcarmen', (-1.1, 3.2, 2.72), 1.5, .386); return r
 def escucha(m, t, **k): d = dict(parp=parpadeo(t, .15, fase=hash(m.n) % 5), boca=(0, .07, .3)); d.update(k); m.pose(**d)
