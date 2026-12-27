@@ -194,6 +194,12 @@ forma parte de la escena (escalator lo dice y tiene 4,2 M). Propuesta: probarlo 
   - Pide el comentario en lugar de provocarlo, y no llevaba ningún «¡nooo!».
   - La premisa (viejo, bar vacío, el nieto lo salva) ya estaba usada en «Paco».
   - Las 4 h extra de imagen en Blender no lo salvaron: primero guion, luego acabado.
+  - **Dato de YouTube (captura, unas 6 h después de subirlo):** 661 visitas, 1,2 mil menos de lo habitual, y YouTube avisa de que
+    «más espectadores deslizaron» que de costumbre. La retención aún no está. Es decir, falló el **primer segundo**: abre con un
+    señor quieto, triste y en penumbra, con una frase lenta («En siete noches…»). El final o pedir el comentario pesan menos:
+    mucha gente no llegó hasta ahí.
+  - **Regla del primer segundo:** la imagen arranca con la acción ya empezada (alguien corre, grita, algo cae), luz viva, varias
+    personas en plano y la primera palabra es el problema. Nada de caras quietas ni pausas antes del segundo 3.
   → Hasta nuevo aviso: problema + reloj en la primera frase, humor antes que pena, historia cerrada en un vídeo, giro final,
     un detalle «¡nooo!», y nada de «capítulo 1» ni de pedir comentarios.
 
