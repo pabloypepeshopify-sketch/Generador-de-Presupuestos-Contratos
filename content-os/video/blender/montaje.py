@@ -21,9 +21,11 @@ FRIO = {'s01', 's02', 's03', 's04', 's05', 's15', 's16', 's17', 's29', 's23', 's
 SEMB = {'s10': .8, 's12': .5, 's13': .55, 's14': .35, 's08': .6, 's26': .3}
 @lru_cache(2)
 def info(n): return json.load(open(CAP + n + '/pos.json'))
+def borde_limpio(b):   # pocas muestras dejan grano en el contorno: se alisa solo ahí
+    al = b[..., 3]; e = cv2.GaussianBlur((((al > .02) & (al < .98)) * 1).astype(np.float32), (0, 0), 1.6); e = np.clip(e * 3, 0, 1)[..., None]; return b * (1 - e) + cv2.GaussianBlur(b, (0, 0), 1.5) * e
 def lee(f):
     a = cv2.imread(f, cv2.IMREAD_UNCHANGED)
-    if a.shape[2] == 4: b = a.astype(np.float32) / 255; b[..., :3] *= b[..., 3:]; return b
+    if a.shape[2] == 4: b = a.astype(np.float32) / 255; b[..., :3] *= b[..., 3:]; return borde_limpio(b)
     return a.astype(np.float32) / 255
 @lru_cache(4)
 def fija(n, c): f = CAP + f'{n}/{c}.png'; return lee(f) if os.path.exists(f) else None
@@ -120,7 +122,7 @@ def palabra(txt, est, q):
     if est == 2: d.rounded_rectangle((m - 22, 34, i.width - m + 22, 156), 22, fill=(0, 0, 0, 170)); i = i.filter(ImageFilter.GaussianBlur(9)); g = np.zeros((190, i.width, 4), np.uint8); u = np.linspace(0, 1, i.width)[None, :, None]; g[..., :3] = np.array([225, 29, 46]) * (1 - u) + np.array([255, 122, 26]) * u; g[..., 3] = 255; mk = Image.new('L', i.size, 0); ImageDraw.Draw(mk).rounded_rectangle((m - 22, 32, i.width - m + 22, 152), 22, fill=255); i.paste(Image.fromarray(g), (0, 0), mk); d = ImageDraw.Draw(i)
     else: d.text((c[0], c[1] + 6), txt, font=f, fill=(0, 0, 0, 190), anchor='mm', stroke_width=9, stroke_fill=(0, 0, 0, 190)); i = i.filter(ImageFilter.GaussianBlur(8)); d = ImageDraw.Draw(i)
     d.text(c, txt, font=f, fill='#ffffff' if est == 2 else COL[q] if est == 1 else '#b9b9b9', anchor='mm', stroke_width=7, stroke_fill='#111111'); return a_np(i), w_
-SUB = {'s04': (W / 2, 1600, 900), 's20': (680, 1440, 510), 's17': (W / 2, 1500, 900), 's25': (W / 2, 1510, 900), 's30': (W / 2, 1535, 900)}   # tomas donde taparían la tarjeta
+SUB = {'s02': (W / 2, 1590, 900), 's04': (W / 2, 1600, 900), 's20': (680, 1440, 510), 's17': (W / 2, 1500, 900), 's25': (W / 2, 1510, 900), 's30': (W / 2, 1535, 900)}   # tomas donde taparían la tarjeta
 def subtitulos(im, t):
     for k, g in enumerate(GR):
         fin = min(GR[k + 1][0]['t'] - .05 if k + 1 < len(GR) else 99, g[-1]['fin'] + .3)
