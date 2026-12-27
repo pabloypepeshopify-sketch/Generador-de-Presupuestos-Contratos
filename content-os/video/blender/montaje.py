@@ -127,7 +127,7 @@ def subtitulos(im, t):
     for k, g in enumerate(GR):
         fin = min(GR[k + 1][0]['t'] - .05 if k + 1 < len(GR) else 99, g[-1]['fin'] + .3)
         if g[0]['t'] - .05 <= t < fin:
-            tx = [re.sub(r'[,.…:]$', '', p['p']) for p in g]; ws = [palabra(x, 1, p['q'])[1] for x, p in zip(tx, g)]; es = 24; kl = [limpia(x) in CLAVES and (len(limpia(x)) > 1 or p['t'] > 56.4) for x, p in zip(tx, g)]; ex = [18 if k_ else 0 for k_ in kl]; tot = sum(ws) + es * (len(g) - 1) + 2 * sum(ex); cx, cy, mx = SUB.get(toma(t)[0], (W / 2, 1440, 960)); s = min(1, mx / tot); x = cx - tot * s / 2
+            tx = [re.sub(r'[,.…:]$', '', p['p']) for p in g]; ws = [palabra(x, 1, p['q'])[1] for x, p in zip(tx, g)]; es = 24; kl = [limpia(x) in CLAVES and (len(limpia(x)) > 1 or p['t'] > 56.4) and (limpia(x) != 'yo' or p['t'] > 58) for x, p in zip(tx, g)]; ex = [18 if k_ else 0 for k_ in kl]; tot = sum(ws) + es * (len(g) - 1) + 2 * sum(ex); cx, cy, mx = SUB.get(toma(t)[0], (W / 2, 1440, 960)); s = min(1, mx / tot); x = cx - tot * s / 2
             for p, y, w_, e, k_ in zip(g, tx, ws, ex, kl):
                 dic = t >= p['t'] - .03; a, _ = palabra(y, (2 if k_ else 1) if dic else 0, p['q']); u = (t - p['t'] + .03) / .16; im = pega(im, a, x + (w_ / 2 + e) * s, cy, s * ((.8 + .2 * bote(u)) if dic else .92)); x += (w_ + es + 2 * e) * s
             return im
