@@ -179,3 +179,11 @@ Están en [`reglas.json`](reglas.json) con su evidencia, y las usa `python -m co
 
 **Choque con `marca.md`:** la marca dice «ni precio en el vídeo», pero en los POV de venta el precio dicho en voz
 forma parte de la escena (escalator lo dice y tiene 4,2 M). Propuesta: probarlo en los POV y no en los explicativos.
+
+## Resultados propios (lo que cuenta el usuario)
+
+- **«Falta una uva»** (dic. 2026): nuevo récord en TikTok; según el usuario ha superado «por 2» a su vídeo más visto hasta
+  entonces. En Instagram, normal; en YouTube, bien (rompió una racha de tres flojos). Qué tenía: historia larga con varios
+  personajes, un misterio desde el primer segundo, giro al final y tema de la fecha (Nochevieja).
+  → Priorizar historias así: misterio o cuenta atrás, varios personajes, giro final y época del año.
+- **«Salva el bar» 1** (hecho el 27 dic. 2026): misma receta más participación (comentar «YO» y votar A/B). Falta el resultado.
