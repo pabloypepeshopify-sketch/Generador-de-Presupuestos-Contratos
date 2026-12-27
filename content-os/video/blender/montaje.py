@@ -141,7 +141,7 @@ def contador(im, t):
     if t < 7.55 or t >= 58.95 or 36.45 <= t < 40.4 or 10.7 <= t < 14.4: return im
     j = max(i for i, (a, _) in enumerate(SILLAS) if a <= t); t0, k = SILLAS[j]; baja = j and k < SILLAS[j - 1][1]; u = (t - t0) / .3; e = 1 + (.28 * math.exp(-u * 2.2) * math.cos(u * 5) if t - t0 < 1 else 0); e *= bote((t - 7.55) / .3)
     c = (178, 22, 30, 245) if (baja and t - t0 < .5) or 31.1 < t < 33.4 else (20, 120, 58, 245) if j and not baja and t - t0 < .5 else (17, 20, 30, 240); sx = 7 * math.sin(t * 60) if baja and t - t0 < .35 else 0
-    im = pega(im, pildora('SILLAS LLENAS', 30, (255, 255, 255, 240), (17, 20, 30, 255), 14, 20, 8), W / 2 + sx, 158, min(1, e)); return pega(im, pildora(f'{k} / 20', 88, c, (255, 255, 255, 255), 26, 40, 14), W / 2 + sx, 240, e)
+    im = pega(im, pildora('SILLAS LLENAS', 30, (255, 255, 255, 240), (17, 20, 30, 255), 14, 20, 8), W / 2 + sx, 158, min(1, e)); return pega(im, pildora(f'{k} / 100', 88, c, (255, 255, 255, 255), 26, 40, 14), W / 2 + sx, 240, e)
 AMIGOS = ['TÚ', 'TU AMIGA', 'TU ABUELA', 'TU PRIMO', 'TU CUÑADO', 'TU JEFE', 'TU EX']
 def etiqueta(im, txt, x, y, u, gr=((225, 29, 46), (255, 122, 26)), tam=50): a = pildora(txt, tam, (255, 255, 255, 255), (255, 255, 255, 255), 24, 28, 14, 1, None, gr); m = a.shape[1] / 2 - 30; return pega(im, a, min(W - m, max(m, x)), max(365, y), bote(u), 1, .03 * math.sin(u * 3))
 def titulo(im, t):
@@ -151,6 +151,8 @@ def titulo(im, t):
     else: return im
     im = pega(im, pildora('7 NOCHES', 128, (225, 29, 46, 255), (255, 255, 255, 255), 30, 44, 20), W / 2, 215, s * p); return pega(im, pildora('PARA SALVAR ESTE BAR', 64, (255, 216, 50, 255), (17, 17, 17, 255), 22, 30, 18), W / 2, 345, s, 1, -.02)
 def rotulos(im, n, a, b, v, q, X, t):
+    if n == 's03':   # lo que antes decía la voz («veinte sillas») ahora se lee
+        sal = 1 - ease((t - 8.62) / .16); im = pega(im, pildora('HOY HE PUESTO', 70, (255, 255, 255, 255), (17, 17, 17, 255), 22, 32, 16), W / 2, 1330, bote((t - 7.5) / .28) * sal, 1, -.02); im = pega(im, pildora('100 SILLAS', 150, (255, 216, 50, 255), (17, 17, 17, 255), 32, 46, 22), W / 2, 1475, bote((t - 7.95) / .24) * sal, 1, .015)
     if n == 's06' and v > .75: x, y = X(q['cab'][0]); im = etiqueta(im, '¿TU NOMBRE?', x, y - 62, (v - .75) / .28, tam=62)
     if n == 's08':
         cj = []   # del más cercano (cabeza más baja en pantalla = más lejos aquí) al más lejano, sin pisarse
@@ -169,7 +171,7 @@ def rotulos(im, n, a, b, v, q, X, t):
     if n == 's27': im = pega(im, pildora('B', 170, (26, 98, 224, 255), (255, 255, 255, 255), 100, 58, 26), 165, 520, bote((v - .1) / .3)); im = pega(im, pildora('ESPERANDO DESDE 2019', 58, (255, 255, 255, 250), (17, 17, 17, 255), 20, 28, 14), W / 2, 1610, bote((v - 1.5) / .3), 1, .015)
     if n == 's28':
         A = 1 + .25 * max(0, 1 - abs(v - 1.45) / .3); B_ = 1 + .25 * max(0, 1 - abs(v - 2.0) / .3); im = pega(im, pildora('A', 170, (225, 29, 46, 255), (255, 255, 255, 255), 100, 58, 26), 190, 545, A * bote(v / .3)); im = pega(im, pildora('B', 170, (26, 98, 224, 255), (255, 255, 255, 255), 100, 58, 26), W - 190, 545, B_ * bote((v - .12) / .3)); im = pega(im, pildora('14 NIETOS', 44, (255, 255, 255, 250), (17, 17, 17, 255), 16, 22, 10), 190, 672, bote((v - .3) / .3)); im = pega(im, pildora('DESDE 2019', 44, (255, 255, 255, 250), (17, 17, 17, 255), 16, 22, 10), W - 190, 672, bote((v - .4) / .3)); im = pega(im, pildora('¿A QUIÉN SE LA PONEMOS?', 58, (255, 216, 50, 255), (17, 17, 17, 255), 20, 28, 14), W / 2, 1610, bote((v - .3) / .3))
-    if n == 's29': im = pega(im, pildora('FALTAN 14 SILLAS', 70, (17, 20, 30, 240), (255, 255, 255, 255), 24, 34, 18), W / 2, 240, bote((v - .5) / .3))
+    if n == 's29': im = pega(im, pildora('FALTAN 94 SILLAS', 70, (17, 20, 30, 240), (255, 255, 255, 255), 24, 34, 18), W / 2, 240, bote((v - .5) / .3))
     if n == 's30' and v < 3: im = pega(im, pildora('COMENTA «YO»', 96, (225, 29, 46, 255), (255, 255, 255, 255), 28, 42, 22, 1, None, ((225, 29, 46), (255, 122, 26))), W / 2, 240, bote((v - .05) / .3) * (1 + .03 * math.sin(v * 9)))
     return im
 def cuadro(t):
@@ -177,17 +179,17 @@ def cuadro(t):
     if v < .07 and n in ('s07', 's13', 's20', 's21'): im = im + (1 - im) * .35 * (1 - v / .07)
     return (np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)
 
-EF = [('grillo', 7.7, .5), ('grillo', 9.0, .2), ('rueda', 11.0, .25), ('clink', 11.75, .25), ('latido', 12.9, .3), ('ding', 14.42, .6), ('ding', 14.62, .4), ('puerta', 14.4, .3), ('pop', 15.2, .45), ('moneda', 16.98, .3), ('boing', 17.05, .16), ('moneda', 19.2, .25), ('moneda', 19.38, .25), ('moneda', 19.55, .25), ('moneda', 19.7, .25), ('moneda', 19.84, .25), ('moneda', 19.97, .25), ('cofre', 20.1, .35), ('murmullo3', 19.0, .5), ('murmullo2', 21.8, .4),
+EF = [('grillo', 8.2, .35), ('pop', 7.5, .45), ('sello', 7.98, .4), ('grillo', 9.8, .3), ('rueda', 11.0, .25), ('clink', 11.75, .25), ('latido', 12.9, .3), ('ding', 14.42, .6), ('ding', 14.62, .4), ('puerta', 14.4, .3), ('pop', 15.2, .45), ('moneda', 16.98, .3), ('boing', 17.05, .16), ('moneda', 19.2, .25), ('moneda', 19.38, .25), ('moneda', 19.55, .25), ('moneda', 19.7, .25), ('moneda', 19.84, .25), ('moneda', 19.97, .25), ('cofre', 20.1, .35), ('murmullo3', 19.0, .5), ('murmullo2', 21.8, .4),
  ('sello', 22.32, .35), ('sello', 22.75, .3), ('sello', 24.28, .35), ('zas', 22.18, .4), ('zas', 23.03, .4), ('zas', 24.18, .4), ('clink', 25.3, .14), ('copa1', 25.9, .22), ('clink', 26.4, .25), ('copa2', 26.9, .22), ('boing', 27.6, .28), ('boing', 28.3, .24), ('rayado', 28.88, .45), ('miss', 29.72, .16), ('miss', 31.12, .22), ('miss', 31.3, .22), ('miss', 31.48, .2), ('puerta', 31.1, .22), ('latido', 32.3, .4), ('pop', 33.55, .5), ('sello', 34.95, .12),
  ('zas', 36.5, .35), ('tap', 37.15, .8), ('ding', 37.2, .55), ('tap', 38.72, .7), ('tap', 39.25, .4), ('tap', 39.88, .8), ('caja', 39.95, .4), ('ding', 40.45, .5), ('xp', 41.0, .35), ('zas', 41.93, .35), ('boing', 42.02, .3), ('clink', 44.66, .14), ('moneda', 44.74, .12), ('sello', 45.75, .2), ('riser', 49.4, .3), ('sello', 50.42, .4), ('pop', 51.42, .4), ('pop', 51.64, .4), ('pop', 51.86, .4), ('pop', 52.08, .4), ('sello', 53.28, .2), ('grillo', 55.7, .3), ('zas', 56.45, .4), ('tick', 57.6, .7), ('tick', 58.2, .7), ('redoble', 58.1, .2), ('hit', 58.97, .35), ('sello', 59.36, .16), ('pop', 61.0, .5), ('latido', 63.6, .35)]
 def sonido(ent, sal, fondo=False):   # fondo=True: solo música y efectos, para medir si tapan la voz
     D = AQ + '/../'; ef = [e for e in EF if os.path.exists(D + f'.sfx/{e[0]}.wav')]; ins = ['-i', D + f'voces/salva1{"_corto" if CORTO else ""}.mp3', '-i', D + f'musica/salva1_{"corto" if CORTO else "bar"}.mp3']; f = [f'[1:a]aformat=sample_rates=44100:channel_layouts=stereo,apad=whole_dur={FIN},asplit=2[voz0][sc]', f'[voz0]acompressor=threshold=0.07:ratio=2.5:attack=6:release=120:makeup=1.5,volume={0 if fondo else 1}[voz]', f'[2:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.42,afade=t=in:d=0.3,afade=t=out:st={FIN-.35}:d=0.35[m0]', '[m0][sc]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=350[mus]']; et = '[voz][mus]'
     for i, (n, t, g) in enumerate(ef): ins += ['-i', D + f'.sfx/{n}.wav']; f.append(f'[{i+3}:a]volume={g},adelay={int(t*1000)}:all=1[e{i}]'); et += f'[e{i}]'
     f.append(f'{et}amix=inputs={len(ef)+2}:normalize=0:duration=first,apad,atrim=0:{FIN}{"" if fondo else ",loudnorm=I=-14:TP=-1.5:LRA=11"},aresample=44100[a]'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ent, *ins, '-filter_complex', ';'.join(f), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', str(FIN), sal], check=True)
-def corto(ent, sal, solo_audio=False):   # ent = vídeo mudo largo; se rehace solo la toma de la silla y se empalma todo
-    D = AQ + '/../'; tm = S + 'silla.mp4'; solo_audio or tramo(F1, 1829, tm); fin = (1935 - (F1 - F0)) / FPS; fl = f'[0:v]trim=end_frame={F0},setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[0:v]trim=start_frame=1829,setpts=PTS-STARTPTS[c];[a][b][c]concat=n=3:v=1[v]'
-    x = ['-map', '[v]', '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-b:v', '5800k', '-maxrate', '9000k', '-bufsize', '14000k', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-passlogfile', S + 'corto']
-    for n, o in () if solo_audio else (('1', ['-f', 'null', '-']), ('2', [S + 'corto_mudo.mp4'])): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ent, '-i', tm, '-filter_complex', fl, *x, '-pass', n, *o], check=True)
+def corto(ent, sal, solo_audio=False):   # ent = vídeo mudo sin los fotogramas F0-F1 (lo hace el modo video)
+    D = AQ + '/../';  fin = (1935 - (F1 - F0)) / FPS
+    x = ['-map', '0:v', '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-b:v', '5800k', '-maxrate', '9000k', '-bufsize', '14000k', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-passlogfile', S + 'corto']
+    for n, o in () if solo_audio else (('1', ['-f', 'null', '-']), ('2', [S + 'corto_mudo.mp4'])): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ent, *x, '-pass', n, *o], check=True)
     for e, o, c0, c1 in (('voces/salva1.mp3', 'voces/salva1_corto.mp3', 47.2, 59.04), ('musica/salva1_bar.mp3', 'musica/salva1_corto.mp3', X0, 58.94)):   # hueco de silencio con la silla sola
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', D + e, '-filter_complex', f'[0:a]aresample=44100,aformat=channel_layouts=stereo,asplit=2[p][q];[p]atrim=0:{c0},afade=t=out:st={c0-.12}:d=0.12,apad=whole_dur={X0+(c1-X1):.4f}[a];[q]atrim={c1},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,volume={.55 if "musica" in e else 1}[b];[a][b]concat=n=2:v=0:a=1[o]', '-map', '[o]', '-b:a', '192k', D + o], check=True)
     global FIN, EF; FIN = fin; EF = [(n, t if t < X0 else t - (X1 - X0), g) for n, t, g in [('hit', X1 + .02, .3) if e[0] == 'hit' and 58 < e[1] < 59.5 else e for e in EF] if t < X0 or t >= X1]; sonido(S + 'corto_mudo.mp4', sal)
@@ -204,5 +206,5 @@ if __name__ == '__main__':
     elif m == 'tramo': tramo(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4])
     elif m == 'sonido': sonido(sys.argv[2], sys.argv[3], len(sys.argv) > 4)
     else:
-        N = int(round(FIN * FPS)); K = 12; c = [N * i // K for i in range(K + 1)]; fs = [S + f'tr{i:02d}.mp4' for i in range(K)]
-        subprocess.run(['xargs', '-P', '4', '-L1', sys.executable, os.path.abspath(__file__), 'tramo'], input='\n'.join(f'{c[i]} {c[i+1]} {fs[i]}' for i in range(K)), text=True, check=True); open(S + 'l.txt', 'w').write(''.join(f"file '{f}'\n" for f in fs)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', S + 'l.txt', '-c', 'copy', S + 'mudo.mp4'], check=True); sonido(S + 'mudo.mp4', sys.argv[2])
+        N = int(round(64.5 * FPS)); tr = [(0, F0), (F1, N)] if CORTO else [(0, N)]; c = [(x, min(x + 134, y)) for p, y in tr for x in range(p, y, 134)]; fs = [S + f'tr{i:02d}.mp4' for i in range(len(c))]
+        subprocess.run(['xargs', '-P', '4', '-L1', sys.executable, os.path.abspath(__file__), 'tramo'], input='\n'.join(f'{x} {y} {f}' for (x, y), f in zip(c, fs)), text=True, check=True); open(S + 'l.txt', 'w').write(''.join(f"file '{f}'\n" for f in fs)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', S + 'l.txt', '-c', 'copy', S + 'mudo.mp4'], check=True); (corto if CORTO else sonido)(S + 'mudo.mp4', sys.argv[2])
