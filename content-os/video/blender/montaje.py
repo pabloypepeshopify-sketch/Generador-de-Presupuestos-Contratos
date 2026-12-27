@@ -8,6 +8,9 @@ AQ = os.path.dirname(os.path.abspath(__file__)); S = os.environ.get('SALVA', '/t
 W, H, FPS, FIN = 1080, 1920, 30, 64.5; cv2.setNumThreads(1)
 src = open(AQ + '/salva1.py').read(); TOMAS = [(m[0], float(m[1]), float(m[2])) for m in re.findall(r"(s\d\d)=\(([\d.]+), ([\d.]+), s", src[src.index('TOMAS = '):])]
 VOZ = json.load(open(AQ + '/../voces/salva1.json'))
+# versión corta (CORTO=1): sin la votación A/B. Se quitan los fotogramas 1418-1755 y la silla vacía aparece medio segundo antes
+CORTO = os.environ.get('CORTO'); F0, F1 = 1418, 1756; X0, X1 = F0 / FPS, F1 / FPS
+if CORTO: TOMAS = [(n, X1 if n == 's29' else a, X1 if n == 's28' else b) for n, a, b in TOMAS]; VOZ = [p for p in VOZ if not 47.2 < p['t'] < 59]
 ease = lambda u: (lambda x: x * x * (3 - 2 * x))(min(1, max(0, u))); lerp = lambda a, b, u: a + (b - a) * u
 sale = lambda u: 1 - (1 - min(1, max(0, u))) ** 3
 def bote(u): u = min(1, max(0, u)); return 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2   # entra pasándose un poco
@@ -51,7 +54,7 @@ def color(im, n, t):
     if n == 's03': im *= 1 - .22 * max(0, math.sin(t * 23) * math.sin(t * 7.3)) * (8.6 < t < 9.6)
     i, j = int(t * 997) % 64, int(t * 613) % 64; return np.clip(im * VIN + RUIDO[i:i + H, j:j + W], 0, 1)
 def escena(t):
-    n, a, b = toma(t); I = info(n); z, dx, dy = camara(n, a, b, t); v = t - a; l = fija(n, 'lejos'); q = I['cuadros'][min(len(I['cuadros']) - 1, int(v * I['fps']))]; c = fija(n, 'cerca'); ez = W / 1242; lw = l.shape[1]; an = I['W'] / 1242; el = W * an / lw; zl = 1 + (z - 1) * .55 + .012; xl = -(an - 1) * W / 2
+    n, a, b = toma(t); I = info(n); z, dx, dy = camara(n, a, b, t); v = t - a; l = fija(n, 'lejos'); iq = int((t - I['t0']) * I['fps'] + 1e-6); q = I['cuadros'][min(len(I['cuadros']) - 1, max(0, iq))]; q = dict(q, f=None) if t < I['t0'] - 1e-6 else q; c = fija(n, 'cerca'); ez = W / 1242; lw = l.shape[1]; an = I['W'] / 1242; el = W * an / lw; zl = 1 + (z - 1) * .55 + .012; xl = -(an - 1) * W / 2
     if n == 's13': xl += (an - 1) * W / 2 * 1.0 * (1 - 2 * min(1, v / (b - a))) * .96
     im = mover(l, xl, 0, el, zl, dx * .45, dy * .45, 0, cv2.BORDER_REPLICATE); X = lambda p: ((p[0] / I['W'] * W * an - (an - 1) * W / 2 - W / 2) * z + W / 2 + dx, (p[1] / I['H'] * H - H / 2) * z + H / 2 + dy)
     if n in VAPOR: im = vapor(im, n, t, z, dx, dy) if n != 's04' else im
@@ -178,9 +181,16 @@ EF = [('grillo', 7.7, .5), ('grillo', 9.0, .2), ('rueda', 11.0, .25), ('clink', 
  ('sello', 22.32, .35), ('sello', 22.75, .3), ('sello', 24.28, .35), ('zas', 22.18, .4), ('zas', 23.03, .4), ('zas', 24.18, .4), ('clink', 25.3, .14), ('copa1', 25.9, .22), ('clink', 26.4, .25), ('copa2', 26.9, .22), ('boing', 27.6, .28), ('boing', 28.3, .24), ('rayado', 28.88, .45), ('miss', 29.72, .16), ('miss', 31.12, .22), ('miss', 31.3, .22), ('miss', 31.48, .2), ('puerta', 31.1, .22), ('latido', 32.3, .4), ('pop', 33.55, .5), ('sello', 34.95, .12),
  ('zas', 36.5, .35), ('tap', 37.15, .8), ('ding', 37.2, .55), ('tap', 38.72, .7), ('tap', 39.25, .4), ('tap', 39.88, .8), ('caja', 39.95, .4), ('ding', 40.45, .5), ('xp', 41.0, .35), ('zas', 41.93, .35), ('boing', 42.02, .3), ('clink', 44.66, .14), ('moneda', 44.74, .12), ('sello', 45.75, .2), ('riser', 49.4, .3), ('sello', 50.42, .4), ('pop', 51.42, .4), ('pop', 51.64, .4), ('pop', 51.86, .4), ('pop', 52.08, .4), ('sello', 53.28, .2), ('grillo', 55.7, .3), ('zas', 56.45, .4), ('tick', 57.6, .7), ('tick', 58.2, .7), ('redoble', 58.1, .2), ('hit', 58.97, .35), ('sello', 59.36, .16), ('pop', 61.0, .5), ('latido', 63.6, .35)]
 def sonido(ent, sal, fondo=False):   # fondo=True: solo música y efectos, para medir si tapan la voz
-    D = AQ + '/../'; ef = [e for e in EF if os.path.exists(D + f'.sfx/{e[0]}.wav')]; ins = ['-i', D + 'voces/salva1.mp3', '-i', D + 'musica/salva1_bar.mp3']; f = [f'[1:a]aformat=sample_rates=44100:channel_layouts=stereo,apad=whole_dur={FIN},asplit=2[voz0][sc]', f'[voz0]acompressor=threshold=0.07:ratio=2.5:attack=6:release=120:makeup=1.5,volume={0 if fondo else 1}[voz]', f'[2:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.42,afade=t=in:d=0.3,afade=t=out:st={FIN-.35}:d=0.35[m0]', '[m0][sc]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=350[mus]']; et = '[voz][mus]'
+    D = AQ + '/../'; ef = [e for e in EF if os.path.exists(D + f'.sfx/{e[0]}.wav')]; ins = ['-i', D + f'voces/salva1{"_corto" if CORTO else ""}.mp3', '-i', D + f'musica/salva1_{"corto" if CORTO else "bar"}.mp3']; f = [f'[1:a]aformat=sample_rates=44100:channel_layouts=stereo,apad=whole_dur={FIN},asplit=2[voz0][sc]', f'[voz0]acompressor=threshold=0.07:ratio=2.5:attack=6:release=120:makeup=1.5,volume={0 if fondo else 1}[voz]', f'[2:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.42,afade=t=in:d=0.3,afade=t=out:st={FIN-.35}:d=0.35[m0]', '[m0][sc]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=350[mus]']; et = '[voz][mus]'
     for i, (n, t, g) in enumerate(ef): ins += ['-i', D + f'.sfx/{n}.wav']; f.append(f'[{i+3}:a]volume={g},adelay={int(t*1000)}:all=1[e{i}]'); et += f'[e{i}]'
     f.append(f'{et}amix=inputs={len(ef)+2}:normalize=0:duration=first,apad,atrim=0:{FIN}{"" if fondo else ",loudnorm=I=-14:TP=-1.5:LRA=11"},aresample=44100[a]'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ent, *ins, '-filter_complex', ';'.join(f), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', str(FIN), sal], check=True)
+def corto(ent, sal, solo_audio=False):   # ent = vídeo mudo largo; se rehace solo la toma de la silla y se empalma todo
+    D = AQ + '/../'; tm = S + 'silla.mp4'; solo_audio or tramo(F1, 1829, tm); fin = (1935 - (F1 - F0)) / FPS; fl = f'[0:v]trim=end_frame={F0},setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[0:v]trim=start_frame=1829,setpts=PTS-STARTPTS[c];[a][b][c]concat=n=3:v=1[v]'
+    x = ['-map', '[v]', '-r', '30', '-c:v', 'libx264', '-preset', 'medium', '-b:v', '5800k', '-maxrate', '9000k', '-bufsize', '14000k', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-passlogfile', S + 'corto']
+    for n, o in () if solo_audio else (('1', ['-f', 'null', '-']), ('2', [S + 'corto_mudo.mp4'])): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ent, '-i', tm, '-filter_complex', fl, *x, '-pass', n, *o], check=True)
+    for e, o, c0, c1 in (('voces/salva1.mp3', 'voces/salva1_corto.mp3', 47.2, 59.04), ('musica/salva1_bar.mp3', 'musica/salva1_corto.mp3', X0, 58.94)):   # hueco de silencio con la silla sola
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', D + e, '-filter_complex', f'[0:a]aresample=44100,aformat=channel_layouts=stereo,asplit=2[p][q];[p]atrim=0:{c0},afade=t=out:st={c0-.12}:d=0.12,apad=whole_dur={X0+(c1-X1):.4f}[a];[q]atrim={c1},asetpts=PTS-STARTPTS,afade=t=in:d=0.01,volume={.55 if "musica" in e else 1}[b];[a][b]concat=n=2:v=0:a=1[o]', '-map', '[o]', '-b:a', '192k', D + o], check=True)
+    global FIN, EF; FIN = fin; EF = [(n, t if t < X0 else t - (X1 - X0), g) for n, t, g in [('hit', X1 + .02, .3) if e[0] == 'hit' and 58 < e[1] < 59.5 else e for e in EF] if t < X0 or t >= X1]; sonido(S + 'corto_mudo.mp4', sal)
 def tramo(a, b, f):
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-threads', '1', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', f], stdin=subprocess.PIPE)
     for i in range(a, b): p.stdin.write(cuadro(i / FPS).tobytes())
@@ -190,6 +200,7 @@ if __name__ == '__main__':
     if m == 'foto':
         os.makedirs(S + 'ver', exist_ok=True)
         for t in sys.argv[2].split(','): cv2.imwrite(S + f'ver/{float(t):05.2f}.jpg', cuadro(float(t)), [1, 92])
+    elif m == 'corto': corto(sys.argv[2], sys.argv[3], len(sys.argv) > 4)
     elif m == 'tramo': tramo(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4])
     elif m == 'sonido': sonido(sys.argv[2], sys.argv[3], len(sys.argv) > 4)
     else:
