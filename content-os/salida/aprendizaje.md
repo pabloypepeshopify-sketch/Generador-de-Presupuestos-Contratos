@@ -186,4 +186,19 @@ forma parte de la escena (escalator lo dice y tiene 4,2 M). Propuesta: probarlo 
   entonces. En Instagram, normal; en YouTube, bien (rompió una racha de tres flojos). Qué tenía: historia larga con varios
   personajes, un misterio desde el primer segundo, giro al final y tema de la fecha (Nochevieja).
   → Priorizar historias así: misterio o cuenta atrás, varios personajes, giro final y época del año.
-- **«Salva el bar» 1** (hecho el 27 dic. 2026): misma receta más participación (comentar «YO» y votar A/B). Falta el resultado.
+- **«Salva el bar» 1** (hecho el 27 dic. 2026): misma receta más participación (comentar «YO»; 100 sillas, sin votación A/B).
+  Falta el resultado.
+
+### Regla fija: el «¡nooo!» que hace comentar
+
+En «Falta una uva» se la come el perro, y la gente comentó «¡noo, el perro!» (las uvas son tóxicas para los perros).
+Nadie se lo pidió: comentaron porque necesitaban avisar. **Cada vídeo nuevo debe llevar un detalle así**, y hay que
+nombrarlo ya en el guion («¿qué va a escribir la gente aquí?»). Formas de conseguirlo:
+
+- Un personaje querido (animal, abuelo, niño) hace algo que no debe y el vídeo **no lo comenta ni lo corrige**.
+- Un «error» que cualquiera sabe corregir (cocina, costumbres del bar, refranes, de qué ciudad es algo).
+- Una injusticia pequeña que pide tomar partido (quién paga, quién se cuela, quién se queda la última croqueta).
+- Un detalle escondido que da gusto ser el primero en ver.
+
+Límites: que sea inofensivo, que nadie sufra de verdad y que no deje mal la tarjeta ni al bar. Si puede imitarse y hacer
+daño (como dar uvas a un perro), se aclara en el comentario fijado, que además da más conversación.
