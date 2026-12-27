@@ -52,7 +52,7 @@ def color(im, n, t):
     i, j = int(t * 997) % 64, int(t * 613) % 64; return np.clip(im * VIN + RUIDO[i:i + H, j:j + W], 0, 1)
 def escena(t):
     n, a, b = toma(t); I = info(n); z, dx, dy = camara(n, a, b, t); v = t - a; l = fija(n, 'lejos'); q = I['cuadros'][min(len(I['cuadros']) - 1, int(v * I['fps']))]; c = fija(n, 'cerca'); ez = W / 1242; lw = l.shape[1]; an = I['W'] / 1242; el = W * an / lw; zl = 1 + (z - 1) * .55 + .012; xl = -(an - 1) * W / 2
-    if n == 's13': xl += (an - 1) * W / 2 * 1.0 * (1 - 2 * ((v * .62) % 1.0)) * .96
+    if n == 's13': xl += (an - 1) * W / 2 * 1.0 * (1 - 2 * min(1, v / (b - a))) * .96
     im = mover(l, xl, 0, el, zl, dx * .45, dy * .45, 0, cv2.BORDER_REPLICATE); X = lambda p: ((p[0] / I['W'] * W * an - (an - 1) * W / 2 - W / 2) * z + W / 2 + dx, (p[1] / I['H'] * H - H / 2) * z + H / 2 + dy)
     if n in VAPOR: im = vapor(im, n, t, z, dx, dy) if n != 's04' else im
     for x, y, x2 in q.get('pies', []):
