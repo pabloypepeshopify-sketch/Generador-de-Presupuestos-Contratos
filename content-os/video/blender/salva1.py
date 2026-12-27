@@ -281,18 +281,18 @@ def principal():
         for o in vis: o.visible_camera = not (o in A or o in N_)
         an(tm); SP = {'s06', 's08', 's13', 's15', 's22'}; oc = [(o, o.hide_render) for o in A] if n in SP else []   # los que andan llevan la sombra aparte (pos.json «pies»)
         for o, _ in oc: o.hide_render = True
-        c.samples = 6 if rapido else 26; sc.render.resolution_percentage = int(RES * (1.25 if n in ('s03', 's29', 's14') else .7)); im.color_mode = 'RGB'; sc.render.filepath = d + 'lejos.png'; bpy.ops.render.render(write_still=True); q1 = time.time()
+        c.samples = 6 if rapido else 12; c.max_bounces = 3; c.use_light_tree = False; sc.render.resolution_percentage = int(RES * (1.25 if n in ('s03', 's29', 's14') else .7)); im.color_mode = 'RGB'; sc.render.filepath = d + 'lejos.png'; bpy.ops.render.render(write_still=True); q1 = time.time()
         for o, h_ in oc: o.hide_render = h_
         if near:
             for o in vis: o.visible_camera = o in N_
-            an(tm); c.samples = 4 if rapido else 16; sc.render.resolution_percentage = RES; sc.render.film_transparent = True; im.color_mode = 'RGBA'; sc.render.filepath = d + 'cerca.png'; bpy.ops.render.render(write_still=True)
+            an(tm); c.samples = 4 if rapido else 10; sc.render.resolution_percentage = RES; sc.render.film_transparent = True; im.color_mode = 'RGBA'; sc.render.filepath = d + 'cerca.png'; bpy.ops.render.render(write_still=True)
         print(n, 'fijas', round(q1 - q0, 1), round(time.time() - q1, 1), flush=True)
     if modo == 'fijas': return
     for o in vis:
         o.visible_camera = o in A or o in N_; o.is_holdout = o in N_
         if o.name.startswith(('botella', 'etiqueta', 'tapon')): o.hide_render = True
     for m in bpy.data.materials: m.cycles.emission_sampling = 'NONE'
-    c.samples = 2 if rapido else 5; c.use_adaptive_sampling = False; c.use_light_tree = False; c.max_bounces = 3; c.diffuse_bounces = c.glossy_bounces = c.transmission_bounces = 1; c.denoising_quality = 'FAST'
+    c.samples = 2 if rapido else 4; c.use_adaptive_sampling = False; c.use_light_tree = False; c.max_bounces = 3; c.diffuse_bounces = c.glossy_bounces = c.transmission_bounces = 1; c.denoising_quality = 'FAST'
     sc.render.resolution_percentage = RES; sc.render.film_transparent = True; im.color_mode = 'RGBA'; sc.render.use_border = sc.render.use_crop_to_border = True; nf = int(math.ceil((t1 - t0) * FPS_M - 1e-6)); q1 = time.time(); ar = 0; w_, h_ = W * RES // 100, H * RES // 100
     for i in range(nf):
         t = t0 + (i + .5) / FPS_M; an(t); bpy.context.view_layer.update(); xs, ys = [], []
