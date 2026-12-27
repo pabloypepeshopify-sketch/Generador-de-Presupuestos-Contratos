@@ -27,7 +27,7 @@ def calle(t):
     for a, hh, z0, c, g in LUZ:
         zz = 1.6 + (z0 * 26 + d) % 26; s_ = 1 if a > .5 else -1; x = cx + s_ * (2.1 + 2.2 * abs(a - .5)) * 235 / zz; y = cy - (.3 + 3.6 * hh) * 235 / zz; r = 5 + 26 / zz; al = min(1, (zz - 1.6) / 1.5) * min(1, (27.6 - zz) / 6) * (.35 + .5 * g)
         if -40 < x < w + 40 and -40 < y < h + 40: ca = o.copy(); cv2.circle(ca, (int(x * 8), int(y * 8)), int(r * 8), tuple(float(v) for v in PAL[int(c * 5.99)] * .95), -1, cv2.LINE_AA, 3); o = o * (1 - al) + ca * al
-    return cv2.resize(o, (W, H), interpolation=cv2.INTER_CUBIC)
+    return cv2.resize(cv2.GaussianBlur(o, (0, 0), 1.3), (W, H), interpolation=cv2.INTER_CUBIC)
 def farolas(im, t):   # la luz de las farolas barre las caras mientras el coche se mueve
     d = avance(t); u = (d / 5.5) % 1; c = (1.35 - 1.7 * u) * W; g = np.exp(-((xx - c + (yy - H / 2) * .25) / (W * .24)) ** 2)[..., None]; return im * (.93 + g * np.float32([.18, .32, .46]))
 # ---------------------------------------------------------------- nube del pensamiento, humo y confeti
@@ -123,7 +123,7 @@ EF = [('frenazo', 0, .22), ('hit', 0, .1), ('boing', .3, .16), ('zas', 2.02, .2)
 def sonido(ent, sal, fondo=False):
     D = AQ + '/../'; ef = [e for e in EF if os.path.exists(D + f'.sfx/{e[0]}.wav')]; [print('falta', e[0]) for e in EF if e not in ef]; ins = ['-i', D + 'voces/abuelo.mp3', '-i', D + 'musica/abuelo_bar.mp3']; f = [f'[1:a]aformat=sample_rates=44100:channel_layouts=stereo,apad=whole_dur={FIN},asplit=2[voz0][sc]', f'[voz0]acompressor=threshold=0.07:ratio=2.5:attack=6:release=120:makeup=1.5,volume={0 if fondo else 1}[voz]', f'[2:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.62[m0]', '[m0][sc]sidechaincompress=threshold=0.04:ratio=3.2:attack=15:release=260[mus]']; et = '[voz][mus]'
     for i, (n, t, g) in enumerate(ef): ins += ['-i', D + f'.sfx/{n}.wav']; f.append(f'[{i+3}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={g},adelay={int(t*1000)}:all=1[e{i}]'); et += f'[e{i}]'
-    f.append(f'{et}amix=inputs={len(ef)+2}:normalize=0:duration=first,apad,atrim=0:{FIN}{"" if fondo else ",loudnorm=I=-14:TP=-1.5:LRA=11"},aresample=44100[a]'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ent, *ins, '-filter_complex', ';'.join(f), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', str(FIN), sal], check=True)
+    f.append(f'{et}amix=inputs={len(ef)+2}:normalize=0:duration=first,apad,atrim=0:{FIN}{"" if fondo else ",loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.72:level=false:attack=2:release=40"},aresample=44100[a]'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ent, *ins, '-filter_complex', ';'.join(f), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', '-t', str(FIN), sal], check=True)
 if __name__ == '__main__':
     m = sys.argv[1]
     if m == 'foto':

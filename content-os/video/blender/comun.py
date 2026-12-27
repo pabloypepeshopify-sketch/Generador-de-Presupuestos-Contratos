@@ -62,7 +62,7 @@ def principal(TOMAS):
         if m.use_nodes and 'Principled BSDF' in m.node_tree.nodes: m.node_tree.nodes['Principled BSDF'].subsurface_method = 'BURLEY'
     if modo in ('capas', 'fijas'):  # fondo desenfocado a menos resolución (no se nota); los planos con fondo nítido, enteros
         for o in vis: o.visible_camera = not (o in A or o in N_)
-        an(e.get('tm', tm)); oc = [(o, o.hide_render) for o in A] if e.get('andan') else []   # los que andan llevan la sombra aparte (pos.json «pies»)
+        an(e.get('tm', tm)); oc = [(o, o.hide_render) for o in A] if e.get('andan') or e.get('sinhuella') else []   # los que andan llevan la sombra aparte (pos.json «pies»)
         for o, _ in oc: o.hide_render = True
         c.samples = 6 if rapido else 12; c.max_bounces = 3; c.use_light_tree = False; sc.render.resolution_percentage = int(RES * (1.25 if e.get('nitido') else .7)); im.color_mode = 'RGBA' if e.get('hueco') else 'RGB'; sc.render.film_transparent = bool(e.get('hueco')); sc.render.filepath = d + 'lejos.png'; bpy.ops.render.render(write_still=True); q1 = time.time()
         for o, h_ in oc: o.hide_render = h_

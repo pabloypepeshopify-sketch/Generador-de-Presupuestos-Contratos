@@ -174,7 +174,7 @@ def s05(t0, t1):   # trompo en mitad de la calle
     calle(); cc = coche(); P = cc['P']; M, D, N = crea('madre'), crea('padre'), crea('nina'); sienta(cc, M, .37); sienta(cc, D, -.37); sienta(cc, N, 0, .98, .52); ru = [o for o in P.children if o.name.startswith('rueda')]
     def an(t):
         v = t - t0; a = K(v, (0, .15), (.12, .1), (.72, math.pi + .25), (.95, math.pi)); P.rotation_euler = (0, .07 * math.sin(a), a); P.location = (K(v, (0, .3), (.35, -.55), (.75, .2), (1.2, 0)), K(v, (0, 3.6), (.42, -.2), (.72, .3), (1.25, 6.5)), .03 * abs(math.sin(v * 25))); ext(P, M, D, N, t)
-    return dict(r=dict(near=[]), act=hijos(P) + M.todos() + D.todos() + N.todos(), an=an, fps=24, nitido=True, puntos=lambda: [o.matrix_world.translation * 1.0 - Vector((0, 0, .25)) for o in ru], cam=((1.1, -9.2, 1.9), (0, .5, 1.75), 40, (0, .5, 1), 4))
+    return dict(r=dict(near=[]), act=hijos(P) + M.todos() + D.todos() + N.todos(), an=an, sinhuella=True, fps=24, nitido=True, puntos=lambda: [o.matrix_world.translation * 1.0 - Vector((0, 0, .25)) for o in ru], cam=((1.1, -9.2, 1.9), (0, .5, 1.75), 40, (0, .5, 1), 4))
 def g06(G, t, v, e):
     M = G['madre']; M.pose(sent=1, sube=.012 * math.sin(v * 24), incl=(.03, 0, .05 * math.sin(v * 6)), cab=(-.06, .05 * math.sin(v * 8), .12 + .06 * math.sin(v * 5)), ceja=.9, triste=1, parp=K(v, (0, .15), (1, .4)), pinf=.6, mirada=(0, .15), boca=labios('m', t, -.7, .085, 1.15), ma=(.15, -.36, .98 + .02 * math.sin(v * 12)), mb=(-.15, -.36, .98 - .02 * math.sin(v * 12)), tipoa='puno', tipob='puno'); G['padre'].pose(sent=1, cab=(.1, 0, -.35), triste=.9, ceja=.6, parp=.2, boca=(.1, .06, -.6), ma=(.2, -.3, .95), mb=(-.2, -.3, .95)); NQ(G['nina'], t); e[1](t)
 s06 = solo('madre', .3, g06, lambda G: llanto(G['madre'], 9, .9))
@@ -233,7 +233,7 @@ def s16(t0, t1):   # el coche vuela de vuelta al bar
     calle(); cc = coche(); P = cc['P']; M, D, N = crea('madre'), crea('padre'), crea('nina'); sienta(cc, M, .37); sienta(cc, D, -.37); sienta(cc, N, 0, .98, .52); ru = [o for o in P.children if o.name.startswith('rueda')]; caja((-.2, 1.6, .03), (3.2, .5, .12), mat('badén', (.85, .6, .05), .5), .05, 'baden'); L, pone = llanto(M, 7, 1.2)
     def an(t):
         v = t - t0; y = K(v, (-.6, 22), (.55, 1.8), (1.25, -5.0)) if False else 15 - 15.5 * v; salto = max(0, 1 - ((v - 1.02) / .22) ** 2) * .55; P.location = (.35 * math.sin(v * 5.5), y, salto + .025 * abs(math.sin(v * 27))); P.rotation_euler = (K(v, (.8, 0), (.92, -.17), (1.12, .1), (1.25, 0)), .05 * math.sin(v * 11), .1 * math.cos(v * 5.5)); ext(P, M, D, N, t); M.pose(sent=1, incl=(.14, 0, 0), cab=(-.08, 0, .06 * math.sin(v * 9)), triste=1, ceja=1, parp=.05, boca=labios('m', t, -.3, .09, 1.35), ma=(.15, -.4, 1.0), mb=(-.15, -.4, 1.0), tipoa='puno', tipob='puno'); pone(t)
-    return dict(r=dict(near=[]), act=hijos(P) + M.todos() + D.todos() + N.todos() + L, an=an, fps=24, nitido=True, puntos=lambda: [o.matrix_world.translation * 1.0 - Vector((0, 0, .25)) for o in ru], cam=((.75, -8.6, 1.15), (0, 2, 1.55), 40, (0, -1, 1.2), 5))
+    return dict(r=dict(near=[]), act=hijos(P) + M.todos() + D.todos() + N.todos() + L, an=an, sinhuella=True, fps=24, nitido=True, puntos=lambda: [o.matrix_world.translation * 1.0 - Vector((0, 0, .25)) for o in ru], cam=((.75, -8.6, 1.15), (0, 2, 1.55), 40, (0, -1, 1.2), 5))
 def s17(t0, t1):   # la conga
     r = fiesta((.2, -.6, 1.1), 1.4, x=(-2, 2), y=(-3, 2.2)); A = abuelo((0, 0, 0)); X = [invitado(n, i + 1, (0, 0, 0)) for i, n in enumerate(('yaya', 'g3', 'g2', 'g1', 'g5', 'camar'))]; F = [A] + X
     def ruta(s_): return Vector((-.38 + .43 * s_, -1.55 + .72 * s_, 0))
@@ -245,10 +245,10 @@ def s17(t0, t1):   # la conga
 def s18(t0, t1):   # irrumpen llorando
     r = fiesta((1.95, 2.4, 1.2), 1.0, x=(.3, 3), y=(-3, 3)); P = r['puerta']; foco('calle', (2.6, 1.0, 2.1), (1.95, 3.4, 1.0), 110, (1, .85, .7)); M, D, N = crea('madre'), crea('padre'), crea('nina'); L, pone = llanto(M, 9, 1.1)
     def an(t):
-        v = t - t0; P.rotation_euler = (0, 0, -K(v, (.0, .4), (.14, 2.3)) - rebote(v, .14, .1)); y = K(v, (0, 3.3), (.45, 2.35), (1.3, 2.2), (2.2, 2.05)); mv = v < .45; s_ = math.sin(v * 9)
+        v = t - t0; P.rotation_euler = (0, 0, -K(v, (.0, 1.95), (.1, 2.3)) - rebote(v, .1, .1)); y = K(v, (0, 2.6), (.4, 2.35), (1.3, 2.2), (2.2, 2.05)); mv = v < .45; s_ = math.sin(v * 9)
         andar(M, t, 1.95, y, 0, 13, paso=t * 13 if mv else 0, incl=(.08, .04 * s_, 0), cab=(-.12, .06 * s_, 0), triste=1, ceja=1, parp=K(v, (0, .0), (.9, .3)), pinf=.5, boca=labios('m', t, -.5, .09, 1.35), ma=K(v, (.1, (.42, -.25, 1.05)), (.85, (.42, -.25, 1.05)), (1.1, (.09, -.33, .95))), mb=K(v, (.1, (-.42, -.25, 1.05)), (.85, (-.42, -.25, 1.05)), (1.1, (-.07, -.33, .93))), gira=(-1.2, 0) if v < .95 else (-1.0, 1.2), girb=(-1.2, 0) if v < .95 else (-1.0, 1.2)); pone(t)
         andar(D, t, 1.43, y + .5, .1, 12, paso=t * 12 if mv else 0, triste=.9, ceja=.9, parp=.05, cab=(0, .05 * s_, .1), boca=(.5, .075, -.6), ma=(.3, -.25, 1.12), mb=(-.3, -.25, 1.12), gira=(-1.2, 0), girb=(-1.2, 0)); andar(N, t, 2.42, y + .28, -.12, 12, paso=t * 12 if mv else 0, ceja=-.1, parp=.42, cab=(-.05, 0, .1), boca=(0, .06, -.15), ma=(.26, -.08, .5), mb=(-.26, -.08, .5))
-    return dict(r=r, act=M.todos() + D.todos() + N.todos() + hijos(P) + L, an=an, cam=((2.02, -1.35, 1.42), (1.95, 2.6, 1.02), 54, (1.95, 2.1, 1.2), 2.0))
+    return dict(r=r, act=M.todos() + D.todos() + N.todos() + hijos(P) + L, an=an, andan=True, cam=((2.02, -1.35, 1.42), (1.95, 2.6, 1.02), 54, (1.95, 2.1, 1.2), 2.0))
 def s19(t0, t1):   # música cortada: ¿ya estáis aquí?
     r = fiesta(); A = abuelo((0, 0, 0), sol=False); g = gamba(None, 1.5); X = [invitado('yaya', 1, (-.72, .85, 0)), invitado('g3', 2, (.72, .9, 0)), invitado('g2', 3, (.02, 1.6, 0))]; c = copa()
     def an(t):
