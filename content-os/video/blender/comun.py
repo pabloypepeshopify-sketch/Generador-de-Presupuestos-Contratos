@@ -48,7 +48,7 @@ def bandeja(torre=True):
 def andar(m, t, x, y, a=0, vel=10, **k): m.root.location = (x, y, .025 * abs(math.sin(t * vel))); m.root.rotation_euler = (0, .05 * math.sin(t * vel), a); d = dict(paso=t * vel, ma=(.27, -.12 + .12 * math.sin(t * vel), .5), mb=(-.27, -.12 - .12 * math.sin(t * vel), .5), parp=parpadeo(t, .1, fase=hash(m.n) % 3), boca=(.3, .075, .6)); d.update(k); m.pose(**d)
 def principal(TOMAS):
     n, modo = sys.argv[1], sys.argv[2]
-    t0, t1, f = TOMAS[n]; e = f(t0, t1); r = e['r']; sc = bpy.context.scene; pos, mira, focal, foco, fs = e['cam']; anc = e.get('ancho', 1); cx = camara(pos, mira, focal, foco, fs, (int(1242 * anc) // 2 * 2, 2208)); an = e['an']; boq = lambda o: o.name.startswith(('boca', 'labio')); act = [o for o in e['act'] if not boq(o)]; near = [o for o in r['near'] if not boq(o)]; A = set(act); N_ = set(near)
+    t0, t1, f = TOMAS[n]; e = f(t0, t1); r = e['r']; sc = bpy.context.scene; pos, mira, focal, foco, fs = e['cam']; anc = e.get('ancho', 1); cx = camara(pos, mira, focal, foco, fs, (int(1242 * anc) // 2 * 2, 2208)); an = e['an']; boq = lambda o: o.name.startswith(('boca', 'labio')); act = [o for o in e['act'] if not boq(o)]; A = set(act); near = [o for o in r['near'] if not boq(o) and o not in A]; N_ = set(near)
     from bpy_extras.object_utils import world_to_camera_view as w2c
     W, H = sc.render.resolution_x, sc.render.resolution_y; px = lambda p: (lambda q: [q.x * W, (1 - q.y) * H])(w2c(sc, cx, Vector(p)))
     if modo == 'prueba':

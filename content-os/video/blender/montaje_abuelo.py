@@ -11,7 +11,7 @@ CAM = dict(s01=(1.13, 1.0, 0, 0, 0, 14), s02=(1.02, 1.12, 10, 0, -10, 0), s03=(1
  s14=(1.0, 1.1, 0, 0, 0, 6), s15=(1.1, 1.0, 14, 0, 0, 0), s16=(1.0, 1.08, 0, 0, 0, 0), s17=(1.08, 1.0, -20, 0, 20, 0), s18=(1.0, 1.12, 0, 0, 0, 10), s19=(1.0, 1.14, 0, 0, 0, 16), s20=(1.02, 1.12, 0, 0, 0, 0), s21=(1.05, 1.14, 0, 0, 0, 10), s22=(1.0, 1.08, 0, 0, 0, 0), s23=(1.1, 1.0, 0, 60, 0, 0), s24=(1.1, 1.0, 0, 0, 0, 0), s25=(1.0, 1.08, 0, 0, 0, 8), s26=(1.0, 1.14, 0, 0, 0, 0)); M.CAM = CAM
 M.SEMB = SEMB = {'s05': .7, 's16': .9, 's10': .25, 's17': .3, 's24': .35, 's03': .25, 's02': .25, 's08': .3}
 M.COL = dict(m='#ff9ed2', p='#8fe3ff', n='#c8ff7a', a='#ffe14d', t='#ffffff'); M.CLAVES = {'abuelo', 'contigo', 'tres', 'solo', 'rincón', 'llorando', 'cenar', 'gambas', 'edad', 'nadie', 'aquí', 'pido', 'traen', 'papá', 'perdónanos', 'menos', 'quién', 'pagad', 'catorce', 'feliz', 'marido'}; M.GR = M.grupos()
-M.SUB = {n: (W / 2, y, 920) for n, y in dict(s01=1420, s02=1500, s03=1500, s04=1660, s06=1500, s07=1500, s08=1660, s09=1610, s11=1610, s12=1500, s13=1580, s14=1540, s15=1640, s16=1560, s18=1600, s19=1500, s20=1560, s21=1500, s22=1690, s23=415, s24=1620, s25=1480, s26=1500).items()}
+M.SUB = {n: (W / 2, y, 920) for n, y in dict(s01=1420, s02=1500, s03=1500, s04=1660, s06=1500, s07=1500, s08=1660, s09=1610, s10=1610, s11=1610, s12=1500, s13=1580, s14=1540, s15=1640, s16=1560, s18=1600, s19=1500, s20=1560, s21=1500, s22=300, s23=415, s24=1620, s25=1480, s26=1500).items()}
 yy, xx = np.mgrid[:H, :W].astype(np.float32)
 # ---------------------------------------------------------------- calle desenfocada que se aleja por las ventanillas
 @lru_cache(1)
@@ -34,8 +34,8 @@ def farolas(im, t):   # la luz de las farolas barre las caras mientras el coche 
 @lru_cache(1)
 def nube():
     m = np.zeros((H // 4, W // 4), np.float32); r = np.random.default_rng(4); w, h = W // 4, H // 4
-    for i in range(60): a = i / 60 * math.tau; k = r.uniform(.94, 1.12); cv2.circle(m, (int(w / 2 + math.cos(a) * w * .6 * k), int(h * .5 + math.sin(a) * h * .55 * k)), int(r.uniform(30, 52)), 1, -1, cv2.LINE_AA)
-    e = ((np.mgrid[:h, :w][1] - w / 2) / (w * .56)) ** 2 + ((np.mgrid[:h, :w][0] - h / 2) / (h * .52)) ** 2; m = np.maximum(m, (e > 1.08) * 1.0).astype(np.float32); return cv2.GaussianBlur(cv2.resize(m, (W + 80, H + 80)), (0, 0), 15)
+    for i in range(60): a = i / 60 * math.tau; k = r.uniform(.94, 1.12); cv2.circle(m, (int(w / 2 + math.cos(a) * w * .64 * k), int(h * .5 + math.sin(a) * h * .58 * k)), int(r.uniform(30, 52)), 1, -1, cv2.LINE_AA)
+    e = ((np.mgrid[:h, :w][1] - w / 2) / (w * .6)) ** 2 + ((np.mgrid[:h, :w][0] - h / 2) / (h * .55)) ** 2; m = np.maximum(m, (e > 1.08) * 1.0).astype(np.float32); return cv2.GaussianBlur(cv2.resize(m, (W + 80, H + 80)), (0, 0), 15)
 def pensado(im, t):
     N = nube(); i, j = int(40 + 26 * math.sin(t * 2.1)), int(40 + 26 * math.cos(t * 1.7)); m = N[i:i + H, j:j + W, None]; s_ = cv2.GaussianBlur(cv2.resize(m, (W // 6, H // 6)), (0, 0), 5); so = cv2.resize(s_, (W, H))[..., None]; g = im @ np.float32([.114, .587, .299]); im = g[..., None] * np.float32([1.12, .98, .86]) * .62 + im * .38; return im * (1 - m) + m * (np.float32([1, .965, .93]) * (.9 + .1 * so))
 def humo(im, t, n, X):
@@ -56,7 +56,7 @@ def confeti(im, t, estallidos=(), lluvia=0):
         v = t - t0
         if 0 <= v < 1.9:
             for i, (a, b, c, d, e, f, g, h) in enumerate(CONF):
-                s_ = 1 if i % 2 else -1; vx = -s_ * (250 + 1000 * a); vy = -(1500 + 1500 * b); k = 1.5; q = (1 - math.exp(-k * v)) / k; x = (W / 2 + s_ * (W / 2 + 30)) + vx * q; y = H * .8 + vy * q + 520 * v * v; papelito(x, y, v * (3 + 8 * f) + 6 * g, v * (6 + 8 * h) + 6 * a, 8 + 12 * d * d, i % 6); hay = True
+                s_ = 1 if i % 2 else -1; vx = -s_ * (120 + 1500 * a ** 1.2); vy = -(900 + 2300 * b); k = 1.5; q = (1 - math.exp(-k * v)) / k; x = (W / 2 + s_ * (W / 2 + 30)) + vx * q; y = H * .8 + vy * q + 520 * v * v; papelito(x, y, v * (3 + 8 * f) + 6 * g, v * (6 + 8 * h) + 6 * a, 8 + 12 * d * d, i % 6); hay = True
     return o if hay else im
 # ---------------------------------------------------------------- escena
 def escena(t):
@@ -111,17 +111,17 @@ def rotulos(im, n, a, b, v, q, X, t):
     return im
 def cuadro(t):
     im, n, a, b, v, q, X = escena(t)
-    if n in FIESTA or n == 's23': im = confeti(im, t, (12.62,) if n in ('s09', 's10') else (37.27, 37.6) if n == 's24' else (), {'s09': 30, 's10': 60, 's17': 60, 's24': 90, 's23': 22, 's15': 18}.get(n, 0))
+    if n in FIESTA or n == 's23': im = confeti(im, t, (12.62,) if n in ('s09', 's10') else (37.27,) if n == 's24' else (), {'s09': 30, 's10': 60, 's17': 60, 's24': 90, 's23': 22, 's15': 18}.get(n, 0))
     im = subtitulos(rotulos(im, n, a, b, v, q, X, t), t)
     if v < .07 and n in ('s09', 's24', 's15', 's18'): im = im + (1 - im) * .4 * (1 - v / .07)
     return (np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)
 M.cuadro = cuadro
-EF = [('frenazo', 0, .5), ('hit', .02, .22), ('boing', .3, .16), ('zas', 2.02, .2), ('zas', 3.2, .2), ('pop', 4.55, .4), ('tick', 5.0, .4), ('zas', 6.55, .3), ('derrape', 6.68, .5), ('motor', 6.75, .3), ('bocina', 7.35, .12), ('pop', 9.05, .45), ('chorro_corto', 10.45, .16), ('clink', 11.5, .3), ('rayado', 12.5, .35),
- ('petardo', 12.62, .3), ('matasuegras', 12.95, .3), ('murmullo3', 12.75, .45), ('murmullo2', 14.35, .45), ('matasuegras', 15.6, .25), ('copa1', 16.9, .2), ('clink', 17.3, .2), ('zas', 17.77, .2), ('tap', 20.3, .8), ('ding', 20.35, .5), ('tap', 21.27, .75), ('pop', 21.3, .35), ('tap', 21.75, .8), ('caja', 21.8, .3), ('zas', 22.3, .3), ('clink', 22.72, .5), ('copa2', 22.76, .3),
- ('motor', 23.87, .55), ('bocina', 24.1, .1), ('boing', 24.78, .2), ('hit', 25.02, .22), ('murmullo3', 25.1, .5), ('matasuegras', 25.5, .25), ('puerta', 26.47, .7), ('hit', 26.5, .35), ('rayado', 28.55, .5), ('grillo', 28.75, .4), ('pop', 29.0, .2), ('grillo', 31.85, .3), ('mordisco', 33.0, .25), ('papel', 33.55, .14), ('sello', 35.0, .4), ('papel', 35.08, .4), ('pop', 35.92, .3), ('pop', 36.02, .3), ('pop', 36.12, .3), ('pop', 36.22, .3), ('copa3', 36.3, .25), ('clink', 36.45, .25), ('riser', 36.35, .25),
- ('petardo', 37.25, .35), ('campanada', 37.25, .4), ('murmullo3', 37.3, .55), ('matasuegras', 37.75, .3), ('copa1', 38.1, .25), ('pop', 40.17, .35), ('tick', 41.45, .5), ('tick', 41.65, .5), ('latido', 41.8, .4), ('derrape', 42.0, .4)]
+EF = [('frenazo', 0, .22), ('hit', 0, .1), ('boing', .3, .16), ('zas', 2.02, .2), ('zas', 3.2, .2), ('pop', 4.55, .4), ('tick', 5.0, .4), ('zas', 6.55, .3), ('derrape', 6.68, .5), ('motor', 6.75, .3), ('bocina', 7.35, .12), ('pop', 9.0, .25), ('chorro_corto', 10.45, .16), ('clink', 11.5, .3), ('rayado', 12.5, .35),
+ ('petardo', 12.62, .3), ('matasuegras', 12.95, .3), ('murmullo3', 12.75, .45), ('murmullo2', 14.35, .45), ('matasuegras', 15.6, .25), ('copa1', 16.9, .2), ('clink', 17.3, .2), ('zas', 17.77, .2), ('tap', 20.3, .8), ('ding', 20.35, .5), ('tap', 21.27, .75), ('pop', 21.3, .35), ('tap', 21.75, .8), ('caja', 21.8, .3), ('zas', 22.3, .3), ('clink', 22.78, .3), ('copa2', 23.5, .2),
+ ('motor', 23.87, .26), ('bocina', 24.1, .1), ('boing', 24.78, .2), ('hit', 25.02, .22), ('murmullo3', 25.1, .5), ('matasuegras', 25.5, .25), ('puerta', 26.47, .7), ('hit', 26.5, .35), ('rayado', 28.55, .5), ('grillo', 28.75, .4), ('pop', 29.0, .2), ('grillo', 31.85, .3), ('mordisco', 33.0, .25), ('papel', 33.55, .14), ('sello', 35.0, .4), ('papel', 35.08, .4), ('pop', 35.92, .3), ('pop', 36.02, .3), ('pop', 36.12, .3), ('pop', 36.22, .3), ('copa3', 36.3, .25), ('clink', 36.45, .25), ('riser', 36.35, .25),
+ ('petardo', 37.22, .28), ('campanada', 37.25, .28), ('murmullo3', 37.3, .4), ('matasuegras', 37.75, .3), ('copa1', 38.1, .25), ('pop', 40.17, .35), ('tick', 41.45, .5), ('tick', 41.65, .5), ('latido', 41.8, .4), ('derrape', 42.0, .4)]
 def sonido(ent, sal, fondo=False):
-    D = AQ + '/../'; ef = [e for e in EF if os.path.exists(D + f'.sfx/{e[0]}.wav')]; [print('falta', e[0]) for e in EF if e not in ef]; ins = ['-i', D + 'voces/abuelo.mp3', '-i', D + 'musica/abuelo_bar.mp3']; f = [f'[1:a]aformat=sample_rates=44100:channel_layouts=stereo,apad=whole_dur={FIN},asplit=2[voz0][sc]', f'[voz0]acompressor=threshold=0.07:ratio=2.5:attack=6:release=120:makeup=1.5,volume={0 if fondo else 1}[voz]', f'[2:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.40[m0]', '[m0][sc]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=300[mus]']; et = '[voz][mus]'
+    D = AQ + '/../'; ef = [e for e in EF if os.path.exists(D + f'.sfx/{e[0]}.wav')]; [print('falta', e[0]) for e in EF if e not in ef]; ins = ['-i', D + 'voces/abuelo.mp3', '-i', D + 'musica/abuelo_bar.mp3']; f = [f'[1:a]aformat=sample_rates=44100:channel_layouts=stereo,apad=whole_dur={FIN},asplit=2[voz0][sc]', f'[voz0]acompressor=threshold=0.07:ratio=2.5:attack=6:release=120:makeup=1.5,volume={0 if fondo else 1}[voz]', f'[2:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.62[m0]', '[m0][sc]sidechaincompress=threshold=0.04:ratio=3.2:attack=15:release=260[mus]']; et = '[voz][mus]'
     for i, (n, t, g) in enumerate(ef): ins += ['-i', D + f'.sfx/{n}.wav']; f.append(f'[{i+3}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={g},adelay={int(t*1000)}:all=1[e{i}]'); et += f'[e{i}]'
     f.append(f'{et}amix=inputs={len(ef)+2}:normalize=0:duration=first,apad,atrim=0:{FIN}{"" if fondo else ",loudnorm=I=-14:TP=-1.5:LRA=11"},aresample=44100[a]'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ent, *ins, '-filter_complex', ';'.join(f), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', str(FIN), sal], check=True)
 if __name__ == '__main__':
