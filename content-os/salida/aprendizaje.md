@@ -206,7 +206,8 @@ forma parte de la escena (escalator lo dice y tiene 4,2 M). Propuesta: probarlo 
 ### Regla fija: el «¡nooo!» que hace comentar
 
 En «Falta una uva» se la come el perro, y la gente comentó «¡noo, el perro!» (las uvas son tóxicas para los perros).
-Nadie se lo pidió: comentaron porque necesitaban avisar. **Cada vídeo nuevo debe llevar un detalle así**, y hay que
+Nadie se lo pidió: comentaron porque necesitaban avisar. El perro y la uva son solo el ejemplo: no
+repetirlos ni hacer continuación; lo que se copia es la reacción, con otra historia cada vez. **Cada vídeo nuevo debe llevar un detalle así**, y hay que
 nombrarlo ya en el guion («¿qué va a escribir la gente aquí?»). Formas de conseguirlo:
 
 - Un personaje querido (animal, abuelo, niño) hace algo que no debe y el vídeo **no lo comenta ni lo corrige**.
