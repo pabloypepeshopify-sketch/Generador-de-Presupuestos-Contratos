@@ -222,3 +222,5 @@ daño (como dar uvas a un perro), se aclara en el comentario fijado, que además
   Detalles para comentar: el padre acaba olvidado en el bar (se le ve de fiesta en la foto de los catorce y ya no está en el coche) y la cuenta «PAGA MI HIJA».
   La tarjeta lo dice con voz: «a mi edad no se espera a nadie: toco aquí, pido y me lo traen». Resultado: pendiente.
 - **En YouTube comentaron dos personas en el de las 100 sillas**: el usuario quiere segunda parte («solo han venido dos»). Faltan los nombres. Siguiente guion listo: `guion-la-tele.md`.
+- **«No te comas la última uva», parte 1** (hecho el 28 dic. 2026; `videos/ultima-uva-1.mp4`, 40 s): historia en tres partes que se decide en comentarios (29, 30 y 31 dic.). Guion y pistas en `guion-ultima-uva.md`.
+  Detalle para comentar: todo el bar está congelado, pero la abuela mueve los ojos y parpadea. Pistas: el cocinero esconde el móvil, la cajita morada, la uva que brilla. Resultado: pendiente.

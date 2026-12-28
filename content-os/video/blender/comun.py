@@ -62,17 +62,18 @@ def principal(TOMAS):
         if m.use_nodes and 'Principled BSDF' in m.node_tree.nodes: m.node_tree.nodes['Principled BSDF'].subsurface_method = 'BURLEY'
     if modo in ('capas', 'fijas'):  # fondo desenfocado a menos resolución (no se nota); los planos con fondo nítido, enteros
         for o in vis: o.visible_camera = not (o in A or o in N_)
-        an(e.get('tm', tm)); oc = [(o, o.hide_render) for o in A] if e.get('andan') or e.get('sinhuella') else []   # los que andan llevan la sombra aparte (pos.json «pies»)
+        an(e.get('tm', tm)); oc = [(o, o.hide_render) for o in (A if e.get('andan') or e.get('sinhuella') else [o for P in e.get('sueltos', ()) for o in hijos(P) if not boq(o)])]   # los que andan llevan la sombra aparte (pos.json «pies»)
         for o, _ in oc: o.hide_render = True
         c.samples = 6 if rapido else 12; c.max_bounces = 3; c.use_light_tree = False; sc.render.resolution_percentage = int(RES * (1.25 if e.get('nitido') else .7)); im.color_mode = 'RGBA' if e.get('hueco') else 'RGB'; sc.render.film_transparent = bool(e.get('hueco')); sc.render.filepath = d + 'lejos.png'; bpy.ops.render.render(write_still=True); q1 = time.time()
-        for o, h_ in oc: o.hide_render = h_
         if near:
             for o in vis: o.visible_camera = o in N_
-            an(tm); c.samples = 4 if rapido else 10; sc.render.resolution_percentage = RES; sc.render.film_transparent = True; im.color_mode = 'RGBA'; sc.render.filepath = d + 'cerca.png'; bpy.ops.render.render(write_still=True)
+            an(e.get('tm', tm)); c.samples = 4 if rapido else 10; sc.render.resolution_percentage = RES; sc.render.film_transparent = True; im.color_mode = 'RGBA'; sc.render.filepath = d + 'cerca.png'; bpy.ops.render.render(write_still=True)
+        for o, h_ in oc: o.hide_render = h_
         print(n, 'fijas', round(q1 - q0, 1), round(time.time() - q1, 1), flush=True)
     if modo == 'fijas': return
     for o in vis:
         o.visible_camera = o in A or o in N_; o.is_holdout = o in N_
+        if o.name.split('.')[0] in e.get('tapan', ()): o.visible_camera = o.is_holdout = True   # tapa a los muñecos pero se queda en el fondo
         if o.name.startswith(('botella', 'etiqueta', 'tapon')): o.hide_render = True
     for m in bpy.data.materials: m.cycles.emission_sampling = 'NONE'
     c.samples = 2 if rapido else 4; c.use_adaptive_sampling = False; c.use_light_tree = False; c.max_bounces = 3; c.diffuse_bounces = c.glossy_bounces = c.transmission_bounces = 1; c.denoising_quality = 'FAST'
@@ -88,6 +89,7 @@ def principal(TOMAS):
             r_.filepath = d + f'm{i:03d}.png'; bpy.ops.render.render(write_still=True); q.update(f=f'm{i:03d}.png', x=X0 / w_, y=(h_ - Y1) / h_, w=w_, h=h_); ar += (X1 - X0) * (Y1 - Y0) / 1e6
         if 'cabeza' in e: q['cab'] = [px(m.cara.matrix_world @ Vector((0, 0, .34))) for m in e['cabeza']]
         if e.get('andan'): q['pies'] = [px((o.matrix_world.translation.x, o.matrix_world.translation.y, 0)) + [px((o.matrix_world.translation.x + .2, o.matrix_world.translation.y, 0))[0]] for o in [m.root for m in MUNS if any(z in A for z in m.todos())]]
+        if 'sombras' in e: q['som'] = [px(p) + px((p[0] + r_, p[1], p[2]))[:1] + px((p[0], p[1] - r_, p[2]))[1:] + [alt] for p, r_, alt in e['sombras']()]   # sombra de lo que se desliza (la pinta el montaje)
         if 'punto' in e: q['pto'] = px(e['punto']())
         if 'puntos' in e: q['ptos'] = [px(p) for p in e['puntos']()]
         info['cuadros'].append(q)

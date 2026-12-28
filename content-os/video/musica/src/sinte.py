@@ -853,6 +853,62 @@ def abuelo(cues):  # «Nos hemos dejado al abuelo»: golpe y nervios en el coche
     for k, (b, ac, m) in enumerate(((48, [64, 67], 79), (43, [62, 67], 76), (41, [65, 69], 77), (43, [62, 65], 74))): t = 39.0 + k * 0.6; P.pon(t, piano(b, 1.0, 0.12)); P.pon(t, campana(m, 0.9, 0.05)); P.pon(t + 0.3, campana(m - 3 - k % 2, 0.7, 0.03)); [P.pon(t + 0.2 * (j + 1), piano(x, 0.8, 0.05)) for j, x in enumerate(ac)]
     P.pon(41.42, piano(48, 0.8, 0.1)); P.pon(41.62, piano(47, 0.8, 0.1)); P.pon(41.82, piano(46, 0.6, 0.1)); P.pon(41.7, riser(0.68, 0.3)); P.pon(41.95, cuerdas(81, 0.42, 0.05, 3500)); P.pon(41.95, cuerdas(80, 0.42, 0.05, 3500))
     return P.x[:int(D * SR)]
+def ultima_uva(cues):  # «No te comas la última uva» 1: susto → motivo de misterio en cada mensaje → tango nervioso → espías con contrabajo → caja de música siniestra → charanga y redoble → todo se congela (tic-tac y cuerda tensa)
+    D = 40.0; P = Pista(D + 1.5)
+    def piano(m, d=1.6, g=0.16):
+        n = int(d * SR); f = nota(m); return g * lp(sum(sine(f * k * (1 + 0.0004 * k * k), n) * a * env(n, 0.003, d * 0.45 / (0.6 + 0.4 * k), 0, 0.08) for k, a in ((1, 1), (2, 0.45), (3, 0.22), (4, 0.12))), 2600)
+    contra = lambda m, d=0.35, g=0.42: (lambda n: g * lp((0.7 * saw(nota(m), n) + sine(nota(m), n)) * env(n, 0.004, d * 0.6, 0.15, 0.04), 520))(int(d * SR))
+    piz = lambda m, g=0.13, d=0.3: (lambda n: g * lp((0.7 * saw(nota(m), n) + 0.6 * sine(nota(m), n)) * env(n, 0.002, 0.09), 2600))(int(d * SR))
+    metal = lambda ms, d=0.2, g=0.08: (lambda n: g * lp(sum(saw(nota(m), n) + saw(nota(m) * 1.006, n) for m in ms) * env(n, 0.008, d * 0.7, 0.2, 0.05), 3200))(int(d * SR))
+    caja_ = lambda g=0.3: (lambda n: g * hp(lp(rng.standard_normal(n), 6500), 900) * env(n, 0.001, 0.05))(int(0.14 * SR))
+    escob = lambda g=0.1: (lambda n: g * hp(lp(rng.standard_normal(n), 5000), 2500) * env(n, 0.02, 0.07))(int(0.16 * SR))
+    def tremolo(m, a, b, g=0.03): n = int((b - a) * SR); t = np.arange(n) / SR; P.pon(a, cuerdas(m, b - a, g, 2600) * (0.55 + 0.45 * np.sin(2 * np.pi * 11 * t)))
+    def misterio_(t0, tr=0, n=5, v=1.0):   # el motivo de los mensajes: tres notas que suben y una que se tuerce
+        for i, m in enumerate((57, 60, 64, 63, 68)[:n]): t = t0 + i * 0.42; P.pon(t, campana(m + 12 + tr, 1.3, 0.085), v); P.pon(t, piz(m + tr, 0.1), v); P.pon(t, kick(0.5 + 0.08 * i), v); P.pon(t + 0.21, tic(2100, 0.09), v)
+        P.pon(t0, pad([45 + tr, 52 + tr, 60 + tr], n * 0.42, 620, 0.25), 0.8 * v)
+    # 0-1.6 susto · 1.6-4.1 primer mensaje
+    P.pon(0, metal([57, 60, 63, 68], 0.35, 0.035)); P.pon(0, kick(0.7)); [P.pon(0.15 + i * 0.115, piz(69 + (i % 3) + i // 3, 0.06 + 0.003 * i)) for i in range(12)]; [P.pon(0.15 + i * 0.46, contra(45, 0.25, 0.3)) for i in range(3)]
+    misterio_(1.65, 0)
+    # 4.1-8.35 bar: vals cojo de pizzicato, y la abuela con trombón
+    for i, (b, a1, a2) in enumerate(((45, 60, 64), (40, 59, 62), (45, 60, 64), (41, 60, 65))): t = 4.12 + i * 0.56; P.pon(t, contra(b, 0.3, 0.36)); P.pon(t + 0.187, piz(a1, 0.09)); P.pon(t + 0.373, piz(a2, 0.09)); P.pon(t, piz((76, 74, 72, 77)[i], 0.1)); P.pon(t + 0.187, escob()); P.pon(t + 0.373, escob())
+    for t, m, d in ((6.42, 57, 0.3), (6.8, 56, 0.3), (7.2, 55, 0.3), (7.6, 52, 0.6)): P.pon(t, trombon(m, d, 0.05))
+    for i in range(4): P.pon(6.42 + i * 0.48, contra((45, 40, 43, 40)[i], 0.25, 0.3)); P.pon(6.66 + i * 0.48, escob())
+    # 8.35-11.35 segundo mensaje, más agudo; Hugo asoma con un violín que resbala
+    misterio_(8.5, 1, 4); tremolo(70, 10.1, 11.32, 0.035); tremolo(76, 10.5, 11.32, 0.03)
+    n = int(1.1 * SR); t = np.arange(n) / SR; ph = np.cumsum(nota(64 + 8 * (t / 1.1) ** 2) * (1 + 0.012 * np.sin(2 * np.pi * 6.5 * t))) / SR; P.pon(10.2, 0.05 * np.sin(2 * np.pi * ph) * np.minimum(1, t / 0.2))
+    # 11.35-14.05 tango nervioso
+    for i in range(11):
+        t = 11.42 + i * 0.235; r = (45, 45, 40, 40)[(i // 2) % 4]
+        if i % 2 == 0: P.pon(t, contra(r, 0.18, 0.4)); P.pon(t, kick(0.5))
+        if i % 4 == 3: P.pon(t, metal([57, 60, 64], 0.1, 0.045)); P.pon(t, caja_(0.18))
+        P.pon(t, piz((76, 75, 76, 80, 81, 80, 77, 76, 72, 71, 69)[i], 0.09))
+    # 14.05-18.6 espías: contrabajo que camina, escobillas y vibráfono
+    L = (40, 43, 45, 46, 47, 46, 45, 43, 40, 43, 45, 46, 47, 50, 52)
+    for i, m in enumerate(L): t = 14.1 + i * 0.3; P.pon(t, contra(m, 0.28, 0.44)); P.pon(t, escob(0.07 if i % 2 else 0.13)); (i % 4 == 2) and P.pon(t, campana((71, 74, 76, 70)[(i // 4) % 4], 1.0, 0.05)); (i % 2 == 1) and P.pon(t + 0.2, tic(3000, 0.07))
+    P.pon(17.2, metal([52, 55, 58, 63], 0.18, 0.06)); P.pon(17.2, kick(0.8)); P.pon(18.55, metal([53, 56, 59, 64, 68], 0.5, 0.06)); P.pon(18.55, kick(1.0)); tremolo(80, 18.6, 19.42, 0.035); tremolo(81, 18.6, 19.42, 0.03)
+    # 19.45-23.95 tercer mensaje con latido, y el «ay, madre»
+    misterio_(19.55, 3, 5, 0.7); [P.pon(19.6 + i * 0.5 + d, kick(0.4)) for i in range(6) for d in (0, 0.16)]
+    P.pon(22.5, kick(0.9)); [P.pon(22.55 + i * 0.27, cuerdas(m, 0.3, 0.05, 2400)) for i, m in enumerate((76, 75, 72, 68, 64))]; [P.pon(22.55 + i * 0.27, piano(m, 0.8, 0.1)) for i, m in enumerate((52, 51, 48, 44, 40))]
+    # 23.95-27.85 la cajita: rebotes, silencio y polca de disimulo
+    for t, m in ((24.47, 84), (24.71, 79), (24.86, 76)): P.pon(t, campana(m, 0.5, 0.07))
+    P.pon(24.94, contra(33, 0.5, 0.42)); P.pon(24.94, kick(0.8)); tremolo(69, 25.0, 26.1, 0.028)
+    for i in range(12): t = 26.25 + i * 0.135; P.pon(t, contra((45, 0, 40, 0)[i % 4], 0.12, 0.38)) if i % 2 == 0 and (45, 0, 40, 0)[i % 4] else P.pon(t, metal([57, 60, 64], 0.07, 0.032)); P.pon(t, piz((69, 71, 72, 76, 75, 76, 80, 81, 80, 76, 72, 71)[i], 0.085))
+    # 27.85-31.4 caja de música siniestra; traga saliva
+    for i, m in enumerate((81, 76, 77, 76, 72, 74, 75, 72, 69, 68, 69, 64)): t = 27.95 + i * 0.215; P.pon(t, campana(m, 1.0, 0.075 if i < 8 else 0.045)); (i % 3 == 0) and P.pon(t, piano((45, 41, 38, 40)[i // 3], 1.0, 0.11))
+    P.pon(28.0, pad([45, 57, 60, 63], 2.5, 700, 0.6), 0.45); P.pon(30.6, contra(33, 0.6, 0.4)); tremolo(81, 30.6, 31.35, 0.022)
+    # 31.4-33.5 ¡que empiezan!: charanga y redoble que se corta en seco
+    P.pon(31.4, kick(1.1)); P.pon(31.4, metal([60, 64, 67, 72, 76], 0.4, 0.055))
+    for i in range(16):
+        t = 31.42 + i * 0.13; ac = ((60, 64, 67), (59, 62, 67), (60, 65, 69), (62, 66, 69))[i // 4]
+        if i % 2 == 0: P.pon(t, contra((36, 43, 41, 38)[i // 4] + 12 * (i % 4 == 2) * 0, 0.12, 0.42)); P.pon(t, kick(0.8))
+        else: P.pon(t, metal(ac, 0.08, 0.05))
+        P.pon(t, metal([(79, 79, 81, 83, 84, 83, 81, 79, 81, 84, 86, 88, 86, 90, 93, 95)[i]], 0.11, 0.06)); P.pon(t, caja_(0.06 + 0.012 * i)); P.pon(t + 0.065, caja_(0.05 + 0.012 * i))
+    # 33.5-40 congelado: una cuerda, el reloj y el corazón, cada vez más deprisa
+    P.pon(33.5, kick(1.0)); tremolo(88, 33.55, 37.2, 0.014); P.pon(33.55, pad([33, 45, 52, 59], 6.4, 480, 0.8), 0.9)
+    t = 33.7; k = 0
+    while t < 39.75: P.pon(t, tic(2700 if k % 2 else 1900, 0.2 + 0.004 * k)); (k % 2 == 0) and P.pon(t, contra(33 + (t > 36.8) * 1, 0.22, 0.3)); t += 0.5 if t < 36.8 else 0.25 if t < 38.9 else 0.125; k += 1
+    misterio_(34.4, 0, 4, 0.55); P.pon(36.85, metal([57, 60, 63, 68], 0.3, 0.04)); tremolo(84, 37.9, 39.95, 0.02); tremolo(85, 38.4, 39.95, 0.022); P.pon(38.2, riser(1.75, 0.32))
+    return P.x[:int(D * SR)]
 def guarda(x, dst):
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.9; d = int(0.011 * SR); L = x; R = np.concatenate([np.zeros(d), x[:-d]]) * 0.92 + x * 0.08
     pcm = (np.stack([L, R], 1) * 32767).astype(np.int16); tmp = dst + '.wav'
@@ -863,4 +919,4 @@ if __name__ == '__main__':
     tema, dst = sys.argv[1], sys.argv[2]
     if tema == 'thriller': guarda(thriller(), dst)
     else:
-        import json; q = json.loads(sys.argv[3]); guarda({'abuelo': abuelo, 'uva': uva, 'salva1': salva1, 'paloma': paloma, 'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas, 'raros': raros, 'loteria': loteria, 'papanoel': papanoel, 'salud': salud}.get(tema, intenso)(q), dst)
+        import json; q = json.loads(sys.argv[3]); guarda({'ultima_uva': ultima_uva, 'abuelo': abuelo, 'uva': uva, 'salva1': salva1, 'paloma': paloma, 'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas, 'raros': raros, 'loteria': loteria, 'papanoel': papanoel, 'salud': salud}.get(tema, intenso)(q), dst)

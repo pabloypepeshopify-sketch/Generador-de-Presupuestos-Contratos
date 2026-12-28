@@ -1,7 +1,7 @@
 """«¡Nos hemos dejado al abuelo!» Tomas en Cycles por capas (coche, calle de Navidad y bar en Nochevieja).
   python abuelo.py <toma> prueba t[,t…] | fijas | munecos | capas"""
 import os, sys
-os.environ['HISTORIA'] = 'abuelo'; os.environ['CARPETA'] = os.environ.get('ABUELO', '/tmp/claude-0/s/395794575478/scratchpad/abu/')
+os.environ.setdefault('HISTORIA', 'abuelo'); os.environ.setdefault('CARPETA', os.environ.get('ABUELO', '/tmp/claude-0/s/395794575478/scratchpad/abu/'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import comun as C; from comun import *; C.FPS_M = 15
 BL = (.88, .86, .83)

@@ -64,18 +64,24 @@ def pon(o, m=None, padre=None, suave=True):
     return o
 def nuevo(n, me): o = bpy.data.objects.new(n, me); bpy.context.collection.objects.link(o); return o
 def vacio(n, loc=(0, 0, 0), padre=None): o = nuevo(n, None); o.location = loc; o.parent = padre; o.empty_display_size = .05; return o
-def esfera(loc, r, seg=32):
-    r = (r, r, r) if not hasattr(r, '__len__') else r; bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=seg // 2, location=loc); o = bpy.context.object; o.scale = r; bpy.ops.object.transform_apply(location=True, scale=True); return o
+_ESF = {}
+def _unidad(seg):   # esfera de radio 1 (vértices y caras), se calcula una vez por número de segmentos
+    if seg not in _ESF:
+        n = seg // 2; vs = [(0, 0, 1)] + [(math.sin(math.pi * i / n) * math.cos(math.tau * j / seg), math.sin(math.pi * i / n) * math.sin(math.tau * j / seg), math.cos(math.pi * i / n)) for i in range(1, n) for j in range(seg)] + [(0, 0, -1)]; f = lambda i, j: 1 + (i - 1) * seg + j % seg; u = len(vs) - 1
+        fs = [(0, f(1, j), f(1, j + 1)) for j in range(seg)] + [(f(i, j), f(i + 1, j), f(i + 1, j + 1), f(i, j + 1)) for i in range(1, n - 1) for j in range(seg)] + [(u, f(n - 1, j + 1), f(n - 1, j)) for j in range(seg)]; _ESF[seg] = (vs, fs)
+    return _ESF[seg]
+def esfera(loc, r, seg=32):   # sin operadores de Blender: con muchos muñecos en escena eran lentísimos
+    r = (r, r, r) if not hasattr(r, '__len__') else r; vs, fs = _unidad(seg); me = bpy.data.meshes.new('Sphere'); me.from_pydata([(loc[0] + x * r[0], loc[1] + y * r[1], loc[2] + z * r[2]) for x, y, z in vs], [], fs); o = nuevo('Sphere', me); return o
+_AP = {}
 def fundir(partes, vox=.012, suav=8, n='fundido'):
     """Une esferas/cápsulas en una sola masa, como plastilina."""
-    bpy.ops.object.select_all(action='DESELECT')
-    for p in partes: p.select_set(True)
-    bpy.context.view_layer.objects.active = partes[0]
-    if len(partes) > 1: bpy.ops.object.join()
-    o = bpy.context.object; o.name = n
-    m = o.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = vox; m.use_smooth_shade = True
-    s = o.modifiers.new('s', 'SMOOTH'); s.iterations = suav; s.factor = .5
-    bpy.ops.object.modifier_apply(modifier='r'); bpy.ops.object.modifier_apply(modifier='s'); return o
+    vs, fs = [], []
+    for p in partes: k = len(vs); m = p.matrix_basis; vs += [m @ v.co for v in p.data.vertices]; fs += [[k + i for i in q.vertices] for q in p.data.polygons]; d = p.data; bpy.data.objects.remove(p); bpy.data.meshes.remove(d)
+    me = bpy.data.meshes.new(n); me.from_pydata(vs, [], fs)
+    if 'esc' not in _AP: _AP['esc'] = bpy.data.scenes.new('taller')   # escena vacía donde se aplican los modificadores sin recalcular el bar entero
+    T_ = _AP['esc']; o = bpy.data.objects.new(n, me); T_.collection.objects.link(o); m = o.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = vox; m.use_smooth_shade = True; s = o.modifiers.new('s', 'SMOOTH'); s.iterations = suav; s.factor = .5
+    with bpy.context.temp_override(scene=T_, view_layer=T_.view_layers[0]): dg = bpy.context.evaluated_depsgraph_get(); dg.update()
+    fin = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); fin.name = n; bpy.data.objects.remove(o); bpy.data.meshes.remove(me); return nuevo(n, fin)
 def capsula(a, b, r1, r2=None, n=7):
     a, b = Vector(a), Vector(b); r2 = r2 or r1; return [esfera(a.lerp(b, i / (n - 1)), r1 + (r2 - r1) * i / (n - 1), 16) for i in range(n)]
 def tubos(n, lineas, m, padre=None, res=3):
