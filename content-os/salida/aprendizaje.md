@@ -221,6 +221,6 @@ daño (como dar uvas a un perro), se aclara en el comentario fijado, que además
 - **«Nos hemos dejado al abuelo»** (hecho el 27 dic. 2026, Nochevieja; `videos/abuelo.mp4`, 42 s): comedia con historia cerrada. Arranca con el frenazo y los gritos (regla del primer segundo).
   Detalles para comentar: el padre acaba olvidado en el bar (se le ve de fiesta en la foto de los catorce y ya no está en el coche) y la cuenta «PAGA MI HIJA».
   La tarjeta lo dice con voz: «a mi edad no se espera a nadie: toco aquí, pido y me lo traen». Resultado: pendiente.
-- **En YouTube comentaron dos personas en el de las 100 sillas**: el usuario quiere segunda parte («solo han venido dos»). Son April y Diego, los únicos entre las tres plataformas. Guion: `guion-7-noches-2.md`. También listo: `guion-la-tele.md`.
+- **En YouTube comentaron dos personas en el de las 100 sillas**: el usuario quiere segunda parte («solo han venido dos»). Son April y Diego, los únicos entre las tres plataformas. Guion: `guion-7-noches-2.md` (con su arroba completo; nada de croquetas). También listo: `guion-la-tele.md`.
 - **«No te comas la última uva», parte 1** (hecho el 28 dic. 2026; `videos/ultima-uva-1.mp4`, 40 s): historia en tres partes que se decide en comentarios (29, 30 y 31 dic.). Guion y pistas en `guion-ultima-uva.md`.
   Detalle para comentar: todo el bar está congelado, pero la abuela mueve los ojos y parpadea. Pistas: el cocinero esconde el móvil, la cajita morada, la uva que brilla. Resultado: pendiente.

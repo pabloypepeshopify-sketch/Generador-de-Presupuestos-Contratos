@@ -1,19 +1,18 @@
-# «7 noches» parte 2 · «100 croquetas, 2 clientes» · unos 42 s
+# «7 noches para salvar este bar», parte 2 · unos 45 s
 
-Solo dos personas comentaron «yo» entre las tres plataformas: April y Diego (YouTube). Son los dos únicos clientes: contador 2/100.
-Solo el nombre de pila, muñecos inventados, sin copiar sus fotos de perfil y sin emparejarlos. Pendiente del visto bueno del usuario.
+Continúa la parte 1. Solo comentaron dos personas entre las tres plataformas y salen con su arroba completo (lo pide el usuario):
+**@AprilGomez-r1d** y **@Diego-d7q2o**. Muñecos inventados, sin su foto de perfil y sin emparejarlos. Pendiente del visto bueno.
+Descartada la versión de las croquetas (al usuario no le gustó).
 
 | Tiempo | Qué se ve | Qué se dice |
 |---|---|---|
-| 0-3 | Julián corre con una torre de croquetas que se tambalea; frena en seco. Título: 100 CROQUETAS · 2 CLIENTES | Julián: ¡He hecho CIEN croquetas… y han venido DOS! |
-| 3-6 | Plano general: 100 sillas vacías y April y Diego en medio, saludando. Contador 2/100 | April: ¡Hola! / Diego: Habrá tráfico. |
-| 6-9 | Se cae la croqueta del palillo rojo. Julián mira a los lados, la sopla y la devuelve al plato | (nadie lo comenta) |
-| 9-14 | Empieza a recoger sillas. April y Diego se miran | Julián: Bueno… pues voy quitando sillas. / April: Diego. ¿Cuántas mesas hay? |
-| 14-18 | April toca la tarjeta de una mesa; suena la barra | April: Si tocas aquí, pides desde la mesa. / Diego: ¿Desde cualquiera? |
-| 18-24 | Corren de mesa en mesa pidiendo; pitidos sin parar; Julián va como loco, feliz | Julián: ¡Mesa cuatro! ¡Mesa nueve! ¡Carmen, que no doy abasto! |
-| 24-30 | Mesa doce: los dos disfrazados, con una fregona de peluca y un mantel de capa | Julián: ¿Y ustedes quiénes son? / Diego: Somos… una boda. / Julián: ¿Y los invitados? / April: Aparcando. |
-| 30-32 | April se come la croqueta del palillo rojo | April: ¡Mmm! ¡La mejor! |
-| 32-38 | Julián se sienta. Pone dos chapas en dos sillas: APRIL y DIEGO | Julián: Llevo cuarenta y un años detrás de una barra. ¿Creéis que no sé contar hasta dos? |
-| 38-42 | Suena la campanilla de la puerta. Sombra en el cristal. El contador tiembla: 2 → 3. Corte | Voz fuera: ¿Es aquí lo de las croquetas? |
+| 0-3 | Julián arranca el 7 del cartel y queda un 6; detrás, cien sillas vacías. Título: 2 DE 100 · QUEDAN 6 NOCHES | Julián: ¡Cien sillas… y han venido DOS! |
+| 3-10 | Dos sillas con cartel RESERVADO y su arroba. Julián se pone las gafas y lee | Julián: Arroba… April Gómez… guion, erre, uno, de. ¿Eso es un apellido? / Diego: Yo soy Diego. Guion, de, siete, cu, dos, o. / Julián: Madre mía, qué familias. |
+| 10-16 | Les pone las dos tazas. Mira la foto de Carmen | Julián: Cada noche hago dos cafés, por costumbre. Hoy… no ha sobrado ninguno. |
+| 16-22 | Portazo. Un hombre de traje y gafas de sol con un contrato | Hombre: ¿Dos clientes? Firme. Mañana esto es una tienda de fundas de móvil. |
+| 22-26 | Julián coge el boli y le tiembla la mano. La nieta grita | Nieta: ¡Abuelo, no! / April: ¡Un momento! |
+| 26-33 | April toca la tarjeta, sale la carta y pide. La impresora escupe un tique larguísimo | April: Toco aquí, sale la carta… y pido. Noventa y ocho cafés. / Julián: ¿Para quién? / Diego: Para los que faltan. |
+| 33-39 | El hombre huele el café, se sienta y da un sorbo. Contador 2 → 3 | Hombre: …Uno con leche. / Julián: ¡Se ha sentado! ¡TRES! |
+| 39-45 | Todos celebran. Al fondo, el hombre sale y le da la vuelta al cartel de la puerta: ABIERTO → CERRADO. Sonríe. Corte | (nadie se da cuenta) |
 
-Para comentar: la croqueta del suelo se la come April y nadie dice nada.
+Para comentar: el hombre pone el cartel en CERRADO y nadie lo ve («¡por eso no venía nadie!»).
