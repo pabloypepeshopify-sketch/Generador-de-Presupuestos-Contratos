@@ -17,6 +17,7 @@ Pistas que ya se ven (hay que respetarlas en las otras partes):
 - El hombre de las gafas de sol (pista falsa).
 
 ## Parte 2 · las campanadas
+**Votación de la parte 1: ha ganado B, LE CAMBIA EL PLATO** (dato del usuario).
 - **Si gana A:** Hugo se queda blanco: «¿Quién más sabe esto?». Llega otro mensaje: «TE DIJE QUE NO SE LO DIJERAS».
 - **Si gana B:** la uva buena es ahora la de Hugo y él intenta recuperarla entre campanada y campanada. La abuela casi se la come: «¡¡NOOO!!».
 - En las dos: mensaje «Y PONTE RECTA, QUE TE VEO». Se corta en la campanada 11 con **A) SE LA COME · B) NO SE LA COME**.
