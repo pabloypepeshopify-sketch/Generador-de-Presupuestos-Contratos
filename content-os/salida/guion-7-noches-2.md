@@ -1,18 +1,15 @@
-# «7 noches para salvar este bar», parte 2 · unos 45 s
+# «7 noches para salvar este bar», parte 2 · unos 32 s · triste y sencillo
 
-Continúa la parte 1. Solo comentaron dos personas entre las tres plataformas y salen con su arroba completo (lo pide el usuario):
-**@AprilGomez-r1d** y **@Diego-d7q2o**. Muñecos inventados, sin su foto de perfil y sin emparejarlos. Pendiente del visto bueno.
-Descartada la versión de las croquetas (al usuario no le gustó).
+Salen con su arroba completo (lo pide el usuario): **@AprilGomez-r1d** y **@Diego-d7q2o**. Muñecos inventados, sin su foto de perfil.
+Descartado: las croquetas y la versión larga con mucha historia. Pendiente del visto bueno.
 
 | Tiempo | Qué se ve | Qué se dice |
 |---|---|---|
-| 0-3 | Julián arranca el 7 del cartel y queda un 6; detrás, cien sillas vacías. Título: 2 DE 100 · QUEDAN 6 NOCHES | Julián: ¡Cien sillas… y han venido DOS! |
-| 3-10 | Dos sillas con cartel RESERVADO y su arroba. Julián se pone las gafas y lee | Julián: Arroba… April Gómez… guion, erre, uno, de. ¿Eso es un apellido? / Diego: Yo soy Diego. Guion, de, siete, cu, dos, o. / Julián: Madre mía, qué familias. |
-| 10-16 | Les pone las dos tazas. Mira la foto de Carmen | Julián: Cada noche hago dos cafés, por costumbre. Hoy… no ha sobrado ninguno. |
-| 16-22 | Portazo. Un hombre de traje y gafas de sol con un contrato | Hombre: ¿Dos clientes? Firme. Mañana esto es una tienda de fundas de móvil. |
-| 22-26 | Julián coge el boli y le tiembla la mano. La nieta grita | Nieta: ¡Abuelo, no! / April: ¡Un momento! |
-| 26-33 | April toca la tarjeta, sale la carta y pide. La impresora escupe un tique larguísimo | April: Toco aquí, sale la carta… y pido. Noventa y ocho cafés. / Julián: ¿Para quién? / Diego: Para los que faltan. |
-| 33-39 | El hombre huele el café, se sienta y da un sorbo. Contador 2 → 3 | Hombre: …Uno con leche. / Julián: ¡Se ha sentado! ¡TRES! |
-| 39-45 | Todos celebran. Al fondo, el hombre sale y le da la vuelta al cartel de la puerta: ABIERTO → CERRADO. Sonríe. Corte | (nadie se da cuenta) |
+| 0-3 | Julián abre la puerta de golpe, ilusionado; la cámara gira: cien sillas y solo dos ocupadas. Título: SOLO HAN VENIDO 2 | Julián: ¡Cien sillas… y solo han venido dos! |
+| 3-9 | Los dos, con su arroba en la silla. Les pone los dos cafés | Julián: April. Diego. Gracias… de verdad. |
+| 9-12 | April toca la tarjeta con el móvil y sale la carta | April: Toco aquí y pido otro. Así no cierra tan pronto. |
+| 12-21 | Portazo. El hombre del traje cuenta con el dedo: uno, dos | Hombre: Dos. Recuerda: tienes seis días para llegar a los cien. Si no… cerramos el bar. |
+| 21-24 | Julián baja la mirada. Contador 2/100 | Julián: Pero… han venido. |
+| 24-32 | Noche. Julián solo, con la foto de Carmen; deja una lámpara encendida. Fuera, el hombre le da la vuelta al cartel: CERRADO | Julián: Dejo la luz encendida, Carmen… por si viene alguien más. |
 
-Para comentar: el hombre pone el cartel en CERRADO y nadie lo ve («¡por eso no venía nadie!»).
+Para comentar: la luz encendida y fuera el cartel en CERRADO; él no lo sabe.
