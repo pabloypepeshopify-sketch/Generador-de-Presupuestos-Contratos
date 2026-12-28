@@ -1,7 +1,7 @@
 # «7 noches para salvar este bar», parte 2 · unos 36 s · triste y sencillo
 
 Salen con su arroba completo (lo pide el usuario): **@AprilGomez-r1d** y **@Diego-d7q2o**. Muñecos inventados, sin su foto de perfil.
-La tarjeta va al final para que no parezca un anuncio (lo pide el usuario). Pendiente del visto bueno de este guion.
+La tarjeta va al final para que no parezca un anuncio (lo pide el usuario). Aprobado por el usuario y hecho el 28 dic. 2026 (`videos/7-noches-2.mp4`, 40,6 s: el hombre habla despacio y pedía esos segundos).
 
 | Tiempo | Qué se ve | Qué se dice |
 |---|---|---|
@@ -14,3 +14,6 @@ La tarjeta va al final para que no parezca un anuncio (lo pide el usuario). Pend
 | 33-36 | Julián sonríe con los ojos llorosos. Fuera, el hombre le da la vuelta al cartel: CERRADO. Corte | (sin voz) |
 
 Para comentar: la luz encendida y fuera el cartel en CERRADO; ellos no lo saben.
+
+Inventado: los dos muñecos (los nombres son reales, de quienes comentaron en YouTube), el hombre del traje y toda la historia.
+Parte 3: quedan 5 noches; entran los que comenten «YO». Falta decidir si el cartel de CERRADO deja a alguien fuera.

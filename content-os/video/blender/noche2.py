@@ -45,10 +45,10 @@ def sentados(A, D, t, a={}, d={}):
 def s01(t0, t1):   # abre la puerta de golpe, ilusionado
     r = sala('alegre', (1.95, 2.3, 1.2), 1.0, None, lambda x, y: x > .8, 12); J = crea('julian'); P = r['puerta']; calle_luz(70)
     def an(t):
-        v = t - t0; P.rotation_euler = (0, 0, -K(v, (-.2, .5), (.2, 1.75)) - rebote(v, .2, .14)); y = K(v, (-.25, 3.2), (.5, 2.35)); q = K(v, (.05, 0), (.35, 1)); s_ = .05 * math.sin(v * 9)
-        andar(J, t, 1.95, y, .02, 12, paso=t * 12 if v < .5 else 0, incl=(-.06, 0, 0), cab=(-.08, .05 * math.sin(v * 5), K(v, (.4, 0), (.7, .3), (1.1, .3), (1.5, -.25))), ceja=1.15, parp=.0, triste=.15, mirada=(K(v, (.4, 0), (.7, .3), (1.1, .3), (1.5, -.3)), 0), boca=labios('a', t, .85, .09, 1.2), ma=(.3 + .18 * q, -.26, .7 + .42 * q + s_), mb=(-.3 - .18 * q, -.26, .7 + .42 * q - s_), gira=(-1.15, 0), girb=(-1.15, 0))
+        v = t - t0; P.rotation_euler = (0, 0, -K(v, (-.25, .8), (.15, 1.75)) - rebote(v, .15, .14)); y = K(v, (-.25, 3.2), (.5, 2.35)); q = K(v, (-.15, 0), (.25, 1)); s_ = .05 * math.sin(v * 9)
+        andar(J, t, 1.95, y, .02, 12, paso=t * 12 if v < .5 else 0, incl=(-.06, 0, 0), cab=(-.08, .05 * math.sin(v * 5), K(v, (.4, 0), (.7, .3), (1.1, .3), (1.5, -.25))), ceja=1.15, parp=.0, triste=.15, mirada=(K(v, (.4, 0), (.7, .3), (1.1, .3), (1.5, -.3)), 0), boca=max((.5, .088, .9), labios('a', t, .85, .09, 1.2)), ma=(.3 + .18 * q, -.26, .7 + .42 * q + s_), mb=(-.3 - .18 * q, -.26, .7 + .42 * q - s_), gira=(-1.15, 0), girb=(-1.15, 0))
         if v > .5: J.root.location.z = 0; J.root.rotation_euler = (0, 0, .02)
-    return dict(r=r, act=J.todos() + hijos(P), an=an, cam=((1.98, -.35, 1.28), (1.95, 2.4, 1.06), 60, (1.95, 2.25, 1.2), 2.0))
+    return dict(r=r, act=J.todos() + hijos(P), an=an, cam=((1.98, -.35, 1.28), (1.95, 2.4, 1.15), 57, (1.95, 2.25, 1.2), 2.0))
 def s02(t0, t1):   # cien sillas; solo dos ocupadas
     r = sala('triste', (0, -.6, .9), 2.6, lamp=9); [setattr(q, 'hide_render', True) for x, y, L in r['sillas100'] if abs(x) < .4 and abs(y - .08) < .1 for q in L if 'patas' not in q.name and False]; A, D = pareja(.34, .1); J = crea('julian', (1.95, 2.35, 0), .35); r['near'] += [q for x, y, L in r['sillas100'] if abs(x) < 1.2 and -1.8 < y < -.5 for q in L]
     l = bpy.data.lights.new('sp', 'SPOT'); l.energy = 420; l.color = (1, .82, .56); l.spot_size = .42; l.spot_blend = .6; l.shadow_soft_size = .1; o = nuevo('sp', l); o.location = (0, -1.6, 4.6); o.rotation_euler = (Vector((0, -.15, .5)) - o.location).to_track_quat('-Z', 'Y').to_euler()
@@ -98,7 +98,7 @@ def s09(t0, t1):   # le pone el cartel delante: seis noches
 def s10(t0, t1):   # «Si no… cerramos el bar»
     r = sala('foco', (0, -.3, 1.25), .75, None, pasillo(1.1), 3); H = crea('traje', (0, 0, 0)); corbata(H); foco('lado', (-1.5, -.9, 1.5), (0, -.2, 1.3), 34, (.6, .75, 1), .4)
     def an(t): v = t - t0; severo(H, t, incl=(K(v, (0, 0), (2.6, .09)), 0, 0), cab=(K(v, (0, .1), (1.2, .02), (2.6, .06)), .03, .1), mirada=(-.06, -.05), parp=K(v, (0, .3), (1.3, .48)), pinf=.5)
-    return dict(r=r, act=H.todos(), an=an, cam=((.05, -2.0, 1.1), (0, 0, 1.27), 74, (0, -.28, 1.28), 2.0))
+    return dict(r=r, act=H.todos(), an=an, cam=((.05, -2.0, 1.1), (0, 0, 1.22), 66, (0, -.28, 1.28), 2.0))
 def s11(t0, t1):   # «Pero… han venido»
     r = sala('triste', (-.2, -.5, 1.1), .9, (.6, .7), lambda x, y: x > -1.1 and x < 1.2 and y < 1.6, 9); A, D = crea('april', (.3, 1.3, 0), 0), crea('diego', (.9, 1.3, 0), 0); r['near'] = []; foco('dos', (.4, -.6, 2.4), (.5, 1.2, .9), 38, (1, .78, .5), .5); [hijos(taza(x, .8, .68)) for x in (.4, .8)]
     sentados(A, D, 0, dict(boca=(.1, .07, .5), cab=(0, 0, .1), ceja=.5), dict(boca=(.1, .07, .5), cab=(0, 0, -.15), ceja=.5)); congela([A, D]); J = crea('julian', (-.27, -.35, 0), .1); L = lagrima()
@@ -132,7 +132,7 @@ def s15(t0, t1):   # el móvil junto a la tarjeta, en la barra
 def s16(t0, t1):   # los dos siguen ahí
     X = -1.25; r = sala('alegre', (X, .7, 1.2), .95, None, lambda x, y: x < .4 and y > -3 or y > .4, 10); hijos(tarjeta(X + .02, 1.52, .99, 0, tex=T + 'tarjeta.png')); A, D = crea('april', (X - .43, .98, 0), .16), crea('diego', (X + .47, .98, 0), -.16); m = movil(T + 'carta4.png'); c = taza(0, 0, 0)
     def an(t):
-        v = t - t0; h = K(v, (0, .68), (.4, .74), (1.5, .74), (1.9, .7)); A.pose(incl=(0, .025 * math.sin(v * 2), 0), cab=(-.03, .05 * math.sin(v * 2.4), .1 + .05 * math.sin(v * 1.7)), ceja=.55, triste=K(v, (0, .1), (1.9, .5)), parp=parpadeo(t, .1), pinf=.35, boca=labios('n', t, .65, .07), ma=(.1, -.36, h), tipoa='puno', gira=(-.8, 0), mb=(-.15, -.28, .7)); p = mano(A, 0) @ Vector((0, -.05, 0)); m.location = p + Vector((.02, -.03, .075)); m.rotation_euler = (1.42, 0, .1 + .05 * math.sin(v * 3))
+        v = t - t0; h = K(v, (0, .6), (.4, .66), (1.5, .66), (1.9, .63)); A.pose(incl=(0, .025 * math.sin(v * 2), 0), cab=(-.03, .05 * math.sin(v * 2.4), .1 + .05 * math.sin(v * 1.7)), ceja=.55, triste=K(v, (0, .1), (1.9, .5)), parp=parpadeo(t, .1), pinf=.35, boca=labios('n', t, .65, .07), ma=(.1, -.36, h), tipoa='puno', gira=(-.8, 0), mb=(-.15, -.28, .7)); p = mano(A, 0) @ Vector((0, -.05, 0)); m.location = p + Vector((.02, -.03, .075)); m.rotation_euler = (1.42, 0, .1 + .05 * math.sin(v * 3))
         g = K(v, (1.4, 0), (1.9, 1)); D.pose(incl=(0, -.02 * math.sin(v * 2), 0), cab=(.02 + .06 * abs(math.sin(v * 3)) * (v > 1.8), 0, K(v, (0, -.35), (1.6, -.35), (2.0, .05))), mirada=(K(v, (1.5, -.2), (1.9, 0)), 0), ceja=.5, triste=.25, parp=parpadeo(t, .1, 3.1, 1.2), pinf=.35, boca=(.1, .075, .8), ma=(.13, -.36, .78 + .14 * g), mb=(-.13, -.36, .78 + .14 * g)); c.location = D.root.matrix_world @ Vector((0, -.4, .77 + .14 * g)); c.rotation_euler = (0, 0, -.16)
     return dict(r=r, act=A.todos() + D.todos() + hijos(m) + hijos(c), an=an, nitido=1, cabeza=[A, D], cam=((X, -2.5, 1.34), (X, 1.0, 1.06), 50, (X, .8, 1.15), 4.5))
 def s17(t0, t1):   # sonríe con los ojos llorosos
@@ -141,7 +141,7 @@ def s17(t0, t1):   # sonríe con los ojos llorosos
     return dict(r=r, act=J.todos() + [L, L2], an=an, cam=((.08, -2.35, 1.3), (0, 0, 1.19), 70, (0, -.25, 1.25), 1.8))
 def s18(t0, t1):   # fuera: CERRADO
     r = sala('foco', (1.95, 1.4, 1.1), .9, None, lambda x, y: .9 < x < 3.0 and y > -.4, 10); [setattr(o, 'hide_render', True) for o in bpy.data.objects if o.type == 'MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith(('noche', 'bok'))]; hijos(mesa(2.02, 1.1)); hijos(lampara(2.02, 1.1, .68, 70))
-    J, A, D = crea('julian', (1.52, 1.35, 0), 1.9), crea('april', (2.5, 1.3, 0), -1.9), crea('diego', (2.42, .72, 0), -1.2); triste(J, 0, sent=0, incl=(.05, 0, 0), triste=.5, boca=(.5, .08, .9), ma=(.24, -.36, .95), mb=(-.24, -.36, .95), gira=(-1, 0), girb=(-1, 0)); sentados(A, D, 0, dict(boca=(.4, .08, .8)), dict(boca=(.4, .08, .8))); congela([J, A, D]); foco('dentro', (1.95, 2.9, 2.1), (1.98, 1.0, .9), 75, (1, .68, .38), .5).visible_camera = False
+    J, A, D = crea('julian', (1.52, 1.35, 0), 1.9), crea('april', (2.5, 1.3, 0), -1.9), crea('diego', (2.42, .72, 0), -1.2); triste(J, 0, sent=0, incl=(.05, 0, 0), triste=.5, boca=(.5, .08, .9), ma=(.24, -.36, .95), mb=(-.24, -.36, .95), gira=(-1, 0), girb=(-1, 0)); sentados(A, D, 0, dict(boca=(.4, .08, .8)), dict(boca=(.4, .08, .8))); congela([J, A, D]); foco('dentro', (1.95, 2.9, 2.1), (1.98, 1.0, .9), 75, (1, .68, .38), .5); [setattr(o, 'visible_' + k_, False) for o in bpy.data.objects if o.type == 'LIGHT' for k_ in ('camera', 'transmission', 'glossy')]
     H = crea('traje', (2.66, 4.02, 0), -1.95); corbata(H); foco('farola', (.6, 5.6, 2.7), (2.2, 3.4, 1.2), 55, (.62, .76, 1), .5); foco('farola2', (3.6, 5.2, 2.0), (2.5, 4, 1.2), 28, (1, .72, .45), .5)
     G = vacio('giro', (1.93, 3.42, 1.66)); hijos(letrero('abierto', (0, .008, 0), .56, .29, (0, 0, math.pi), padre=G)); hijos(letrero('cerrado', (0, -.008, 0), .56, .29, (0, 0, 0), padre=G)); tubos('cordel', [([(-.2, 0, .14), (0, 0, .3), (.2, 0, .14)], .006, [1, 1, 1])], mat('hierro', (.02, .02, .022), .42), G)
     def an(t):
