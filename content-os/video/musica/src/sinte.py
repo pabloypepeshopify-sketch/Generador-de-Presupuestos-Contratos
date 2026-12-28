@@ -909,6 +909,40 @@ def ultima_uva(cues):  # «No te comas la última uva» 1: susto → motivo de m
     while t < 39.75: P.pon(t, tic(2700 if k % 2 else 1900, 0.2 + 0.004 * k)); (k % 2 == 0) and P.pon(t, contra(33 + (t > 36.8) * 1, 0.22, 0.3)); t += 0.5 if t < 36.8 else 0.25 if t < 38.9 else 0.125; k += 1
     misterio_(34.4, 0, 4, 0.55); P.pon(36.85, metal([57, 60, 63, 68], 0.3, 0.04)); tremolo(84, 37.9, 39.95, 0.02); tremolo(85, 38.4, 39.95, 0.022); P.pon(38.2, riser(1.75, 0.32))
     return P.x[:int(D * SR)]
+def noches2(cues):  # «7 noches» 2: piano suave desde el principio → se queda solo → casi silencio con el hombre del traje (zumbido grave y reloj) → piano con violín → caja de música en la barra → acorde cálido → última nota sin resolver
+    D = 40.6; P = Pista(D + 1.5)
+    def piano(m, d=1.8, g=0.16):
+        n = int(d * SR); f = nota(m); return g * lp(sum(sine(f * k * (1 + 0.0004 * k * k), n) * a * env(n, 0.004, d * 0.45 / (0.6 + 0.4 * k), 0, 0.08) for k, a in ((1, 1), (2, 0.42), (3, 0.2), (4, 0.1))), 2300)
+    def frase(t0, paso, bajos, acordes, mel, v=1.0, vm=0.12):   # arpegio lento con la melodía encima
+        for i, (b, ac) in enumerate(zip(bajos, acordes)):
+            t = t0 + i * paso * 4; P.pon(t, piano(b, 2.8, 0.13), v); P.pon(t, pad(ac, paso * 4, 650, 0.5), 0.3 * v)
+            for k, m in enumerate(ac + [ac[1]]): P.pon(t + paso * k, piano(m, 1.5, 0.05), v)
+        for i, m in enumerate(mel):
+            if m: P.pon(t0 + 0.02 + i * paso, piano(m, 2.0, vm), v)
+    # 0-1.5 ilusión (mayor) · 1.55 se cae a menor
+    [P.pon(0.02 + i * 0.17, piano(m, 1.6, 0.08 + 0.006 * i)) for i, m in enumerate((60, 64, 67, 72, 76, 79))]; P.pon(0, pad([48, 60, 64, 67], 1.5, 900, 0.2), 0.5)
+    P.pon(1.55, piano(45, 3.0, 0.17)); P.pon(1.55, piano(52, 3.0, 0.1)); [P.pon(t, piano(m, 1.8, 0.11)) for t, m in ((1.72, 76), (2.35, 72), (3.0, 69))]; P.pon(1.6, cuerdas(69, 2.1, 0.022, 1600))
+    # 3.75-9 April, Diego y los cafés: tierno
+    frase(3.75, 0.43, (41, 48, 43), ([57, 60, 65], [55, 60, 64], [55, 59, 62]), (0, 72, 0, 69, 0, 76, 0, 72, 74, 0, 71, 67)); [P.pon(t, cuerdas(m, d, 0.02, 1700)) for t, m, d in ((6.5, 72, 1.0), (7.4, 71, 1.5))]
+    # 9-21.5 el hombre: golpe, zumbido grave, reloj muy flojo
+    P.pon(9.0, piano(33, 4.0, 0.2)); P.pon(9.0, piano(34, 4.0, 0.12)); P.pon(9.0, pad([33, 40], 12.4, 260, 0.8), 0.9)
+    for t, m in ((10.72, 45), (11.22, 46), (11.85, 57), (12.35, 58)): P.pon(t, piano(m, 1.2, 0.13))
+    for i in range(16): P.pon(13.1 + i * 0.5, tic(2300 if i % 2 else 1700, 0.05))
+    for t, m in ((15.2, 45), (16.8, 44), (18.45, 41), (20.9, 40)): P.pon(t, piano(m, 2.6, 0.12))
+    # 21.5-27.3 «pero han venido»: piano solo y un violín
+    frase(21.6, 0.46, (45, 41, 48), ([57, 60, 64], [57, 60, 65], [55, 60, 64]), (0, 0, 76, 0, 0, 72, 77, 0, 76, 0, 72, 0), 1.0, 0.1); [P.pon(t, cuerdas(m, d, 0.022, 1600)) for t, m, d in ((23.4, 72, 1.0), (24.3, 69, 1.5), (25.7, 67, 1.5))]
+    # 27.35-29.6 el bar a oscuras: tres notas
+    P.pon(27.35, piano(43, 3.2, 0.15)); P.pon(27.35, pad([43, 55, 59, 62], 2.3, 520, 0.4), 0.45); [P.pon(t, piano(m, 2.0, 0.1)) for t, m in ((27.8, 74), (28.6, 71), (29.2, 67))]
+    # 29.6-36.6 suena el pedido: caja de música y cuerda cálida
+    [P.pon(30.0 + i * 0.09, campana(m, 1.2, 0.045)) for i, m in enumerate((72, 76, 79, 84))]
+    for i, (b, ac) in enumerate(((48, (60, 64, 67)), (43, (59, 62, 67)), (45, (60, 64, 69)), (41, (60, 65, 69)))):
+        t = 30.85 + i * 1.44; P.pon(t, piano(b, 2.2, 0.12)); P.pon(t, pad(list(ac), 1.6, 900, 0.4), 0.4)
+        for k in range(4): P.pon(t + k * 0.36, campana((ac + (ac[1],))[k] + 12, 0.9, 0.032)); P.pon(t + k * 0.36, piano((ac + (ac[1],))[k], 1.2, 0.045))
+    [P.pon(t, cuerdas(m, 1.5, 0.018, 1500)) for t, m in ((31.6, 76), (33.7, 72), (35.1, 77))]
+    # 36.6-38.4 sonrisa · 38.4-40.6 CERRADO: el acorde se queda sin resolver
+    [P.pon(36.6 + i * 0.1, piano(m, 2.4, 0.1)) for i, m in enumerate((48, 60, 64, 67, 72, 76))]; P.pon(36.6, pad([48, 60, 64, 67, 72], 1.8, 1100, 0.3), 0.7); [P.pon(t, cuerdas(m, d, 0.03, 1900)) for t, m, d in ((36.7, 76, 0.9), (37.5, 79, 0.9))]
+    P.pon(38.4, piano(45, 2.4, 0.13)); P.pon(38.4, pad([45, 52, 57], 2.2, 420, 0.3), 0.6); P.pon(39.25, piano(33, 2.2, 0.2)); P.pon(39.25, piano(39, 2.2, 0.12)); P.pon(39.6, piano(75, 1.6, 0.08))
+    return P.x[:int(D * SR)]
 def guarda(x, dst):
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.9; d = int(0.011 * SR); L = x; R = np.concatenate([np.zeros(d), x[:-d]]) * 0.92 + x * 0.08
     pcm = (np.stack([L, R], 1) * 32767).astype(np.int16); tmp = dst + '.wav'
@@ -919,4 +953,4 @@ if __name__ == '__main__':
     tema, dst = sys.argv[1], sys.argv[2]
     if tema == 'thriller': guarda(thriller(), dst)
     else:
-        import json; q = json.loads(sys.argv[3]); guarda({'ultima_uva': ultima_uva, 'abuelo': abuelo, 'uva': uva, 'salva1': salva1, 'paloma': paloma, 'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas, 'raros': raros, 'loteria': loteria, 'papanoel': papanoel, 'salud': salud}.get(tema, intenso)(q), dst)
+        import json; q = json.loads(sys.argv[3]); guarda({'ultima_uva': ultima_uva, 'noches2': noches2, 'abuelo': abuelo, 'uva': uva, 'salva1': salva1, 'paloma': paloma, 'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas, 'raros': raros, 'loteria': loteria, 'papanoel': papanoel, 'salud': salud}.get(tema, intenso)(q), dst)
