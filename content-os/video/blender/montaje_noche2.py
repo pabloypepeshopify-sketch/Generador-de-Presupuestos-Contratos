@@ -3,12 +3,12 @@
 import os, sys, re, json, math, subprocess
 AQ = os.path.dirname(os.path.abspath(__file__)); os.environ['ABUELO'] = S = os.environ.get('NOCHE2', '/tmp/claude-0/s/395794575478/scratchpad/noche2/')
 sys.path.insert(0, AQ); import montaje_abuelo as MA; from montaje_abuelo import *
-M = MA.M; FIN = 40.6; src = open(AQ + '/noche2.py').read(); TOMAS = [(m[0], float(m[1]), float(m[2])) for m in re.findall(r"(s\d\d)=\(([\d.]+), ([\d.]+), s", src[src.index('TOMAS = '):])]
+M = MA.M; FIN = 45.4; src = open(AQ + '/noche2.py').read(); TOMAS = [(m[0], float(m[1]), float(m[2])) for m in re.findall(r"(s\d\d)=\(([\d.]+), ([\d.]+), s", src[src.index('TOMAS = '):])]
 M.TOMAS, M.VAPOR = TOMAS, {}; M.VOZ = json.load(open(AQ + '/../voces/siete_noches2.json')); M.FRIO = {'s02', 's05', 's06', 's07', 's08', 's09', 's10', 's11', 's13', 's18'}
-CAM = dict(s01=(1.06, 1.0, 0, 0, 0, 0), s02=(1.0, 1.32, 0, 0, 0, 150), s03=(1.0, 1.08, 0, 0, 0, 0), s04=(1.0, 1.13, 0, 0, 0, 10), s05=(1.0, 1.08, 0, 0, 0, 0), s06=(1.02, 1.12, 10, 0, -14, 0), s07=(1.12, 1.02, 0, 0, 0, 0), s08=(1.0, 1.12, 0, 0, 0, 0), s09=(1.0, 1.15, 0, 0, 0, -20), s10=(1.0, 1.13, 0, 0, 0, 0), s11=(1.0, 1.12, 0, 0, -14, 0), s12=(1.0, 1.14, 0, 0, 0, 0), s13=(1.16, 1.0, 0, 0, 0, 0), s14=(1.0, 1.1, 0, 0, 20, 0), s15=(1.0, 1.14, 0, 0, 0, 0), s16=(1.0, 1.12, 0, 0, 0, 0), s17=(1.0, 1.14, 0, 0, 0, 0), s18=(1.05, 1.16, 20, 0, 80, 0)); M.CAM = MA.CAM = CAM
-M.SEMB = MA.SEMB = {'s05': .5}; MA.COCHE = set(); M.COL = dict(a='#ffe14d', h='#ff8d7a', n='#ff9ed2'); M.CLAVES = {'cien', 'dos', 'gracias', 'seis', 'cerramos', 'venido', 'luz', 'carmen', 'alguien', 'aquí', 'otro', 'cierras'}; M.GR = M.grupos()
-M.SUB = {n: (W / 2, y, 920) for n, y in dict(s01=1500, s02=1500, s03=1560, s04=1660, s07=1500, s08=1500, s09=1500, s10=1690, s11=1500, s12=1540, s13=1500, s15=1540, s16=1540).items()}
-JU = {'s02', 's03', 's07', 's13', 's16', 's18', 's05', 's09'}   # se ve el suelo o un letrero: fondo y muñecos van a la vez
+CAM = dict(s01=(1.06, 1.0, 0, 0, 0, 0), s02=(1.0, 1.32, 0, 0, 0, 150), s03=(1.0, 1.08, 0, 0, 0, 0), s04=(1.0, 1.13, 0, 0, 0, 10), s05=(1.0, 1.08, 0, 0, 0, 0), s06=(1.02, 1.12, 10, 0, -14, 0), s07=(1.12, 1.02, 0, 0, 0, 0), s08=(1.0, 1.12, 0, 0, 0, 0), s09=(1.0, 1.15, 0, 0, 0, -20), s10=(1.0, 1.13, 0, 0, 0, 0), s11=(1.0, 1.12, 0, 0, -14, 0), s12=(1.0, 1.14, 0, 0, 0, 0), s13=(1.16, 1.0, 0, 0, 0, 0), s14=(1.0, 1.1, 0, 0, 20, 0), s15=(1.0, 1.14, 0, 0, 0, 0), s16=(1.0, 1.12, 0, 0, 0, 0), s17=(1.0, 1.14, 0, 0, 0, 0), s18=(1.05, 1.16, 20, 0, 80, 0), s19=(1.0, 1.1, 0, 0, 0, 0)); M.CAM = MA.CAM = CAM
+M.SEMB = MA.SEMB = {'s05': .5}; MA.COCHE = set(); M.COL = dict(a='#ffe14d', h='#ff8d7a', n='#ff9ed2'); M.CLAVES = {'cien', 'dos', 'gracias', 'seis', 'cerramos', 'venido', 'luz', 'carmen', 'alguien', 'aquí', 'otro', 'cierras', 'silla', '«yo»', 'siguiente'}; M.GR = M.grupos()
+M.SUB = {n: (W / 2, y, 920) for n, y in dict(s01=1500, s02=1500, s03=1560, s04=1660, s07=1500, s08=1500, s09=1500, s10=1690, s11=1500, s12=1540, s13=1500, s15=1540, s16=1540, s19=1600).items()}
+JU = {'s02', 's03', 's07', 's13', 's16', 's18', 's05', 's09', 's19'}   # se ve el suelo o un letrero: fondo y muñecos van a la vez
 def escena(t):
     n, a, b = M.toma(t); I = M.info(n); z, dx, dy = M.camara(n, a, b, t); v = t - a; l = M.fija(n, 'lejos'); iq = int((t - I['t0']) * I['fps'] + 1e-6); q = I['cuadros'][min(len(I['cuadros']) - 1, max(0, iq))]; c = M.fija(n, 'cerca'); el = W / l.shape[1]
     if n == 's05' and .16 < v < .8: k = math.exp(-(v - .16) * 7); dx += 24 * k * math.sin(v * 60); dy += 30 * k * math.cos(v * 47); z *= 1 + .05 * k
@@ -65,13 +65,15 @@ def rotulos(im, n, a, b, v, q, X, t):
         im = im * .45 + o * .55
     if n == 's14': im = pega(im, pildora('¡PEDIDO NUEVO!', 88, AM, NE, 26, 38, 20), W / 2, 200, bote((v - .12) / .26), 1, -.02)
     if n == 's16': (x, y), (x2, y2) = X(q['cab'][0]), X(q['cab'][1]); s_ = 1 - ease((v - 1.9) / .2); im = tag(im, AR, 310, 285, x, y, (v - .1) / .25, ROSA, 54, s_); im = tag(im, DR, 800, 400, x2, y2, (v - .25) / .25, AZUL, 54, s_)
+    if n == 's19':
+        p = 1 + .05 * max(0, math.sin((v - 2.1) * 7)) * (v > 2.1); im = pega(im, pildora('COMENTA «YO»', 140, RO, BL, 32, 46, 22), W / 2, 225, bote((v - .12) / .28) * p, 1, -.02); im = pega(im, pildora('Y SALES EN EL SIGUIENTE', 66, NE, BL, 24, 38, 18), W / 2, 385, bote((v - .3) / .28))
     return contador(im, t)
 def cuadro(t):
     im, n, a, b, v, q, X = escena(t); im = M.subtitulos(rotulos(im, n, a, b, v, q, X, t), t)
     if v < .08 and n == 's05': im = im + (1 - im) * .35 * (1 - v / .08)
     return (np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)
 M.cuadro = cuadro
-EF = [('puerta', 0, .4), ('ding', .08, .22), ('zas', 1.42, .05), ('grillo', 2.2, .22), ('pop', 3.93, .35), ('pop', 5.08, .35), ('clink', 7.05, .4), ('clink', 7.17, .25), ('puerta', 9.1, .8), ('hit', 9.16, .4), ('copa2', 9.2, .12), ('tap', 10.72, .5), ('tap', 11.22, .5), ('sello', 11.85, .4), ('sello', 12.35, .4), ('papel', 15.25, .3), ('sello', 15.4, .25), ('latido', 18.5, .4), ('latido', 19.5, .4), ('latido', 20.9, .3), ('pop', 22.56, .18), ('tick', 24.6, 1.0), ('buzz', 24.64, .08), ('grillo', 28.7, .16), ('ding', 29.7, .6), ('ding', 29.88, .35), ('tap', 31.34, .7), ('ding', 31.38, .25), ('clink', 34.6, .2), ('papel', 38.85, .3), ('sello', 39.22, .5), ('hit', 39.24, .25), ('latido', 39.8, .4)]
+EF = [('puerta', 0, .4), ('ding', .08, .22), ('zas', 1.42, .05), ('grillo', 2.2, .22), ('pop', 3.93, .35), ('pop', 5.08, .35), ('clink', 7.05, .4), ('clink', 7.17, .25), ('puerta', 9.1, .8), ('hit', 9.16, .4), ('copa2', 9.2, .12), ('tap', 10.72, .5), ('tap', 11.22, .5), ('sello', 11.85, .4), ('sello', 12.35, .4), ('papel', 15.25, .3), ('sello', 15.4, .25), ('latido', 18.5, .4), ('latido', 19.5, .4), ('latido', 20.9, .3), ('pop', 22.56, .18), ('tick', 24.6, 1.0), ('buzz', 24.64, .08), ('grillo', 28.7, .16), ('ding', 29.7, .6), ('ding', 29.88, .35), ('tap', 31.34, .7), ('ding', 31.38, .25), ('clink', 34.6, .2), ('papel', 38.85, .3), ('sello', 39.22, .5), ('hit', 39.24, .25), ('latido', 39.8, .4), ('pop', 40.72, .35), ('pop', 40.9, .2), ('ding', 42.75, .3)]
 def sonido(ent, sal, fondo=False):
     D = AQ + '/../'; ef = [e for e in EF if os.path.exists(D + f'.sfx/{e[0]}.wav')]; [print('falta', e[0]) for e in EF if e not in ef]; ins = ['-i', D + 'voces/siete_noches2.mp3', '-i', D + 'musica/noches2.mp3']; baja = "volume='0.5*(1-0.55*between(t,9.8,21.4))*(1-0.3*between(t,27.3,29.6))':eval=frame"
     f = [f'[1:a]aformat=sample_rates=44100:channel_layouts=stereo,apad=whole_dur={FIN},asplit=2[voz0][sc]', f'[voz0]acompressor=threshold=0.07:ratio=2.5:attack=6:release=120:makeup=1.5,volume={0 if fondo else 1}[voz]', f'[2:a]aformat=sample_rates=44100:channel_layouts=stereo,{baja}[m0]', '[m0][sc]sidechaincompress=threshold=0.04:ratio=3.2:attack=15:release=300[mus]']; et = '[voz][mus]'

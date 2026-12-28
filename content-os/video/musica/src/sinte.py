@@ -910,7 +910,7 @@ def ultima_uva(cues):  # «No te comas la última uva» 1: susto → motivo de m
     misterio_(34.4, 0, 4, 0.55); P.pon(36.85, metal([57, 60, 63, 68], 0.3, 0.04)); tremolo(84, 37.9, 39.95, 0.02); tremolo(85, 38.4, 39.95, 0.022); P.pon(38.2, riser(1.75, 0.32))
     return P.x[:int(D * SR)]
 def noches2(cues):  # «7 noches» 2: piano suave desde el principio → se queda solo → casi silencio con el hombre del traje (zumbido grave y reloj) → piano con violín → caja de música en la barra → acorde cálido → última nota sin resolver
-    D = 40.6; P = Pista(D + 1.5)
+    D = 45.4; P = Pista(D + 1.5)
     def piano(m, d=1.8, g=0.16):
         n = int(d * SR); f = nota(m); return g * lp(sum(sine(f * k * (1 + 0.0004 * k * k), n) * a * env(n, 0.004, d * 0.45 / (0.6 + 0.4 * k), 0, 0.08) for k, a in ((1, 1), (2, 0.42), (3, 0.2), (4, 0.1))), 2300)
     def frase(t0, paso, bajos, acordes, mel, v=1.0, vm=0.12):   # arpegio lento con la melodía encima
@@ -942,6 +942,8 @@ def noches2(cues):  # «7 noches» 2: piano suave desde el principio → se qued
     # 36.6-38.4 sonrisa · 38.4-40.6 CERRADO: el acorde se queda sin resolver
     [P.pon(36.6 + i * 0.1, piano(m, 2.4, 0.1)) for i, m in enumerate((48, 60, 64, 67, 72, 76))]; P.pon(36.6, pad([48, 60, 64, 67, 72], 1.8, 1100, 0.3), 0.7); [P.pon(t, cuerdas(m, d, 0.03, 1900)) for t, m, d in ((36.7, 76, 0.9), (37.5, 79, 0.9))]
     P.pon(38.4, piano(45, 2.4, 0.13)); P.pon(38.4, pad([45, 52, 57], 2.2, 420, 0.3), 0.6); P.pon(39.25, piano(33, 2.2, 0.2)); P.pon(39.25, piano(39, 2.2, 0.12)); P.pon(39.6, piano(75, 1.6, 0.08))
+    # 40.6-45.4 la silla que te guarda: vuelve la luz, tierno
+    frase(40.6, 0.4, (48, 41, 43), ([60, 64, 67], [60, 65, 69], [59, 62, 67]), (76, 0, 79, 0, 77, 0, 76, 72, 74, 0, 0, 0), 1.0, 0.11); P.pon(43.8, piano(48, 1.8, 0.12)); P.pon(44.6, piano(72, 1.2, 0.09))
     return P.x[:int(D * SR)]
 def guarda(x, dst):
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.9; d = int(0.011 * SR); L = x; R = np.concatenate([np.zeros(d), x[:-d]]) * 0.92 + x * 0.08

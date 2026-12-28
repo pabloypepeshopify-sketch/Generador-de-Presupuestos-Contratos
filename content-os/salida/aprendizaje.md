@@ -224,6 +224,9 @@ daño (como dar uvas a un perro), se aclara en el comentario fijado, que además
 - **En YouTube comentaron dos personas en el de las 100 sillas**: el usuario quiere segunda parte («solo han venido dos»). Son April y Diego, los únicos entre las tres plataformas. Guion: `guion-7-noches-2.md` (con su arroba completo; nada de croquetas). También listo: `guion-la-tele.md`.
 - **«No te comas la última uva», parte 1** (hecho el 28 dic. 2026; `videos/ultima-uva-1.mp4`, 40 s): historia en tres partes que se decide en comentarios (29, 30 y 31 dic.). Guion y pistas en `guion-ultima-uva.md`.
   Detalle para comentar: todo el bar está congelado, pero la abuela mueve los ojos y parpadea. Pistas: el cocinero esconde el móvil, la cajita morada, la uva que brilla. Resultado: pendiente.
-- **«7 noches», parte 2** (hecho el 28 dic. 2026; `videos/7-noches-2.mp4`, 40,6 s): triste y sencillo, como pidió el usuario. Solo vinieron dos y salen con su arroba completo.
+- **«7 noches», parte 2** (hecho el 28 dic. 2026; `videos/7-noches-2.mp4`, 45,4 s): triste y sencillo, como pidió el usuario. Solo vinieron dos y salen con su arroba completo.
   Arranca con la puerta abriéndose de golpe y Julián ilusionado (regla del primer segundo). La tarjeta sale solo al final, como un gesto de cariño.
   Detalle para comentar: Julián deja la luz encendida y no sabe que fuera el cartel dice CERRADO. Resultado: pendiente.
+  **Fallo mío que corrigió el usuario:** la primera versión acababa en CERRADO sin pedir el comentario, y la serie va justo de eso. Ahora cierra con la silla «RESERVADO ¿TÚ?» y «Comenta "yo" y sales en el siguiente vídeo», con voz y en grande.
+  → **Regla:** si la serie depende de que la gente comente, el vídeo termina pidiéndolo con voz y texto. Comprobarlo en el guion, no solo en el comentario fijado.
+- **Formato por probar (lo pide el usuario, 28 dic. 2026): hablarle a la persona que mira**, «imagina que tú…», «tú estás en…». El protagonista es quien ve el vídeo, con cámara en primera persona.

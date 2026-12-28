@@ -76,6 +76,7 @@ def principal(TOMAS):
         if o.name.split('.')[0] in e.get('tapan', ()): o.visible_camera = o.is_holdout = True   # tapa a los muñecos pero se queda en el fondo
         if o.name.startswith(('botella', 'etiqueta', 'tapon')): o.hide_render = True
     for m in bpy.data.materials: m.cycles.emission_sampling = 'NONE'
+    TR = [int(x) for x in os.environ.get('TROZO', '0/1').split('/')]   # «k/n»: esta copia solo hace uno de cada n cuadros
     c.samples = 2 if rapido else 4; c.use_adaptive_sampling = False; c.use_light_tree = False; c.max_bounces = 3; c.diffuse_bounces = c.glossy_bounces = c.transmission_bounces = 1; c.denoising_quality = 'FAST'
     sc.render.resolution_percentage = RES; sc.render.film_transparent = True; im.color_mode = 'RGBA'; sc.render.use_border = sc.render.use_crop_to_border = True; nf = int(math.ceil((t1 - t0) * info['fps'] - 1e-6)); q1 = time.time(); ar = 0; w_, h_ = W * RES // 100, H * RES // 100
     for i in range(nf):
@@ -86,7 +87,7 @@ def principal(TOMAS):
         x0, x1, y0, y1 = max(0, min(xs) - 26), min(W, max(xs) + 26), max(0, min(ys) - 26), min(H, max(ys) + 26); q = dict(t=round(t, 4), f=None)
         if x1 - x0 > 8 and y1 - y0 > 8:
             X0, X1, Y0, Y1 = int(x0 / W * w_), min(w_, int(x1 / W * w_) + 1), int((1 - y1 / H) * h_), min(h_, int((1 - y0 / H) * h_) + 1); r_ = sc.render; r_.border_min_x, r_.border_max_x, r_.border_min_y, r_.border_max_y = (X0 + .01) / w_, (X1 + .01) / w_, (Y0 + .01) / h_, (Y1 + .01) / h_
-            r_.filepath = d + f'm{i:03d}.png'; bpy.ops.render.render(write_still=True); q.update(f=f'm{i:03d}.png', x=X0 / w_, y=(h_ - Y1) / h_, w=w_, h=h_); ar += (X1 - X0) * (Y1 - Y0) / 1e6
+            r_.filepath = d + f'm{i:03d}.png'; i % TR[1] == TR[0] and bpy.ops.render.render(write_still=True); q.update(f=f'm{i:03d}.png', x=X0 / w_, y=(h_ - Y1) / h_, w=w_, h=h_); ar += (X1 - X0) * (Y1 - Y0) / 1e6
         if 'cabeza' in e: q['cab'] = [px(m.cara.matrix_world @ Vector((0, 0, .34))) for m in e['cabeza']]
         if e.get('andan'): q['pies'] = [px((o.matrix_world.translation.x, o.matrix_world.translation.y, 0)) + [px((o.matrix_world.translation.x + .2, o.matrix_world.translation.y, 0))[0]] for o in [m.root for m in MUNS if any(z in A for z in m.todos())]]
         if 'sombras' in e: q['som'] = [px(p) + px((p[0] + r_, p[1], p[2]))[:1] + px((p[0], p[1] - r_, p[2]))[1:] + [alt] for p, r_, alt in e['sombras']()]   # sombra de lo que se desliza (la pinta el montaje)
