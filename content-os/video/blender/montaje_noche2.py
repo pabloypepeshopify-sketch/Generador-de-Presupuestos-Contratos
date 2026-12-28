@@ -66,7 +66,7 @@ def rotulos(im, n, a, b, v, q, X, t):
     if n == 's14': im = pega(im, pildora('¡PEDIDO NUEVO!', 88, AM, NE, 26, 38, 20), W / 2, 200, bote((v - .12) / .26), 1, -.02)
     if n == 's16': (x, y), (x2, y2) = X(q['cab'][0]), X(q['cab'][1]); s_ = 1 - ease((v - 1.9) / .2); im = tag(im, AR, 310, 285, x, y, (v - .1) / .25, ROSA, 54, s_); im = tag(im, DR, 800, 400, x2, y2, (v - .25) / .25, AZUL, 54, s_)
     if n == 's19':
-        p = 1 + .05 * max(0, math.sin((v - 2.1) * 7)) * (v > 2.1); im = pega(im, pildora('COMENTA «YO»', 140, RO, BL, 32, 46, 22), W / 2, 225, bote((v - .12) / .28) * p, 1, -.02); im = pega(im, pildora('Y SALES EN EL SIGUIENTE', 66, NE, BL, 24, 38, 18), W / 2, 385, bote((v - .3) / .28))
+        p = 1 + .05 * max(0, math.sin((v - 2.1) * 7)) * (v > 2.1); im = pega(im, pildora('COMENTA «YO»', 112, RO, BL, 32, 46, 22), W / 2, 225, bote((v - .12) / .28) * p, 1, -.02); im = pega(im, pildora('Y SALES EN EL SIGUIENTE', 66, NE, BL, 24, 38, 18), W / 2, 385, bote((v - .3) / .28))
     return contador(im, t)
 def cuadro(t):
     im, n, a, b, v, q, X = escena(t); im = M.subtitulos(rotulos(im, n, a, b, v, q, X, t), t)
