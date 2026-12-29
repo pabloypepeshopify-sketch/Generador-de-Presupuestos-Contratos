@@ -3,7 +3,7 @@
 import os, sys, re, json, math, subprocess
 AQ = os.path.dirname(os.path.abspath(__file__)); os.environ['UVA12'] = S = os.environ.get('UVA22', '/tmp/claude-0/s/395794575478/scratchpad/uva22/')
 sys.path.insert(0, AQ); import montaje_uva12 as Q; from montaje_uva12 import *
-FIN = 38.6; src = open(AQ + '/uva22.py').read(); TOMAS = [(m[0], float(m[1]), float(m[2])) for m in re.findall(r"(s\d\d)=\(([\d.]+), ([\d.]+), s", src[src.index('TOMAS = '):])]
+FIN = 38.1; src = open(AQ + '/uva22.py').read(); TOMAS = [(m[0], float(m[1]), float(m[2])) for m in re.findall(r"(s\d\d)=\(([\d.]+), ([\d.]+), s", src[src.index('TOMAS = '):])]
 V0 = json.load(open(AQ + '/../voces/ultima_uva2.json')); M.TOMAS = TOMAS
 for p in V0:
     if p['q'] == 'h' and 'NOOO' in p['p']: p['fin'] = 22.42
@@ -38,7 +38,7 @@ def escena(t):
         for t0 in (10.2, 11.05, 11.62, 12.06, 12.62):
             if 0 <= t - t0 < .3: e_ = math.exp(-(t - t0) * 11); z *= 1 + .075 * e_; dx += 16 * e_ * math.sin((t - t0) * 50)
     if n == 's19' and t > 35.75: z *= 1 + .05 * ease((t - 35.75) / .2)
-    if n == 's19' and t > 37.9: e_ = ease((t - 37.9) / .7); z *= 1 + .1 * e_ * e_
+    if n == 's19' and t > 37.4: e_ = ease((t - 37.4) / .7); z *= 1 + .1 * e_ * e_
     if n in ('s01', 's02', 's03', 's07', 's09', 's18', 's19'): zl = z
     X = lambda p: ((p[0] / I['W'] * W - W / 2) * z + W / 2 + dx, (p[1] / I['H'] * H - H / 2) * z + H / 2 + dy); pf = 1 if zl == z else .45
     im = mover(l, 0, 0, el, zl, dx * pf, dy * pf, 0, cv2.BORDER_REPLICATE)[..., :3]
@@ -56,7 +56,7 @@ def escena(t):
     if n in MSG: im = Q.tapa_movil(im, I, X, n, t, v)
     im = M.color(im if hielo else M.polvo(im, t, n), n, t)
     if n == 's03' and v < .3: im = grieta(im, .82 * (1 - ease(v / .3)))   # y todo vuelve a tener color
-    if n in ('s16', 's18', 's19', 's11') and q.get('ptos'): e_ = {'s16': 27, 's18': 13, 's19': 24, 's11': 33}[n] * z; x, y = X(q['ptos'][0]); im = anillo(im, x + e_ * .72, y + e_ * 1.15, t, {'s16': .55 * ease((v - .5) / .4), 's18': .4, 's19': .6, 's11': .3}[n], e_)
+    if n in ('s16', 's18', 's19', 's11') and q.get('ptos'): e_ = {'s16': 27, 's18': 13, 's19': 24, 's11': 33}[n] * z; x, y = X(q['ptos'][0]); im = anillo(im, x + e_ * .72, y + e_ * 1.15, t, {'s16': .75 * ease((v - .5) / .4), 's18': .4, 's19': .85, 's11': .35}[n], e_)
     return im, n, a, b, v, q, X
 def rotulos(im, n, a, b, v, q, X, t):
     if t < 3.95:
@@ -79,7 +79,7 @@ def cuadro(t):
 M.cuadro = cuadro
 EF = [('hit', 0, .2), ('tick', .3, .2), ('tick', .8, .2), ('whoosh', 1.0, .3), ('clink', 1.18, .16), ('tap', 1.93, .7), ('clink', 1.95, .3), ('ding', 2.3, .16), ('pop', 2.5, .15), ('riser', 3.3, .16), ('petardo', 3.97, .25), ('murmullo3', 3.98, .5), ('matasuegras', 4.1, .28), ('murmullo2', 5.0, .16), ('trago', 5.6, .3), ('ding', 5.8, .3), ('rayado', 6.0, .3), ('hit', 6.05, .3), ('zas', 7.55, .2), ('murmullo2', 7.6, .22), ('matasuegras', 8.3, .16),
  ('zas', 9.12, .2), ('rueda', 9.15, .3), ('tap', 9.42, .4), ('rueda', 10.2, .3), ('tap', 10.5, .4), ('rueda', 10.86, .3), ('zas', 11.0, .2), ('zas', 11.42, .16), ('tap', 11.62, .4), ('zas', 11.94, .16), ('tap', 12.14, .4), ('zas', 12.42, .16), ('tap', 12.6, .4), ('whoosh', 12.72, .5), ('rueda', 12.74, .35), ('buzz', 13.12, .45), ('latido', 13.2, .3), ('latido', 14.3, .3), ('boing', 15.8, .16), ('hit', 15.8, .22), ('whoosh', 16.18, .1), ('silbido', 16.75, .1), ('rueda', 17.35, .4), ('tap', 17.71, .5), ('ding', 17.8, .3), ('pop', 18.78, .3),
- ('ding', 20.1, .16), ('latido', 20.1, .6), ('latido', 20.7, .65), ('hit', 21.25, .35), ('hit', 22.45, .35), ('ptu', 23.74, .5), ('pop', 23.75, .4), ('whoosh', 23.8, .35), ('silbido', 24.3, .16), ('ding', 24.8, .75), ('tap', 24.8, .7), ('whoosh', 24.88, .3), ('boing', 25.59, .16), ('trago', 30.12, .5), ('zas', 28.7, .15), ('hit', 30.5, .15), ('latido', 31.0, .45), ('latido', 31.8, .45), ('latido', 32.45, .3), ('pop', 32.8, .3), ('pop', 34.05, .3), ('hit', 35.75, .2), ('latido', 37.3, .45), ('latido', 37.8, .5), ('latido', 38.2, .5), ('tick', 37.5, .3), ('tick', 38.0, .35), ('tick', 38.4, .35)] + [('campanada', d, .6 if i in (0, 8, 10) else .3) for i, d in enumerate(DONG)]
+ ('ding', 20.1, .16), ('latido', 20.1, .6), ('latido', 20.7, .65), ('hit', 21.25, .35), ('hit', 22.45, .35), ('ptu', 23.74, .5), ('pop', 23.75, .4), ('whoosh', 23.8, .35), ('silbido', 24.3, .16), ('ding', 24.8, .75), ('tap', 24.8, .7), ('whoosh', 24.88, .3), ('boing', 25.59, .16), ('trago', 30.12, .5), ('zas', 28.7, .15), ('hit', 30.5, .15), ('latido', 31.0, .45), ('latido', 31.8, .45), ('latido', 32.45, .3), ('pop', 32.8, .3), ('pop', 34.05, .3), ('hit', 35.75, .2), ('latido', 37.3, .45), ('latido', 37.7, .5), ('tick', 37.5, .3), ('tick', 37.9, .35)] + [('campanada', d, .6 if i in (0, 8, 10) else .3) for i, d in enumerate(DONG)]
 def sonido(ent, sal, fondo=False):
     D = AQ + '/../'; ef = [e for e in EF if os.path.exists(D + f'.sfx/{e[0]}.wav')]; [print('falta', e[0]) for e in EF if e not in ef]; ins = ['-i', D + 'voces/ultima_uva2.mp3', '-i', D + 'musica/ultima_uva2.mp3']; f = [f'[1:a]aformat=sample_rates=44100:channel_layouts=stereo,apad=whole_dur={FIN},asplit=2[voz0][sc]', f'[voz0]acompressor=threshold=0.07:ratio=2.5:attack=6:release=120:makeup=1.5,volume={0 if fondo else 1}[voz]', '[2:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.6[m0]']; et = ''
     for i, (n, t, g) in enumerate(ef): ins += ['-i', D + f'.sfx/{n}.wav']; f.append(f'[{i+3}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume={g},{"atrim=0:2.2,afade=t=out:st=1.2:d=1," if n == "campanada" else ""}adelay={int(t*1000)}:all=1[e{i}]'); et += f'[e{i}]'
