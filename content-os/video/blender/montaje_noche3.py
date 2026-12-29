@@ -52,6 +52,7 @@ PIDE = dict(s04='PIDIÓ TOCAR SAXO Y PIANO', s05='PIDIÓ SER EL BARMAN', s06='PI
 # toma: (nombre, cabeza, x, y, retraso, color, tamaño)
 QUIEN = dict(s04=[('@mariangel_fer.15', 0, 370, 330, .05, ROSA, 58), ('@ferrann0902', 1, 775, 440, .35, NA, 52)], s05=[('@erikdetresnombres', 0, W / 2, 340, .05, AZUL, 66)], s06=[('@brandon_r308', 0, 330, 370, .05, NA, 56), ('Chap', 1, 880, 500, .5, MO, 76)],
  s07=[(MESERO, 0, W / 2, 330, .05, ROSA, 60), ('Bruno', 1, 220, 560, .3, AZUL, 64), ('Cayeelopez_01', 2, 830, 570, .95, NA, 52)], s08=[('@benjitaamaro15', 0, 350, 350, .05, VE, 56), ('@fqplanner', 1, 800, 480, .55, NA, 56)], s09=[('Mathi', 0, 215, 480, .05, NA, 66), ('Murciélago', 1, 850, 480, .15, MO, 58), (SERPIENTE, 2, W / 2, 335, .3, VE, 54)])
+I14 = (.8, .33); info_ = lambda n: M.info(n)   # el sombrero de Andrés en la toma de la corbata
 def rotulos(im, n, a, b, v, q, X, t):
     if n == 's01': im = pega(im, pildora('¡NO VA A VENIR', 112, NE, BL, 28, 40, 20), W / 2, 200, 1 + .05 * math.exp(-t * 6) * math.sin(t * 28)); im = pega(im, pildora('NADIE!', 190, RO, BL, 34, 56, 22), W / 2, 385, 1 + .08 * max(0, 1 - abs(t - .85) / .2), 1, -.02)
     if n in PIDE:
@@ -60,6 +61,7 @@ def rotulos(im, n, a, b, v, q, X, t):
     if n == 's10' and v > 1.05: im = pega(im, pildora('44', 230, GRIS, BL, 40, 60, 20), W / 2, 330, bote((v - 1.05) / .25))
     if n == 's12': im = pega(im, pildora('QUEDAN 5 DÍAS', 108, RO, BL, 30, 44, 22), W / 2, 240, bote((v - .3) / .25), 1, -.015)
     if n == 's13': im = pega(im, pildora('FALTAN 56', 130, RO, BL, 30, 46, 22), W / 2, 250, bote((v - .55) / .25), 1, .015)
+    if n == 's14': px, py = X((I14[0] * info_(n)['W'], I14[1] * info_(n)['H'])); im = tag(im, SERPIENTE, 700, 300, px, py, (v - .1) / .22, VE, 60)
     if n == 's15': p = 1 + .05 * max(0, math.sin((v - 1) * 8)) * (v > 1); im = pega(im, pildora('COMENTA «YO»', 118, RO, BL, 32, 46, 22), W / 2, 225, bote((v - .02) / .22) * p, 1, -.02); im = pega(im, pildora('Y PIDE LO QUE QUIERAS', 72, NE, BL, 24, 38, 18), W / 2, 390, bote((v - .2) / .25))
     return im
 def cuadro(t):
