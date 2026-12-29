@@ -2,8 +2,8 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 S = os.environ.get('UVA12', '/tmp/claude-0/s/395794575478/scratchpad/uva12/'); T = S + 'tex/'; f = lambda n, s: ImageFont.truetype(f'/usr/share/fonts/opentype/inter/Inter-{n}.otf', s)
-MEN = {1: ['NO TE', 'COMAS LA', 'ÚLTIMA', 'UVA'], 2: ['NO SE LO', 'DIGAS', 'A TU', 'NOVIO'], 3: ['LLEVA TRES', 'MESES', 'PREPARÁNDOLO']}
-CLA = {'ÚLTIMA', 'UVA', 'NOVIO', 'PREPARÁNDOLO'}
+MEN = {1: ['NO TE', 'COMAS LA', 'ÚLTIMA', 'UVA'], 2: ['NO SE LO', 'DIGAS', 'A TU', 'NOVIO'], 3: ['LLEVA TRES', 'MESES', 'PREPARÁNDOLO'], 4: ['Y PONTE', 'RECTA', 'QUE TE', 'VEO']}
+CLA = {'ÚLTIMA', 'UVA', 'NOVIO', 'PREPARÁNDOLO', 'RECTA', 'VEO'}
 def mensaje(i, k):
     """Mensaje i con las k primeras palabras escritas; cada línea crece hasta llenar el globo."""
     W, H = 930, 1971; im = Image.open(T + 'carta0.png').convert('RGB').resize((W, H)).filter(ImageFilter.GaussianBlur(16)).point(lambda v: int(v * .42)); d = ImageDraw.Draw(im); L = MEN[i]; F = []
