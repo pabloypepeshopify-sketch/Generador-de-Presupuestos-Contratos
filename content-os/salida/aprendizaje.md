@@ -239,4 +239,7 @@ daño (como dar uvas a un perro), se aclara en el comentario fijado, que además
   → **Hay que cumplir:** todos los que comentaron salen con su arroba. Si se cumple, puede ser el formato de crecimiento.
   **Corrección del usuario al guion de la parte 3:** «¡Habéis venido!» y una lista de nombres no dan intriga.
   → **Regla:** antes de mandar un guion, comprobar qué pregunta abierta tiene en el segundo 1 alguien que no conoce la serie y en qué segundo se responde (al final). Sacar a los que comentan no basta: tienen que formar parte del misterio.
+- **«7 noches», parte 3** (hecho el 29 dic. 2026; `videos/7-noches-3.mp4`, 31 s): idea del usuario. Julián llora 1,4 s, ve que ha venido gente y la cámara recorre el bar con los 44 nombres.
+  Luego se cumple lo que pidió cada uno (con su nombre encima), vuelve el del traje y una serpiente le roba la corbata. Cierra con COMENTA «YO» Y PIDE LO QUE QUIERAS.
+  Detalle para comentar: la serpiente ladrona. Qué mirar: tiempo medio (la parte 2 hizo 10 s de 39) y cuánta gente pide cosas. Resultado: pendiente.
 - **Formato por probar (lo pide el usuario, 28 dic. 2026): hablarle a la persona que mira**, «imagina que tú…», «tú estás en…». El protagonista es quien ve el vídeo, con cámara en primera persona.

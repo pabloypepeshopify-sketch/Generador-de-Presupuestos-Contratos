@@ -4,7 +4,7 @@ import os, sys, re, json, math, subprocess
 AQ = os.path.dirname(os.path.abspath(__file__)); os.environ['NOCHE2'] = S = os.environ.get('NOCHE3', '/tmp/claude-0/s/395794575478/scratchpad/noche3/')
 sys.path.insert(0, AQ); import montaje_noche2 as B; from montaje_noche2 import *; from gente3 import AR, DR, MESERO, SERPIENTE
 FIN = 31.0; src = open(AQ + '/noche3.py').read(); TOMAS = [(m[0], float(m[1]), float(m[2])) for m in re.findall(r"(s\d\d)=\(([\d.]+), ([\d.]+), s", src[src.index('TOMAS = '):])]
-V0 = json.load(open(AQ + '/../voces/siete_noches3.json')); [p.update(fin=min(p['fin'], 25.98)) for p in V0 if p['q'] == 'h' and p['t'] > 25]; M.TOMAS = TOMAS; M.VOZ = [p for p in V0 if p['q'] != 'm']; M.FRIO = {'s10', 's11', 's12', 's13'}; M.VAPOR = {}
+V0 = json.load(open(AQ + '/../voces/siete_noches3.json')); [p.update(fin=min(p['fin'], 25.98)) for p in V0 if p['q'] == 'h' and p['t'] > 25]; [p.update(fin=18.2) for p in V0 if p['p'] == 'galleta!']; M.TOMAS = TOMAS; M.VOZ = [p for p in V0 if p['q'] != 'm']; M.FRIO = {'s10', 's11', 's12', 's13'}; M.VAPOR = {}
 CAM = {n: (1.0, 1.1, 0, 0, 0, 0) for n, _, _ in TOMAS}; CAM.update(s01=(1.05, 1.16, 0, 0, 0, 0), s02=(1.0, 1.16, 0, 0, 0, 0), s10=(1.0, 1.1, 0, 0, 0, 0), s11=(1.02, 1.16, 0, 0, 0, 0), s13=(1.0, 1.1, 0, 0, 0, 0), s15=(1.0, 1.07, 0, 0, 0, 0)); M.CAM = CAM; M.SEMB = {'s08': .25}
 M.COL = dict(a='#ffe14d', h='#ff8d7a', n='#8fe3ff'); M.CLAVES = {'nadie', 'música', 'latte', 'cola', 'maracuyá', 'curry', 'galleta', 'cuarenta', 'cuatro', 'cinco', 'cincuenta', 'seis', 'ayudas', 'tuya', 'pero'}; M.GR = M.grupos()
 M.SUB = {n: (W / 2, y, 920) for n, y in dict(s01=1500, s02=1500, s04=1560, s06=1500, s07=1685, s08=1560, s09=1685, s10=1560, s11=1560, s12=1560, s13=1660, s15=1610).items()}
@@ -22,7 +22,7 @@ def chapa(n, k, tam):
     for j, l in enumerate(L): d.text((A / 2, m + 9 + tam * 1.12 * (j + .5)), l, font=f, fill=(255, 255, 255, 255), anchor='mm')
     return a_np(i)
 def lleno(t):
-    n, a, b = M.toma(t); I = M.info('s03'); v = t - a; i = int(v * 15) % len(I['bucle']); g = pan(i); u = (v - .1) / (b - a - .35); u = min(1, max(0, u)); u = u * .8 + .2 * ease(u); k0 = W * I['W'] / 1242 / g.shape[1]; Z = 1.0 + .05 * (1 - sale(v / .3)); A = I['W'] / 1242 * W; x0 = -(A - W) * u; f = lambda x, y: (x * k0 * Z + (x0 - W / 2) * Z + W / 2, (y * k0 - H / 2) * Z + H / 2)
+    n, a, b = M.toma(t); I = M.info('s03'); v = t - a; i = int(v * 15) % len(I['bucle']); g = pan(i); u = (v - .85) / (b - a - 1.6); u = min(1, max(0, u)); u = u * .8 + .2 * ease(u); k0 = W * I['W'] / 1242 / g.shape[1]; Z = 1.0 + .05 * (1 - sale(v / .3)); A = I['W'] / 1242 * W; x0 = -(A - W) * u; f = lambda x, y: (x * k0 * Z + (x0 - W / 2) * Z + W / 2, (y * k0 - H / 2) * Z + H / 2)
     ox, oy = f(0, 0); im = cv2.warpAffine(g, np.float32([[k0 * Z, 0, ox], [0, k0 * Z, oy]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); im = M.color(im, 's03', t); im = confeti(im, t, (a + .05,), 26); e = I['W'] / g.shape[1]; L = []
     for j, (nm, (x, y)) in enumerate(zip(I['nombres'], I['bucle'][i])): X_, Y_ = f(x / e, y / e); L.append((Y_, X_, nm, j))
     for y, x, nm, j in sorted(L):
@@ -47,6 +47,7 @@ def escena(t):
     if c is not None: im = sobre(im, mover(c, 0, 0, W / c.shape[1], z, dx, dy, 1))
     if q['f']: im = sobre(im, mover(M.muneco(n, q['f']), q['x'] * W, q['y'] * H, W / q['w'], z, dx, dy, 1))
     if n == 's08' and v < .9: f = max(0, 1 - abs(v - .38) / .4); im = im * (1 + np.float32([-.02, .1, .26]) * f)
+    if n == 's02': f = ease((v - .15) / .45); im = np.clip(im, 0, 1) ** (1 + .38 * f)   # la luz de la alegría, sin quemar la cara
     im = M.color(M.polvo(im, t, n), n, t); return im, n, a, b, v, q, X
 PIDE = dict(s04='PIDIÓ TOCAR SAXO Y PIANO', s05='PIDIÓ SER EL BARMAN', s06='PIDIÓ UN LATTE', s07='PIDIERON COLA Y TÉ DE MARACUYÁ', s08='PIDIÓ ESTAR CERCA DE LA COCINA', s09='PIDIERON GALLETITAS')
 # toma: (nombre, cabeza, x, y, retraso, color, tamaño)
@@ -68,7 +69,7 @@ def cuadro(t):
     if M.toma(t)[0] == 's03': im = lleno(t); v = t - 2.6
     else:
         im, n, a, b, v, q, X = escena(t)
-        if n in ('s04', 's05', 's14', 's15'): im = confeti(im, t, (26.42,) if n == 's14' else (), 14)
+        if n in ('s04', 's05', 's14', 's15'): im = confeti(im, t, (), 14)
         im = rotulos(im, n, a, b, v, q, X, t); im = im if n == 's01' else M.subtitulos(im, t)
     if v < .07 and t > 1: im = im + (1 - im) * .4 * (1 - v / .07)
     return (np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)
