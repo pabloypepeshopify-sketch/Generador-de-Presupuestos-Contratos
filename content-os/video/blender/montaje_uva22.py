@@ -62,7 +62,7 @@ def escena(t):
     return im, n, a, b, v, q, X
 def rotulos(im, n, a, b, v, q, X, t):
     if t < 3.95:
-        s_ = (1 - ease((t - 3.75) / .15)) * (1 + .05 * math.exp(-t * 5) * math.sin(t * 26)); im = pega(im, pildora('HABÉIS VOTADO', 92, (17, 17, 17, 255), BL, 28, 40, 20), W / 2, 215, s_); return pega(im, pildora('¡LE CAMBIA EL PLATO!', 88, (24, 110, 214, 255), BL, 28, 40, 20), W / 2, 362, s_, 1, -.02)
+        s_ = (1 - ease((t - 3.75) / .15)) * (1 + .05 * math.exp(-t * 5) * math.sin(t * 26)); im = pega(im, pildora('HABÉIS VOTADO', 92, (17, 17, 17, 255), BL, 28, 40, 20), W / 2, 215, s_); return pega(im, pildora('¡LE CAMBIA EL PLATO!', 78, (24, 110, 214, 255), BL, 28, 40, 20), W / 2, 362, s_, 1, -.02)
     k = sum(t >= d for d in DONG); d = DONG[k - 1]; im = hora(im, f'CAMPANADA {k} DE 12', (t - d + .06) / .2, tam=74); im = im if n in ('s04', 's17') else pega(im, pildora('TÚ DECIDES EL FINAL' if n != 's19' else 'PARTE 3: EL FINAL', 48, RO, BL, 18, 26, 14), W / 2, 338, bote((t - 4.25) / .25) if n != 's19' else bote(v / .2 + .3), 1, -.02)
     if q.get('ptos'):
         x, y = X(q['ptos'][0])
