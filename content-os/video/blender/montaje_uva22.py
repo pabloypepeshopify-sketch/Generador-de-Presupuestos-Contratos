@@ -7,13 +7,15 @@ FIN = 38.1; src = open(AQ + '/uva22.py').read(); TOMAS = [(m[0], float(m[1]), fl
 V0 = json.load(open(AQ + '/../voces/ultima_uva2.json')); M.TOMAS = TOMAS
 for p in V0:
     if p['q'] == 'h' and 'NOOO' in p['p']: p['fin'] = 22.42
+for p in V0:
+    if p['p'].startswith('¡Mmm'): p['fin'] = 5.6
 M.VOZ = [p for p in V0 if p['q'] != 'z']
 Q.palabras = lambda n, t: (4, sum(t >= p['t'] - .04 for p in V0 if p['q'] == 'z')); MSG = {'s08': 4}
 DONG = (3.95, 6.05, 7.55, 9.0, 11.0, 13.1, 15.7, 17.35, 19.95, 25.35, 30.5)
-CAM = dict(s01=(1.06, 1.16, 0, 0, 0, -30), s02=(1.0, 1.14, 0, 0, -40, 0), s03=(1.3, 1.12, 0, 40, 0, 20), s04=(1.0, 1.16, 0, 0, 0, -20), s05=(1.0, 1.1, 0, 0, 20, 0), s06=(1.0, 1.1, 0, 0, 0, 0), s07=(1.02, 1.14, 0, 0, 0, 30), s08=(1.02, 1.14, 0, 0, 0, 0), s09=(1.02, 1.14, 0, 0, -40, -10), s10=(1.0, 1.14, 0, 0, 0, -10), s11=(1.04, 1.24, 0, 0, 0, -20), s12=(1.0, 1.14, 0, 0, 0, 0), s13=(1.0, 1.12, 0, 0, 0, 0), s14=(1.0, 1.06, 0, 0, 0, 0), s15=(1.0, 1.08, 0, 0, 0, 0), s16=(1.0, 1.13, 0, 0, 20, 0), s17=(1.0, 1.14, 0, 0, 0, 0), s18=(1.05, 1.3, 0, 20, 0, 60), s19=(1.02, 1.2, 0, 0, 0, 40)); M.CAM = CAM
+CAM = dict(s01=(1.06, 1.16, 0, 0, 0, -30), s02=(1.0, 1.14, 0, 0, -40, 0), s03=(1.3, 1.12, 0, 40, 0, 20), s04=(1.1, 1.13, 0, 100, 0, 118), s05=(1.0, 1.1, 0, 0, 20, 0), s06=(1.0, 1.1, 0, 0, 0, 0), s07=(1.02, 1.14, 0, 0, 0, 30), s08=(1.02, 1.14, 0, 0, 0, 0), s09=(1.02, 1.14, 0, 0, -40, -10), s10=(1.0, 1.14, 0, 0, 0, -10), s11=(1.04, 1.24, 0, 0, 0, -20), s12=(1.0, 1.14, 0, 0, 0, 0), s13=(1.0, 1.12, 0, 0, 0, 0), s14=(1.0, 1.06, 0, 0, 0, 0), s15=(1.0, 1.08, 0, 0, 0, 0), s16=(1.0, 1.13, 0, 0, 20, 0), s17=(1.0, 1.14, 0, 0, 0, 0), s18=(1.05, 1.3, 0, 20, 0, 60), s19=(1.02, 1.2, 0, 0, 0, 40)); M.CAM = CAM
 M.SEMB = {'s03': .5, 's06': .3, 's07': .3, 's12': .6, 's13': .6, 's17': .2}
 M.COL = dict(n='#ffe14d', h='#8fe3ff', y='#ff9ed2', p='#ffffff'); M.CLAVES = {'última', 'uva', 'novio', 'plato', 'come', 'tuya', 'quiero', 'sí', 'no', 'quién', 'hermosa', 'gritado', 'nada', 'como', 'a', 'b', 'noooooo'}; M.GR = M.grupos()
-M.SUB = {n: (W / 2, y, 920) for n, y in dict(s01=1560, s02=1500, s04=1270, s05=1300, s06=1500, s07=1500, s09=1500, s10=1290, s12=1560, s13=1560, s14=1500, s16=1500, s17=1500, s19=1215).items()}
+M.SUB = {n: (W / 2, y, 920) for n, y in dict(s01=1560, s02=1500, s04=1375, s05=1300, s06=1165, s07=1500, s09=1500, s10=1290, s12=1560, s13=1560, s14=1500, s16=1500, s17=1500, s19=1215).items()}
 def anillo(im, x, y, t, k, r=30):
     """Algo dorado que brilla dentro de la uva: no se dice qué es."""
     o = np.zeros((H // 2, W // 2), np.float32); cv2.ellipse(o, (int(x * 4), int(y * 4)), (int(r * 4), int(r * 2.5)), -24, 0, 360, 1, max(2, int(r * .11)), cv2.LINE_AA, 3); g = cv2.GaussianBlur(o, (0, 0), 1.4) * .7 + cv2.GaussianBlur(o, (0, 0), 7) * 1.3; a = np.clip(cv2.resize(g, (W, H)) * k * (.75 + .25 * math.sin(t * 5)), 0, 1)[..., None]; return im * (1 - a * .75) + np.float32([.16, .62, 1]) * a
@@ -61,7 +63,7 @@ def escena(t):
 def rotulos(im, n, a, b, v, q, X, t):
     if t < 3.95:
         s_ = (1 - ease((t - 3.75) / .15)) * (1 + .05 * math.exp(-t * 5) * math.sin(t * 26)); im = pega(im, pildora('HABÉIS VOTADO', 92, (17, 17, 17, 255), BL, 28, 40, 20), W / 2, 215, s_); return pega(im, pildora('¡LE CAMBIA EL PLATO!', 88, (24, 110, 214, 255), BL, 28, 40, 20), W / 2, 362, s_, 1, -.02)
-    k = sum(t >= d for d in DONG); d = DONG[k - 1]; im = hora(im, f'CAMPANADA {k} DE 12', (t - d + .06) / .2, tam=74); im = pega(im, pildora('TÚ DECIDES EL FINAL' if n != 's19' else 'PARTE 3: EL FINAL', 48, RO, BL, 18, 26, 14), W / 2, 338, bote((t - 4.25) / .25) if n != 's19' else bote(v / .2 + .3), 1, -.02)
+    k = sum(t >= d for d in DONG); d = DONG[k - 1]; im = hora(im, f'CAMPANADA {k} DE 12', (t - d + .06) / .2, tam=74); im = im if n in ('s04', 's17') else pega(im, pildora('TÚ DECIDES EL FINAL' if n != 's19' else 'PARTE 3: EL FINAL', 48, RO, BL, 18, 26, 14), W / 2, 338, bote((t - 4.25) / .25) if n != 's19' else bote(v / .2 + .3), 1, -.02)
     if q.get('ptos'):
         x, y = X(q['ptos'][0])
         for m, t0 in (('s04', .8), ('s04', 1.05), ('s06', .5), ('s07', 1.75), ('s10', .42), ('s10', 1.5), ('s11', .15), ('s16', .6), ('s18', .9), ('s19', .9), ('s19', 2.6), ('s19', 4.6), ('s19', 5.5)):
