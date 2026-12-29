@@ -9,6 +9,8 @@ for p in V0:
     if p['q'] == 'h' and 'NOOO' in p['p']: p['fin'] = 22.42
 for p in V0:
     if p['p'].startswith('¡Mmm'): p['fin'] = 5.6
+    if 'novio' in p['p']: p['fin'] = 3.62
+V0 = sorted(V0 + [dict(p='¡NOOOOOO!', t=22.47, fin=23.6, q='p')], key=lambda p: p['t'])   # el cocinero
 M.VOZ = [p for p in V0 if p['q'] != 'z']
 Q.palabras = lambda n, t: (4, sum(t >= p['t'] - .04 for p in V0 if p['q'] == 'z')); MSG = {'s08': 4}
 DONG = (3.95, 6.05, 7.55, 9.0, 11.0, 13.1, 15.7, 17.35, 19.95, 25.35, 30.5)

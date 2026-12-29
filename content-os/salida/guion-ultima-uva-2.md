@@ -1,18 +1,22 @@
-# «No te comas la última uva», parte 2 · unos 40 s · ganó B: LE CAMBIA EL PLATO
+# «No te comas la última uva», parte 2 · 38 s · ganó B: LE CAMBIA EL PLATO (hecho el 29 dic. 2026)
 
-Pendiente del visto bueno del usuario. Día previsto: 30 de diciembre.
+Vídeo: `videos/ultima-uva-2.mp4`. Tomas: `video/blender/uva22.py`. Montaje: `video/blender/montaje_uva22.py`. Día previsto: 30 de diciembre.
 
-| Tiempo | Qué se ve | Qué se dice |
+| Segundos | Qué se ve | Qué se dice |
 |---|---|---|
-| 0-3 | El bar sigue congelado y Nora cambia los platos de un tirón. Título: LE HA CAMBIADO EL PLATO. ¡DONG!, todo arranca | Nora (susurro): Pues que se la coma él. |
-| 3-8 | Campanadas 1 y 2. Todos comen. Hugo mira su plato: la uva que brilla la tiene él. Se queda blanco | Hugo: ¿Y… mi plato? · Nora: ¡Come, Hugo, come! |
-| 8-15 | Campanadas 3 a 5. Hugo le devuelve el plato, ella se lo cambia otra vez, cada vez más rápido | Hugo: ¡Que esa es la tuya! · Nora: ¡Que no la quiero! |
-| 15-20 | Campanada 6. Vibra el móvil: Y PONTE RECTA, QUE TE VEO. Nora se pone recta de golpe y mira a todo el bar | Nora: ¿Pero quién es? |
-| 20-28 | Campanadas 7 y 8. Con tanto cambio, el plato acaba delante de la abuela, que coge la uva y abre la boca. Cámara lenta | Hugo y el cocinero a la vez: ¡¡NOOO!! |
-| 28-34 | Campanadas 9 y 10. La uva salta, rebota en la tarjeta de la mesa y cae en la mano de Nora. Hugo, sudando | Nora: ¿Por qué has gritado tú? · Hugo: Por… nada. |
-| 34-40 | Campanada 11. Silencio. Nora tiene la uva delante de la boca y dentro brilla algo. Todo el bar la mira. Corte | Nora: ¿Me la como? · Pantalla: A) SE LA COME · B) NO SE LA COME |
+| 0-4 | El bar sigue congelado y Nora cambia los platos. Rótulo: HABÉIS VOTADO ¡LE CAMBIA EL PLATO! | Nora: No me puedo comer la última uva… ¡pues que se la coma mi novio! |
+| 4-9 | ¡DONG!, vuelve el color. Hugo ve la uva gorda en su plato | Hugo: ¡Mmm! ¿Y… mi plato? · Nora: ¡Come, Hugo, come! |
+| 9-13 | Pelea por el plato, también desde arriba; el plato sale disparado | ¡Que esa es la tuya! · ¡Que no la quiero! · ¡Que sí! · ¡Que no! |
+| 13-17 | Mensaje: Y PONTE RECTA QUE TE VEO. El cocinero, sin móvil. Detrás de Nora, la abuela esconde el suyo | Nora: ¿Pero quién es? |
+| 17-24 | El plato llega a la abuela, que coge la uva y abre la boca | Abuela: ¡Uy! ¡Pero qué hermosa! · Hugo y el cocinero: ¡NOOO! |
+| 24-30 | La uva se le escurre, rebota en la tarjeta y cae en las manos de Nora | Nora: ¿Y tú… por qué has gritado? · Hugo: Por… nada. |
+| 30-38 | Campanada 11, silencio, todo el bar la mira. En la uva brilla algo dorado | Nora: ¿Me la como… o no me la como? ¡Escribid A o B! · A) SE LA COME · B) NO SE LA COME |
 
-- **Para comentar:** el cocinero también grita «¡NOOO!» y nadie lo dice; la abuela, al coger la uva, sonríe a cámara.
-- **La tarjeta:** está en la mesa todo el rato y la uva rebota en ella. No se explica.
-- **Lo que no se sabe aún:** que dentro hay un anillo. Solo se ve un brillo.
-- **Parte 3 (31 dic.):** según gane A o B.
+- **Para comentar:** el cuarto mensaje no es del cocinero (la abuela esconde un móvil) y el cocinero también grita «¡NOOO!».
+- **Arriba, casi todo el vídeo:** CAMPANADA n DE 12 y TÚ DECIDES EL FINAL; al acabar, PARTE 3: EL FINAL.
+- **Sin contar aún:** que dentro hay un anillo y que es una pedida.
+
+## Parte 3 (31 dic.), el final
+- **A, se la come:** ¡CRAC! «¡Dime que no te la has tragado!», radiografía con el anillo, «Sí, quiero… pero dame un ratito».
+- **B, no se la come:** se la come la abuela y se saca el anillo, con Hugo de rodillas: «¡Pues claro que quiero!».
+- **En las dos:** el cocinero dice «Yo solo mandé tres mensajes» y la abuela esconde el móvil.
