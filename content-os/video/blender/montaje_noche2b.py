@@ -20,7 +20,7 @@ def cuenta(im, v, y=0): im = pega(im, pildora('SILLAS LLENAS', 40, BL, NE, 16, 2
 def cuadro(T):
     s = next((s for s in reversed(SEG) if T >= s['T'] - 1e-6), SEG[0]); v2 = T - s['T']; t = s['a'] + v2 * (s['b'] - s['a']) / s['d']; tv = s['v'] + v2; ACT[:] = [s, v2]; n = s['n']; im, n, a, b, v, q, X = B.escena(t)
     if n in ('s20', 's22'):
-        u = bote((T + .3) / .26); p = 1 + .07 * max(0, 1 - abs(T - .62) / .2); im = pega(im, pildora('COMENTA «YO»', 116, RO, BL, 32, 44, 22), W / 2, 222, u * p, 1, -.02); im = pega(im, pildora('Y SALES AQUÍ', 104, NE, BL, 26, 42, 18), W / 2, 394, u * (1 + .06 * max(0, 1 - abs(T - 1.55) / .2)))
+        u = bote((T + .3) / .26); p = 1 + .07 * max(0, 1 - abs(T - .62) / .2); im = pega(im, pildora('COMENTA «YO»', 104, RO, BL, 32, 44, 22), W / 2, 222, u * p, 1, -.02); im = pega(im, pildora('Y SALES AQUÍ', 104, NE, BL, 26, 42, 18), W / 2, 394, u * (1 + .06 * max(0, 1 - abs(T - 1.55) / .2)))
     elif n == 's02': im = cuenta(im, v2 - .25)
     elif n == 's11': im = cuenta(im, v2 - .75)
     elif n == 's14': im = pega(im, pildora('¡PEDIDO NUEVO!', 88, AM, NE, 26, 38, 20), W / 2, 262, bote((v - .12) / .26), 1, -.02)

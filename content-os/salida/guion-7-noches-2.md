@@ -1,20 +1,18 @@
-# «7 noches para salvar este bar», parte 2 · unos 36 s · triste y sencillo
+# «7 noches para salvar este bar», parte 2 · 39 s · versión final (29 dic. 2026)
 
-Salen con su arroba completo (lo pide el usuario): **@AprilGomez-r1d** y **@Diego-d7q2o**. Muñecos inventados, sin su foto de perfil.
-La tarjeta va al final para que no parezca un anuncio (lo pide el usuario). Aprobado por el usuario y hecho el 28 dic. 2026 (`videos/7-noches-2.mp4`, 45,4 s).
+Salen con su arroba completo **@AprilGomez-r1d** y **@Diego-d7q2o**. Muñecos inventados, sin su foto de perfil. La tarjeta va casi al final para que no parezca un anuncio.
+Vídeo: `videos/7-noches-2.mp4`. Montaje: `video/blender/montaje_noche2b.py` sobre las tomas de `noche2.py`.
 
-| Tiempo | Qué se ve | Qué se dice |
+| Segundos | Qué se ve | Qué se dice |
 |---|---|---|
-| 0-3 | Julián abre la puerta de golpe, ilusionado; la cámara gira: cien sillas y solo dos ocupadas. Título: SOLO HAN VENIDO 2 | Julián: ¡Cien sillas… y solo han venido dos! |
-| 3-9 | Los dos sentados, con su arroba grande. Les pone los dos cafés | Julián: April. Diego. Gracias… de verdad. |
-| 9-18 | Portazo. El hombre del traje cuenta con el dedo: uno, dos | Hombre: Dos. Recuerda: tienes seis días para llegar a los cien. Si no… cerramos el bar. |
-| 18-21 | Julián baja la mirada. Contador 2/100 | Julián: Pero… han venido. |
-| 21-27 | Noche, Julián solo con la foto de Carmen; deja una lámpara encendida | Julián: Dejo la luz encendida, Carmen… por si viene alguien más. |
-| 27-33 | Suena un pedido en la barra. Se gira: siguen los dos ahí, con el móvil junto a la tarjeta | April: Hemos tocado aquí y hemos pedido otro. Así no cierras tan pronto. |
-| 33-36 | Julián sonríe con los ojos llorosos. Fuera, el hombre le da la vuelta al cartel: CERRADO. Corte | (sin voz) |
-| 40-45 | Julián junto a una silla vacía con el cartel RESERVADO ¿TÚ?, y detrás todas las demás vacías. Rótulo: COMENTA «YO» Y SALES EN EL SIGUIENTE | Julián: ¿Te guardo esta silla? Comenta «yo»… y sales en el siguiente vídeo. |
+| 0-4,6 | Julián abre la puerta de golpe y te habla a ti; luego, delante de las sillas. Rótulo: COMENTA «YO» Y SALES AQUÍ | ¡Comenta «yo» y sales aquí! Si lleno cien sillas, no me cierran el bar. |
+| 4,6-7 | Las cien sillas y dos ocupadas. SILLAS LLENAS 2/100 | Por ahora… solo han venido dos. |
+| 7-11,6 | April y Diego con su arroba; los dos cafés | April. Diego. Gracias… de verdad. |
+| 11,6-22 | Portazo. El hombre del traje cuenta 1, 2 y planta el cartel SE CIERRA EN 6 NOCHES | Dos. Recuerda: tienes seis días para llegar a los cien. Si no… cerramos el bar. |
+| 22-24 | Julián los mira. 2/100 | Pero… han venido. |
+| 24-28,5 | De noche, foto de Carmen y lámpara | Dejo la luz encendida, Carmen… por si viene alguien más. |
+| 28,5-34,5 | ¡PEDIDO NUEVO! Los dos siguen en la barra con el móvil junto a la tarjeta | Hemos tocado aquí… y hemos pedido otro. Así no cierras tan pronto. |
+| 34,5-39 | La silla RESERVADO ¿TÚ? | ¿Te guardo esta silla? Comenta «yo»… y sales en el siguiente vídeo. |
 
-Para comentar: la luz encendida y fuera el cartel en CERRADO; ellos no lo saben.
-
-Inventado: los dos muñecos (los nombres son reales, de quienes comentaron en YouTube), el hombre del traje y toda la historia.
-Parte 3: quedan 5 noches; entran los que comenten «YO». Falta decidir si el cartel de CERRADO deja a alguien fuera.
+Inventado: los muñecos, el hombre del traje y toda la historia. Los nombres son reales, de quienes comentaron en YouTube.
+Parte 3: quedan 5 noches y entran los que comenten «YO».
