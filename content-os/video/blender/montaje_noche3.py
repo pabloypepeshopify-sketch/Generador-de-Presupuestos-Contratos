@@ -7,7 +7,7 @@ FIN = 31.0; src = open(AQ + '/noche3.py').read(); TOMAS = [(m[0], float(m[1]), f
 V0 = json.load(open(AQ + '/../voces/siete_noches3.json')); [p.update(fin=min(p['fin'], 25.98)) for p in V0 if p['q'] == 'h' and p['t'] > 25]; M.TOMAS = TOMAS; M.VOZ = [p for p in V0 if p['q'] != 'm']; M.FRIO = {'s10', 's11', 's12', 's13'}; M.VAPOR = {}
 CAM = {n: (1.0, 1.1, 0, 0, 0, 0) for n, _, _ in TOMAS}; CAM.update(s01=(1.05, 1.16, 0, 0, 0, 0), s02=(1.0, 1.16, 0, 0, 0, 0), s10=(1.0, 1.1, 0, 0, 0, 0), s11=(1.02, 1.16, 0, 0, 0, 0), s13=(1.0, 1.1, 0, 0, 0, 0), s15=(1.0, 1.07, 0, 0, 0, 0)); M.CAM = CAM; M.SEMB = {'s08': .25}
 M.COL = dict(a='#ffe14d', h='#ff8d7a', n='#8fe3ff'); M.CLAVES = {'nadie', 'música', 'latte', 'cola', 'maracuyá', 'curry', 'galleta', 'cuarenta', 'cuatro', 'cinco', 'cincuenta', 'seis', 'ayudas', 'tuya', 'pero'}; M.GR = M.grupos()
-M.SUB = {n: (W / 2, y, 920) for n, y in dict(s01=1500, s02=1500, s04=1560, s06=1500, s07=1685, s08=1560, s09=1685, s10=1560, s11=1560, s12=1560, s13=1500, s15=1610).items()}
+M.SUB = {n: (W / 2, y, 920) for n, y in dict(s01=1500, s02=1500, s04=1560, s06=1500, s07=1685, s08=1560, s09=1685, s10=1560, s11=1560, s12=1560, s13=1660, s15=1610).items()}
 NA, VE, MO = ((235, 92, 20), (255, 160, 40)), ((12, 128, 74), (40, 186, 104)), ((104, 44, 190), (160, 92, 240)); GRS = (ROSA, AZUL, NA, VE, MO); GRIS = (17, 20, 30, 240); RJ2 = ((225, 29, 46), (255, 122, 26))
 # ---------------------------------------------------------------- el bar lleno: panorámica en bucle
 @lru_cache(8)
@@ -58,7 +58,7 @@ def rotulos(im, n, a, b, v, q, X, t):
     if n in PIDE:
         im = pega(im, pildora(PIDE[n], 56 if len(PIDE[n]) < 27 else 50, BL, NE, 20, 30, 16), W / 2, 196, bote(v / .2))
         for nm, c, x, y, d, g, tam in QUIEN[n]: px, py = X(q['cab'][c]); im = tag(im, nm, x, y, px, py, (v - d) / .22, g, tam)
-    if n == 's10' and v > 1.05: im = pega(im, pildora('44', 230, GRIS, BL, 40, 60, 20), W / 2, 330, bote((v - 1.05) / .25))
+    if n == 's10' and v > 1.05: im = pega(im, pildora('44', 190, RO, BL, 34, 56, 18), W / 2, 215, bote((v - 1.05) / .25))
     if n == 's12': im = pega(im, pildora('QUEDAN 5 DÍAS', 108, RO, BL, 30, 44, 22), W / 2, 240, bote((v - .3) / .25), 1, -.015)
     if n == 's13': im = pega(im, pildora('FALTAN 56', 130, RO, BL, 30, 46, 22), W / 2, 250, bote((v - .55) / .25), 1, .015)
     if n == 's14': px, py = X((I14[0] * info_(n)['W'], I14[1] * info_(n)['H'])); im = tag(im, SERPIENTE, 640, 232, px, py, (v - .1) / .22, VE, 60)
