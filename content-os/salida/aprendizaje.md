@@ -237,4 +237,6 @@ daño (como dar uvas a un perro), se aclara en el comentario fijado, que además
   Hipótesis del usuario: comentan «YO» y se van sin verlo entero. Cuadra con que la petición se cumple en el segundo 0 y la recompensa llega tarde, pero sin la curva de retención no está comprobado.
   → **Regla para las siguientes partes:** la recompensa va primero. Sillas llenándose y nombres desde el primer segundo, repartidos por todo el vídeo para que cada uno busque el suyo. El «comenta yo» se dice después de enseñar que se cumple. Más corto: 20-25 s.
   → **Hay que cumplir:** todos los que comentaron salen con su arroba. Si se cumple, puede ser el formato de crecimiento.
+  **Corrección del usuario al guion de la parte 3:** «¡Habéis venido!» y una lista de nombres no dan intriga.
+  → **Regla:** antes de mandar un guion, comprobar qué pregunta abierta tiene en el segundo 1 alguien que no conoce la serie y en qué segundo se responde (al final). Sacar a los que comentan no basta: tienen que formar parte del misterio.
 - **Formato por probar (lo pide el usuario, 28 dic. 2026): hablarle a la persona que mira**, «imagina que tú…», «tú estás en…». El protagonista es quien ve el vídeo, con cámara en primera persona.

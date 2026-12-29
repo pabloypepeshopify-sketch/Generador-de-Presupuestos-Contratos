@@ -1,27 +1,30 @@
-# «7 noches para salvar este bar», parte 3 · unos 27 s · pendiente del visto bueno
+# «7 noches para salvar este bar», parte 3: «SOBRA UNO» · unos 28 s · pendiente del visto bueno
 
-**Leyes del usuario:** rápido y frenético; que se vea lo que ha pedido cada uno; que salgan todos, con su silla y su arroba encima.
-**De la parte 2:** la recompensa va primero y el «comenta yo» al final.
-**Idea:** los que pidieron trabajar sirven a los que pidieron algo de tomar.
+**Leyes del usuario:** rápido y frenético; que se vea lo que ha pedido cada uno; que salgan todos, con su silla y su arroba encima; gancho de intriga y retención.
+**Idea:** han comentado 44 y hay 45 sentados. ¿Quién sobra? El que sobra es quien mira el vídeo.
+**Por qué:** repite la estructura de «Falta una uva» (problema con un número, reloj, varios sospechosos y giro). La primera versión solo interesaba a los 44 que salían.
 
 | Segundos | Qué se ve | Qué se dice |
 |---|---|---|
-| 0-1,5 | La puerta revienta y entra la tromba. Rótulo: ¿ESTÁS TÚ? BUSCA TU NOMBRE. Contador desde 2 | Julián: ¡Habéis venido! |
-| 1,5-2,7 | Tanda 1: cinco caen en sus sillas | ¡Sentaos, sentaos! |
-| 2,7-4,2 | Mariangel toca el saxofón y el piano a la vez y arranca la música. Ferran, en primera fila, con el pelo hacia atrás del soplido | ¡Música! |
-| 4,2-5,2 | Tanda 2 | |
-| 5,2-6,5 | Erik, de barman, con tres cocteleras | ¡Erik, a la barra! |
-| 6,5-8,2 | Brandon, de barista, hace un latte que se desliza por la barra hasta Chap | ¡Un latte! |
-| 8,2-9,3 | Tanda 3 | |
-| 9,3-11,8 | peruanofemboy, de mesero, reparte sin frenar: cola para Bruno, té de maracuyá para Cayeelopez_01 | ¡Una cola! ¡Un té de maracuyá! |
-| 11,8-12,9 | Tanda 4 | |
-| 12,9-14,4 | Benjita, pegado a la cocina: llamarada y cara tiznada. Sale fqplanner con el curry | ¡Marchando un curry! |
-| 14,4-15,5 | Tanda 5 | |
-| 15,5-18 | Galletitas para Mathi y 🦇🪐. La serpiente del sombrero de Andrés se come la de Mathi | Mathi: ¡Eh! ¡Mi galleta! |
-| 18-19 | Tanda 6 (cuatro) con April y Diego. 44/100 | April: ¡Te dije que vendrían! |
-| 19-22 | El hombre del traje se queda de piedra | ¿Cuarenta y cuatro? Aún faltan cincuenta y seis. |
-| 22-24 | Va a sentarse y Julián le aparta la silla | ¡Esa no! Está reservada. |
-| 24-27 | Los 44 sentados mirando a cámara y la silla RESERVADO ¿TÚ? delante | Comenta «yo»… ¡y pide lo que quieras! |
+| 0-4,5 | Manotazo del hombre del traje en la mesa; el bar lleno se congela, con las primeras arrobas. Rótulo fijo: SOBRA UNO | Hombre: ¡Aquí sobra uno! Han comentado cuarenta y cuatro… y hay cuarenta y cinco sentados. |
+| 4,5-6 | Pone un reloj en la mesa: 15 | Hombre: Quince segundos… o cierro el bar. |
+| 6-8,6 | Tandas 1 y 2 (10 personas): foco de sospechoso, arroba y visto verde | Julián: ¡Este comentó! ¡Esta también! |
+| 8,6-10,1 | Suenan un saxofón y un piano: es solo Mariangel. Ferran, en primera fila, despeinado del soplido | Julián: ¡Esos son dos! ¡Ah, no, que es una! |
+| 10,1-11,3 | Tanda 3 (5) | |
+| 11,3-14,3 | Erik agita cócteles, Brandon desliza el latte hasta Chap; peruanofemboy sirve la cola a Bruno y el té a Cayeelopez_01, y deja un vaso delante de la cámara | Julián: ¡Latte! ¡Cola! ¡Té de maracuyá! |
+| 14,3-15,5 | Tanda 4 (5) | |
+| 15,5-16,8 | Benjita, junto a la cocina: llamarada y cara tiznada. Sale fqplanner con el curry | |
+| 16,8-19 | Galletitas para Mathi y 🦇🪐. La serpiente del sombrero de Andrés se come la de Mathi | Julián: ¡Sobra la serpiente! · Andrés: ¡Viene conmigo! |
+| 19-21 | Tandas 5 y 6 (9) con April y Diego. 3, 2, 1… 44 vistos verdes | |
+| 21-23,5 | Silencio | Julián: Están los cuarenta y cuatro. Entonces… ¿quién sobra? |
+| 23,5-25 | Uno a uno, los 44 giran la cabeza hacia la cámara. La serpiente, la última | |
+| 25-28 | Julián se acerca. Encima de la cámara, una arroba vacía: @¿TÚ?. Rótulo: COMENTA «YO» Y PIDE LO QUE QUIERAS | Julián: Eres tú. Llevas aquí todo el vídeo… y no has dicho «yo». |
+
+- **Bucle:** el último plano corta con el manotazo del principio.
+- **Pista para volver a verlo:** el vaso que le ponen a la cámara en el segundo 14; en los planos generales hay una mesa en primer término.
+- **Para comentar:** la serpiente que roba la galleta.
+- **Tarjeta:** en las mesas, sin explicarla.
+- El que sobra nunca es una de las personas reales.
 
 ## Con petición (13)
 | Nombre en la lista | Arroba | Qué pide |
