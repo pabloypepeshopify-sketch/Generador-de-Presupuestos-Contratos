@@ -1030,6 +1030,40 @@ def noches2b(cues):  # «7 noches» 2, montaje rápido: pizzicato y piano saltar
     marcha(29.41, 34.41, (C, F, G), MEL, 0.8); marcha(34.53, 38.53, (F, C), tuple(m and m + (0 if i % 16 < 8 else 0) for i, m in enumerate(MEL[8:24])), 0.9, True)
     [P.pon(38.55 + i * 0.03, piano(m, 0.8, 0.1)) for i, m in enumerate((43, 59, 62, 67, 74, 79))]; P.pon(38.55, kick(0.7))   # se queda en sol: pide volver al principio
     return P.x[:int(D * SR)]
+def noches3(cues):  # «7 noches» 3: trombón llorón → subida → polka de fiesta a 112 con saxo, que sube de tono en cada pedido → portazo y silencio con reloj → ¡zas! y remate cómico → la fiesta vuelve bajita y acaba en alto
+    D = 32.2; P = Pista(D + 1.5); b = 8 / 30   # corchea: la gente bota cada dos
+    contra = lambda m, d=0.26, g=0.36: (lambda n: g * lp((0.7 * saw(nota(m), n) + sine(nota(m), n)) * env(n, 0.004, d * 0.6, 0.15, 0.04), 560))(int(d * SR))
+    piz = lambda m, g=0.12, d=0.26: (lambda n: g * lp((0.7 * saw(nota(m), n) + 0.6 * sine(nota(m), n)) * env(n, 0.002, 0.09), 2600))(int(d * SR))
+    def saxo(m, d, g=0.1):
+        n = int(d * SR); t = np.arange(n) / SR; ph = np.cumsum(nota(m) * (1 - 0.03 * np.exp(-t * 30)) * (1 + 0.008 * np.sin(2 * np.pi * 5.6 * t) * np.minimum(1, t * 6))) / SR; x = 0.7 * (2 * (ph % 1) - 1) + 0.5 * np.sign(np.sin(2 * np.pi * ph)); return g * lp(hp(x, 260) * env(n, 0.018, 99, 1, 0.05), 2300 + 900 * np.exp(-t * 9))
+    def piano(m, d=0.5, g=0.1): n = int(d * SR); f = nota(m); return g * lp(sum(sine(f * k * (1 + 0.0004 * k * k), n) * a * env(n, 0.003, d * 0.45 / (0.6 + 0.4 * k), 0, 0.05) for k, a in ((1, 1), (2, 0.42), (3, 0.2))), 2800)
+    def polka(t0, n, sube, mel, v=1.0, sax=0.085):
+        PR = ((41, (57, 60, 65)), (41, (57, 60, 65)), (48, (58, 60, 64)), (41, (57, 60, 65)), (46, (58, 62, 65)), (41, (57, 60, 65)), (48, (58, 60, 64)), (41, (57, 60, 65)))
+        for i in range(n):
+            t = t0 + i * b; r, ac = PR[(i // 4) % 8]
+            if i % 2 == 0: P.pon(t, contra(r + sube if i % 4 == 0 else r + sube + (7 if r < 45 else -5)), v); P.pon(t, kick(0.5), v)
+            else: [P.pon(t, piano(m + sube, 0.22, 0.055), v) for m in ac]; P.pon(t, clap() * 0.22, v)
+            P.pon(t + b / 2, hat() * 0.35, v); m = mel[i % len(mel)]
+            if m:
+                L = 1
+                while i + L < n and mel[(i + L) % len(mel)] == -1: L += 1
+                if m > 0: P.pon(t, saxo(m + sube, L * b * 0.92, sax), v); P.pon(t, piz(m + sube + 12, 0.05), v)
+    M1 = (72, 72, 77, 77, 81, 79, 77, 74, 76, 74, 72, 70, 69, 72, 77, 0, 74, 77, 82, 77, 81, 77, 72, 69, 70, 72, 74, 76, 77, -1, 0, 72)
+    # 0-1.45 pena de dibujos animados; 1.5-2.6 «¿pero…?»
+    [P.pon(t, trombon(m, d, 0.1)) for t, m, d in ((0.0, 60, 0.42), (0.45, 59, 0.42), (0.9, 58, 0.62))]; P.pon(0, pad([41, 53, 56], 1.6, 500, 0.05), 0.6)
+    [P.pon(1.55 + i * 0.11, piz(m, 0.1)) for i, m in enumerate((60, 62, 64, 65, 67, 69, 70, 72, 74))]; P.pon(1.5, riser(1.08, 0.13))
+    polka(2.6, 20, 0, M1); P.pon(2.6, kick(0.9))
+    # 7.93: solo de saxo y piano; cada pedido sube un tono
+    for i, m in enumerate((77, 81, 84, 81, 79, 82, 86, 84, 82, 81, 79, 77, 76)): t = 7.93 + i * b / 2; P.pon(t, saxo(m, b * 0.5, 0.13)); i % 2 == 0 and [P.pon(t, piano(q, 0.3, 0.07)) for q in (53 + (i % 4) * 2, 60, 65, 69)]
+    [P.pon(7.93 + i * b, kick(0.5) if i % 2 == 0 else clap() * 0.3) for i in range(7)]; [P.pon(7.93 + i * b, contra(41 if i % 4 == 0 else 48)) for i in range(0, 7, 2)]
+    polka(9.7, 12, 2, M1[8:20]); polka(12.9, 8, 3, M1[16:24]); polka(15.03, 6, 4, M1[24:30]); polka(16.63, 7, 5, M1[:7]); P.pon(16.7, riser(1.75, 0.05))
+    # 18.55 portazo: solo un zumbido y el reloj
+    P.pon(18.55, kick(1.0)); P.pon(18.55, piano(29, 4.0, 0.3)); P.pon(18.55, piano(30, 4.0, 0.16)); P.pon(18.6, pad([29, 36, 41], 7.8, 240, 0.5), 0.9); [P.pon(19.0 + i * 0.5, tic(2300 if i % 2 else 1700, 0.06)) for i in range(15)]
+    [(P.pon(t, piano(m, 2.0, 0.14)), P.pon(t, kick(0.5))) for t, m in ((22.15, 41), (23.2, 40), (24.3, 39), (25.3, 37))]; [P.pon(25.0 + i * 0.16, piz(m, 0.06)) for i, m in enumerate((60, 61, 62, 63, 64, 65, 66, 67))]
+    # 26.4 ¡zas, la corbata!
+    P.pon(26.4, clap()); [P.pon(26.4, trombon(m, 0.2, 0.09)) for m in (53, 57, 60)]; [P.pon(26.62 + i * 0.13, saxo(m, 0.12, 0.09)) for i, m in enumerate((72, 71, 70, 69, 68, 67, 65))]; [P.pon(26.65 + i * b, contra(41 if i % 2 == 0 else 48)) for i in range(4)]; [P.pon(26.65 + i * b + b / 2, piz(65, 0.09)) for i in range(4)]
+    polka(27.85, 11, 0, M1[:11], 0.62, 0.06); [P.pon(30.8 + i * 0.02, piano(m, 1.2, 0.12)) for i, m in enumerate((41, 53, 57, 60, 65, 69))]; P.pon(30.8, kick(0.8)); P.pon(30.8, saxo(77, 0.35, 0.09))
+    return P.x[:int(D * SR)]
 def guarda(x, dst):
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.9; d = int(0.011 * SR); L = x; R = np.concatenate([np.zeros(d), x[:-d]]) * 0.92 + x * 0.08
     pcm = (np.stack([L, R], 1) * 32767).astype(np.int16); tmp = dst + '.wav'
@@ -1040,4 +1074,4 @@ if __name__ == '__main__':
     tema, dst = sys.argv[1], sys.argv[2]
     if tema == 'thriller': guarda(thriller(), dst)
     else:
-        import json; q = json.loads(sys.argv[3]); guarda({'ultima_uva': ultima_uva, 'ultima_uva2': ultima_uva2, 'noches2': noches2, 'noches2b': noches2b, 'abuelo': abuelo, 'uva': uva, 'salva1': salva1, 'paloma': paloma, 'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas, 'raros': raros, 'loteria': loteria, 'papanoel': papanoel, 'salud': salud}.get(tema, intenso)(q), dst)
+        import json; q = json.loads(sys.argv[3]); guarda({'noches3': noches3, 'ultima_uva': ultima_uva, 'ultima_uva2': ultima_uva2, 'noches2': noches2, 'noches2b': noches2b, 'abuelo': abuelo, 'uva': uva, 'salva1': salva1, 'paloma': paloma, 'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas, 'raros': raros, 'loteria': loteria, 'papanoel': papanoel, 'salud': salud}.get(tema, intenso)(q), dst)
