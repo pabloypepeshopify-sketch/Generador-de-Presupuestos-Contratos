@@ -945,6 +945,45 @@ def noches2(cues):  # «7 noches» 2: piano suave desde el principio → se qued
     # 40.6-45.4 la silla que te guarda: vuelve la luz, tierno
     frase(40.6, 0.4, (48, 41, 43), ([60, 64, 67], [60, 65, 69], [59, 62, 67]), (76, 0, 79, 0, 77, 0, 76, 72, 74, 0, 0, 0), 1.0, 0.11); P.pon(43.8, piano(48, 1.8, 0.12)); P.pon(44.6, piano(72, 1.2, 0.09))
     return P.x[:int(D * SR)]
+def noches2b(cues):  # «7 noches» 2, montaje rápido: pizzicato y piano saltarín desde el principio → portazo y reloj → piano tierno con la lámpara → vuelve el ritmo con el pedido y crece hasta el final
+    D = 39.2; P = Pista(D + 1.5); b = 0.25
+    def piano(m, d=1.4, g=0.14):
+        n = int(d * SR); f = nota(m); return g * lp(sum(sine(f * k * (1 + 0.0004 * k * k), n) * a * env(n, 0.003, d * 0.45 / (0.6 + 0.4 * k), 0, 0.08) for k, a in ((1, 1), (2, 0.42), (3, 0.2), (4, 0.1))), 2600)
+    piz = lambda m, g=0.12, d=0.3: (lambda n: g * lp((0.7 * saw(nota(m), n) + 0.6 * sine(nota(m), n)) * env(n, 0.002, 0.09), 2600))(int(d * SR))
+    contra = lambda m, d=0.32, g=0.34: (lambda n: g * lp((0.7 * saw(nota(m), n) + sine(nota(m), n)) * env(n, 0.004, d * 0.6, 0.15, 0.04), 520))(int(d * SR))
+    escob = lambda g=0.08: (lambda n: g * hp(lp(rng.standard_normal(n), 5200), 2500) * env(n, 0.012, 0.06))(int(0.14 * SR))
+    def marcha(t0, t1, prog, mel, v=1.0, lleno=False):   # corcheas a 120: bajo, contratiempo y melodía
+        n = int(round((t1 - t0) / b))
+        for i in range(n):
+            t = t0 + i * b; r, ac = prog[(i // 8) % len(prog)]; k = i % 8
+            if k in (0, 4): P.pon(t, contra(r if k == 0 else r + 7 if r < 43 else r - 5), v); P.pon(t, kick(0.42), v)
+            if k % 2 == 1: P.pon(t, escob(0.1 if k in (3, 7) else 0.06), v); [P.pon(t, piz(m, 0.045), v) for m in ac]
+            if lleno and k in (2, 6): P.pon(t, clap() * 0.22, v)
+            m = mel[i % len(mel)]
+            if m: P.pon(t, piz(m, 0.1), v); P.pon(t, piano(m, 1.0, 0.075), v)
+            if lleno and k == 0: P.pon(t, pad(list(ac), 8 * b, 1100, 0.2), 0.35 * v)
+    C, F, G, Am = (48, (60, 64, 67)), (41, (60, 65, 69)), (43, (59, 62, 67)), (45, (60, 64, 69))
+    MEL = (76, 0, 79, 76, 0, 74, 72, 0, 77, 0, 81, 77, 0, 76, 74, 0, 74, 0, 79, 74, 0, 72, 71, 0, 72, 74, 76, 0, 79, 0, 0, 0)
+    marcha(0, 4.5, (C, F, G), MEL, 0.8)
+    # 4.6 solo dos: el ritmo se queda a medias y vuelve
+    P.pon(4.6, piano(45, 2.4, 0.16)); [P.pon(t, piano(m, 1.4, 0.11)) for t, m in ((4.85, 72), (5.35, 71), (5.85, 69), (6.35, 64))]; [P.pon(4.6 + i * 0.5, escob(0.07)) for i in range(5)]
+    marcha(7.1, 11.6, (F, C, G), (0, 72, 0, 77, 0, 76, 0, 72, 0, 72, 0, 76, 0, 79, 76, 0, 0, 71, 74, 0), 0.75)
+    # 11.65 portazo, los cuenta y habla: zumbido grave y reloj
+    P.pon(11.65, piano(33, 4.0, 0.22)); P.pon(11.65, piano(34, 4.0, 0.13)); P.pon(11.65, kick(0.9)); P.pon(11.65, pad([33, 40], 10.2, 260, 0.6), 0.9)
+    for t, m in ((13.05, 46), (13.82, 57), (14.32, 58)): P.pon(t, piano(m, 1.2, 0.13))
+    for i in range(20): P.pon(12.0 + i * 0.5, tic(2300 if i % 2 else 1700, 0.055))
+    for t, m in ((14.8, 45), (16.5, 44), (18.0, 43), (19.48, 41), (20.43, 40)): P.pon(t, piano(m, 2.4, 0.13)); P.pon(t, kick(0.5))
+    P.pon(19.5, riser(1.9, 0.03))
+    # 21.95-28.4 tierno: piano y un violín, sin pararse
+    for i, (r, ac, ms) in enumerate((((45, (57, 60, 64), (76, 0, 72, 0))), ((41, (57, 60, 65), (77, 0, 76, 72))), ((48, (55, 60, 64), (76, 0, 79, 0))), ((43, (55, 59, 62), (74, 0, 71, 74))))):
+        t = 21.95 + i * 1.62; P.pon(t, piano(r, 2.4, 0.13)); P.pon(t, pad(list(ac), 1.7, 700, 0.3), 0.35)
+        for k in range(4): P.pon(t + k * 0.405, piano((ac + (ac[1],))[k], 1.2, 0.055)); ms[k] and P.pon(t + k * 0.405, piano(ms[k], 1.8, 0.105))
+        P.pon(t, cuerdas(ms[0], 1.5, 0.018, 1500))
+    # 28.48 ¡ding!: vuelve el ritmo y crece
+    [P.pon(28.5 + i * 0.09, campana(m, 1.0, 0.05)) for i, m in enumerate((72, 76, 79, 84))]; [P.pon(28.9 + i * 0.125, piz(m, 0.07)) for i, m in enumerate((67, 71, 74, 77))]
+    marcha(29.41, 34.41, (C, F, G), MEL, 0.8); marcha(34.53, 38.53, (F, C), tuple(m and m + (0 if i % 16 < 8 else 0) for i, m in enumerate(MEL[8:24])), 0.9, True)
+    [P.pon(38.55 + i * 0.03, piano(m, 0.8, 0.1)) for i, m in enumerate((43, 59, 62, 67, 74, 79))]; P.pon(38.55, kick(0.7))   # se queda en sol: pide volver al principio
+    return P.x[:int(D * SR)]
 def guarda(x, dst):
     x = x / (np.max(np.abs(x)) + 1e-9) * 0.9; d = int(0.011 * SR); L = x; R = np.concatenate([np.zeros(d), x[:-d]]) * 0.92 + x * 0.08
     pcm = (np.stack([L, R], 1) * 32767).astype(np.int16); tmp = dst + '.wav'
@@ -955,4 +994,4 @@ if __name__ == '__main__':
     tema, dst = sys.argv[1], sys.argv[2]
     if tema == 'thriller': guarda(thriller(), dst)
     else:
-        import json; q = json.loads(sys.argv[3]); guarda({'ultima_uva': ultima_uva, 'noches2': noches2, 'abuelo': abuelo, 'uva': uva, 'salva1': salva1, 'paloma': paloma, 'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas, 'raros': raros, 'loteria': loteria, 'papanoel': papanoel, 'salud': salud}.get(tema, intenso)(q), dst)
+        import json; q = json.loads(sys.argv[3]); guarda({'ultima_uva': ultima_uva, 'noches2': noches2, 'noches2b': noches2b, 'abuelo': abuelo, 'uva': uva, 'salva1': salva1, 'paloma': paloma, 'tictac': tictac, 'oeste': oeste, 'terror': terror, 'carrera': carrera, 'caoscalma': caoscalma, 'pacobar': pacobar, 'viernes': viernes, 'carrera2': carrera2, 'bocina': bocina, 'bocina2': bocina2, 'juego': juego, 'formas': formas, 'rapida': rapida, 'pov': pov, 'misterio': misterio, 'decadas': decadas, 'raros': raros, 'loteria': loteria, 'papanoel': papanoel, 'salud': salud}.get(tema, intenso)(q), dst)

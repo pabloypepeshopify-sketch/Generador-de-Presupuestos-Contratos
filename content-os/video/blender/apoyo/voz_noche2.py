@@ -1,13 +1,14 @@
 """Pista de voz de «7 noches para salvar este bar» (parte 2): recorta cada frase, la iguala de volumen y la coloca en su segundo."""
 import subprocess, json, re, os
 S=os.environ.get('NOCHE2','/tmp/claude-0/s/395794575478/scratchpad/noche2/'); V=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../voces/siete_noches2')
-T={k:json.load(open(S+k+'.json')) for k in ('j1','j2','o1','o2','a','c')}
+T={k:json.load(open(S+k+'.json')) for k in ('j1','j2','o1','o2','a','c','d')}
 # toma, primera palabra, nº de palabras, tempo, segundo, quién, dB
 P=[('j1',0,2,1.0,.12,'a',2),('j1',2,5,1.0,1.62,'a',1),('j1',7,1,1.0,3.95,'a',0),('j1',8,1,1.0,5.1,'a',0),('j1',9,1,1.0,6.6,'a',0),('j1',10,2,1.0,7.75,'a',0),
 ('o1',0,1,1.0,13.2,'h',1),('o1',1,1,1.05,14.2,'h',1),('o1',2,3,1.05,15.35,'h',1),('o1',5,5,1.05,16.6,'h',1),('o1',10,2,1.0,18.55,'h',0),('o1',12,3,1.0,19.75,'h',1),
 ('j1',12,1,1.0,22.0,'a',-1),('j1',13,2,1.0,22.85,'a',-1),('j1',15,5,1.0,25.1,'a',-2),('j1',20,5,1.0,27.65,'a',-2),
-('a',0,3,1.0,31.15,'n',0),('a',3,4,1.0,33.05,'n',0),('a',7,5,1.0,34.75,'n',0),('c',0,4,1.0,40.82,'a',0),('c',4,8,1.0,42.15,'a',1)]
-FIN=45.4
+('a',0,3,1.0,31.15,'n',0),('a',3,4,1.0,33.05,'n',0),('a',7,5,1.0,34.75,'n',0),('c',0,4,1.0,40.82,'a',0),('c',4,8,1.0,42.15,'a',1),
+('d',0,5,1.08,50.08,'a',2),('d',5,9,1.08,52.15,'a',2),('d',14,6,1.05,56.08,'a',1)]   # de 50 en adelante: el arranque nuevo (montaje_noche2b.py lo coloca al principio)
+FIN=59
 def rms(f,a,b):
     e=subprocess.run(['ffmpeg','-ss',str(a),'-t',str(b-a),'-i',S+f+'.mp3','-af','silenceremove=stop_periods=-1:stop_duration=0.08:stop_threshold=-45dB,volumedetect','-f','null','-'],capture_output=True,text=True).stderr; return float(re.search(r'mean_volume: (\S+)',e)[1])
 fi,ins,out=[],[],[]
