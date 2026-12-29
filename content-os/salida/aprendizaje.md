@@ -233,4 +233,8 @@ daño (como dar uvas a un perro), se aclara en el comentario fijado, que además
   → **Regla:** si la serie depende de que la gente comente, el vídeo termina pidiéndolo con voz y texto. Comprobarlo en el guion, no solo en el comentario fijado.
   **Segunda corrección (29 dic.):** pedir el comentario en el segundo 40 no sirve y el ritmo era «lento y pesado». Versión final: «¡Comenta "yo" y sales aquí! Si lleno cien sillas, no me cierran el bar» desde el segundo 0, rótulo fijo todo el vídeo, cortes cada 1-2,5 s, música con ritmo, y fuera el cartel de CERRADO (al usuario no le encajaba).
   → **Regla:** lo que se le pide a la gente va en el gancho, se queda en pantalla y se repite al final. Y la idea del vídeo se entiende en los 5 primeros segundos.
+  **Resultado (dato del usuario):** unas 50 personas comentaron «yo» (en la parte 1 fueron 2), pero el tiempo medio de visualización fue de 10 s de 39 (un 26 %).
+  Hipótesis del usuario: comentan «YO» y se van sin verlo entero. Cuadra con que la petición se cumple en el segundo 0 y la recompensa llega tarde, pero sin la curva de retención no está comprobado.
+  → **Regla para las siguientes partes:** la recompensa va primero. Sillas llenándose y nombres desde el primer segundo, repartidos por todo el vídeo para que cada uno busque el suyo. El «comenta yo» se dice después de enseñar que se cumple. Más corto: 20-25 s.
+  → **Hay que cumplir:** todos los que comentaron salen con su arroba. Si se cumple, puede ser el formato de crecimiento.
 - **Formato por probar (lo pide el usuario, 28 dic. 2026): hablarle a la persona que mira**, «imagina que tú…», «tú estás en…». El protagonista es quien ve el vídeo, con cámara en primera persona.
