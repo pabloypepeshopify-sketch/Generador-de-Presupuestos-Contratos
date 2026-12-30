@@ -65,7 +65,9 @@ def principal(TOMAS):
         an(e.get('tm', tm)); oc = [(o, o.hide_render) for o in (A if e.get('andan') or e.get('sinhuella') else [o for P in e.get('sueltos', ()) for o in hijos(P) if not boq(o)])]   # los que andan llevan la sombra aparte (pos.json «pies»)
         for o, _ in oc: o.hide_render = True
         c.samples = 6 if rapido else int(12 * CAL); c.max_bounces = 3; c.use_light_tree = False; sc.render.resolution_percentage = int(RES * (1.25 if e.get('nitido') else .7)); im.color_mode = 'RGBA' if e.get('hueco') else 'RGB'; sc.render.film_transparent = bool(e.get('hueco')); BQ = lambda: [setattr(o, 'visible_camera', False) for o in bpy.data.objects if boq(o)]
-        for k, (de_, t_) in enumerate(e.get('fondos', [(0, e.get('tm', tm))])): an(t_); BQ(); sc.render.filepath = d + f"lejos{k or ''}.png"; bpy.ops.render.render(write_still=True)
+        for k, (de_, t_) in enumerate(e.get('fondos', [(0, e.get('tm', tm))])):
+            if os.environ.get('SOLO', str(k)) != str(k): continue   # SOLO=k: rehacer solo ese fondo
+            an(t_); BQ(); sc.render.filepath = d + f"lejos{k or ''}.png"; bpy.ops.render.render(write_still=True)
         q1 = time.time()
         if near:
             for o in vis: o.visible_camera = o in N_
