@@ -2,7 +2,7 @@
 
 ## Si el encargo es de vídeos (TikTok, Reels, Shorts de VISAX NFC)
 
-Antes de proponer una idea, escribir un guion o hacer un vídeo, lee estos archivos enteros:
+**Cada vez** que el usuario pida un vídeo (lo pidió él el 30 de diciembre de 2026), antes de proponer una idea o escribir un guion, mira los anteriores. Lee estos archivos enteros y el guion de los dos o tres que mejor fueron con el mismo formato (`content-os/video/voces/`):
 
 1. `content-os/RESULTADOS.md`: qué ha funcionado y qué no, con números. **Es lo primero.**
 2. `content-os/entrega/02-algoritmo/ALGORITMO.md`: el detalle de cada resultado.
