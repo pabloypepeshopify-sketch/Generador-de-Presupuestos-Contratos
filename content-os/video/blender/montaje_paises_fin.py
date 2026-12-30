@@ -70,7 +70,7 @@ def pais(im, nom, t, t0, y=196):   # al saltar se encoge y se aparta
 def cifra(im, k, sub, x, y, e=1, f=RO, gr=RG): im = pega(im, pildora(str(k), 210, f, BL, 40, 54, 14, 1, None, gr), x, y, e, 1, -.03); return pega(im, pildora(sub, 60, NE, BL, 18, 26, 14), x, y + 170 * e, e, 1, .015) if sub else im
 PA = [('DINAMARCA', 2.07, 5.1), ('COLOMBIA', 5.1, 8.62), ('ECUADOR', 8.62, 12.42), ('JAPÓN', 12.42, 15.47), ('ESPAÑA', 15.47, 17.13)]
 def rotulos(im, n, v, q, X, t, I):
-    if n == 's01': s_ = 1 if t < 1.9 else 1 - ease((t - 1.9) / .12); p = 1 + osc(t, .05, 22, 5); im = pega(im, pildora('FIN DE AÑO', 172, RO, BL, 34, 56, 20, 1, None, RG), W / 2, 236, s_ * p, 1, -.02) if s_ > .02 else im; im = pega(im, pildora('EN CADA PAÍS', 112, NE, BL, 28, 44, 20), W / 2, 420, s_ * p * bote(.75 + t * 1.5), 1, .012) if s_ > .02 else im
+    if n == 's01': s_ = 1 if t < 1.9 else 1 - ease((t - 1.9) / .12); p = 1 + osc(t, .05, 22, 5); im = pega(im, pildora('FIN DE AÑO', 158, RO, BL, 34, 50, 20, 1, None, RG), W / 2, 236, s_ * p, 1, -.02) if s_ > .02 else im; im = pega(im, pildora('EN CADA PAÍS', 108, NE, BL, 28, 44, 20), W / 2, 420, s_ * p * bote(.75 + t * 1.5), 1, .012) if s_ > .02 else im
     for nom, a, b in PA: im = pais(im, nom, t, a + .02) if a <= t < b else im
     if n == 's03' and v >= .6: x, y = X(q['ptos'][0]) if q.get('ptos') else (W / 2, 1450); im = onda(im, x, y, (v - .6) / .4, (255, 240, 200), 620, 30); im = onda(im, x, y, (v - .76) / .4, (255, 200, 120), 460, 30)
     if n == 's07' and v >= 1.02 and q.get('ptos'): im = destello(im, *X(q['ptos'][0]), 620, (1, .62, .2), .75 * max(0, 1 - (v - 1.02) / .3))
