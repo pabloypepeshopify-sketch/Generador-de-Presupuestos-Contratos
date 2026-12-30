@@ -27,9 +27,9 @@ def peina(m, *TR):
     """Aplasta el pelo dentro del sombrero para que no atraviese ni la copa ni el ala. TR: posturas (sitio, giro) del sombrero que hay que respetar."""
     from mathutils import Matrix, Euler; bpy.context.view_layer.update(); o = next(x for x in m.cara.children_recursive if x.name.startswith('mochi_mechones')); dg = bpy.context.evaluated_depsgraph_get(); ev = o.evaluated_get(dg)
     me = bpy.data.meshes.new_from_object(ev, depsgraph=dg) if o.type == 'CURVE' else o.data; A = np.array(m.cara.matrix_world.inverted() @ o.matrix_world); P = np.array([v.co for v in me.vertices]) @ A[:3, :3].T + A[:3, 3]
-    for q, g in TR or (((0, .012, .178), (-.1, .07, 0)),):
-        M_ = np.array(Matrix.Translation(q) @ Euler(g).to_matrix().to_4x4()); Q = (P - M_[:3, 3]) @ M_[:3, :3]; z = Q[:, 2]; r = np.hypot(Q[:, 0], Q[:, 1]) + 1e-9; tope = np.interp(z, [-.06, -.035, .02, .15, .19, .215], [.6, .262, .262, .235, .215, .15])   # radio libre por dentro de la copa a cada altura
-        k = np.minimum(1, tope / r); Q[:, :2] *= k[:, None]; Q[:, 2] = np.minimum(z, .205); P = Q @ M_[:3, :3].T + M_[:3, 3]
+    for q, g, *es in TR or (((0, .012, .178), (-.1, .07, 0)),):
+        es = np.array(es[0] if es else (1, 1, 1)); M_ = np.array(Matrix.Translation(q) @ Euler(g).to_matrix().to_4x4()); Q = (P - M_[:3, 3]) @ M_[:3, :3] / es; z = Q[:, 2]; r = np.hypot(Q[:, 0], Q[:, 1]) + 1e-9; tope = np.interp(z, [-.06, -.035, .02, .15, .19, .215], [.6, .262, .262, .235, .215, .15])   # radio libre por dentro de la copa a cada altura
+        k = np.minimum(1, tope / r); Q[:, :2] *= k[:, None]; Q[:, 2] = np.minimum(z, .205); P = (Q * es) @ M_[:3, :3].T + M_[:3, 3]
     I = np.linalg.inv(A); P = P @ I[:3, :3].T + I[:3, 3]; me.vertices.foreach_set('co', P.astype(np.float32).ravel()); me.update()
     if o.type == 'CURVE': n = bpy.data.objects.new(o.name + '_m', me); bpy.context.scene.collection.objects.link(n); n.parent = o.parent; n.matrix_parent_inverse = o.matrix_parent_inverse.copy(); n.matrix_basis = o.matrix_basis.copy(); [n.data.materials.append(x) for x in o.data.materials if x and x.name not in n.data.materials]; bpy.data.objects.remove(o)
 def mochilero(loc=(0, 0, 0), a=0, moch=True, som=()): m = crea('mochi', loc, a); m.som = sombrero(m); som is None or (peina(m, *som), vis_([o for o in m.cara.children_recursive if 'ceja' in o.name and o.type != 'EMPTY'], False)); m.moch = mochila(m) if moch else None; return m
@@ -132,7 +132,7 @@ def s02(t0, t1):   # «Dinamarca: se suben a una silla…»: pop, pop, pop… y 
                 m.pose(squash=sq, incl=(.1 * ag - .02, .2 * w_ * math.sin(caido * 13 + 1), 0), cab=(.0, -.12 * w_ * math.sin(caido * 13), mira), ceja=1.0, triste=.5, parp=.0 if caido < 0 else -.08, mirada=(mira * .3, -.1), boca=(.12, .055, -.3) if caido < 0 else (.55, .07, -.5), ma=(.3, -.14, .66) if v < a else (.5, -.1, .98 + .2 * w_ * q), mb=(-.3, -.14, .66) if v < a else (-.5, -.1, .98 - .2 * w_ * q), gira=(0, 0) if v < a else (-.5, 0), girb=(0, 0) if v < a else (-.5, 0))
     act = sum([m.todos() for m in L], []); return dict(r=r, act=act, an=an, nitido=1, sinhuella=1, tapa_obj=tapa(act), cabeza=L, sombras=sombra_de(L), cam=((.12, -5.0, 1.12), (0, -.3, 1.2), 34, (0, -.8, 1.2), 9))
 def s03(t0, t1):   # «¡y saltan!»: todos aterrizan de pie… y él atraviesa el suelo
-    r = danes(); L = saltadores(som=None); TA = []; ma_ = madera('astilla', (.42, .2, .09), (.2, .085, .04), .5, 1); rg = random.Random(9)
+    r = danes(); L = saltadores(som=[((0, .012, .178), (-.1, .07, 0))] + [((0, .012, .15), (-.02, a, 0), (1.2, 1.2, 1.24)) for a in (.05, .11)]); TA = []; ma_ = madera('astilla', (.42, .2, .09), (.2, .085, .04), .5, 1); rg = random.Random(9)
     for i in range(11): a = math.tau * i / 11 + .1; o = caja((0, 0, 0), (.13 + .05 * rg.random(), .34 + .14 * rg.random(), .035), ma_, .004, 'astilla'); TA.append((o, a, rg.uniform(.75, 1.15)))
     T1, T2 = .6, .76   # aterrizan todos / aterriza él (segundos desde el corte)
     def an(t):

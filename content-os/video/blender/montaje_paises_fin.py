@@ -66,7 +66,7 @@ def pais(im, nom, t, t0, y=196):   # al saltar se encoge y se aparta
     ch = ease((t - 3.86) / .12) if nom == 'DINAMARCA' else 0; y -= 78 * ch
     u = (t - t0) / .2
     if u <= 0: return im
-    p = pildora(nom, 104, BL, NE, 26, 40, 20); w = p.shape[1]; e = (1.9 - .9 * min(1, u * 1.3)) if u < .77 else 1 + osc(t - t0 - .15, .07, 26, 8) - .36 * ch; al = min(1, u * 2); tot = 190 + w; x0 = W / 2 - tot / 2; g = -.025; im = pega(im, p, W / 2 + (x0 + 190 + w / 2 - W / 2 - 6) * e, y, e, al, g); return pega(im, ondea(FL[nom], t), W / 2 + (x0 + 96 - W / 2) * e, y + 4, .72 * e, al, g)
+    p = pildora(nom, 104, BL, NE, 26, 40, 20); w = p.shape[1]; e = (1.9 - .9 * min(1, u * 1.3)) if u < .77 else 1 + osc(t - t0 - .15, .07, 26, 8) - .36 * ch; al = min(1, u * 2); tot = 190 + w; e *= min(1, 950 / tot); x0 = W / 2 - tot / 2; g = -.025; im = pega(im, p, W / 2 + (x0 + 190 + w / 2 - W / 2 - 6) * e, y, e, al, g); return pega(im, ondea(FL[nom], t), W / 2 + (x0 + 96 - W / 2) * e, y + 4, .72 * e, al, g)
 def cifra(im, k, sub, x, y, e=1, f=RO, gr=RG): im = pega(im, pildora(str(k), 210, f, BL, 40, 54, 14, 1, None, gr), x, y, e, 1, -.03); return pega(im, pildora(sub, 60, NE, BL, 18, 26, 14), x, y + 170 * e, e, 1, .015) if sub else im
 PA = [('DINAMARCA', 2.07, 5.1), ('COLOMBIA', 5.1, 8.62), ('ECUADOR', 8.62, 12.42), ('JAPÓN', 12.42, 15.47), ('ESPAÑA', 15.47, 17.13)]
 def rotulos(im, n, v, q, X, t, I):
@@ -80,7 +80,7 @@ def rotulos(im, n, v, q, X, t, I):
         for g_ in (.52, 1.2, 1.74, 2.04):
             for k in range(3): im = onda(im, x, y, (v - g_ - .1 * k) / .6, (255, 226, 130), 900, 30)
         if v >= .52: k = 1 if v < 1.2 else sum(v >= q for q in (.52, 1.2, 1.52)) if v < 1.6 else int(4 + 57 * ((v - 1.6) / .6) ** 1.2); im = cifra(im, k, 'CAMPANADAS' if k > 1 else 'CAMPANADA', W / 2, 1290, bote((v - .52) / .2) * (1 + osc(v - 1.2, .1, 24, 7)))
-    if n == 's09': k = min(108, int(61 + 47 * v / .55)); im = cifra(im, k, '', W - 190, 470, (1 + (osc(v - .55, .14, 24, 7))) * .82)
+    if n == 's09': k = min(108, int(61 + 47 * v / .55)); im = cifra(im, k, '', W - 226, 470, (1 + (osc(v - .55, .14, 24, 7))) * .82)
     if n == 's11':
         x, y = X(q['pto'])
         for k in range(3): im = onda(im, x + 40, y, (v - .36 - .11 * k) / .5, (110, 220, 255), 520, 24)

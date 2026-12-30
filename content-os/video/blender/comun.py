@@ -100,7 +100,7 @@ def principal(TOMAS):
             X0, X1, Y0, Y1 = int(x0 / W * w_), min(w_, int(x1 / W * w_) + 1), int((1 - y1 / H) * h_), min(h_, int((1 - y0 / H) * h_) + 1); r_ = sc.render; r_.border_min_x, r_.border_max_x, r_.border_min_y, r_.border_max_y = (X0 + .01) / w_, (X1 + .01) / w_, (Y0 + .01) / h_, (Y1 + .01) / h_
             if os.environ.get('PARCHE'):   # solo el recorte del sombrero del primero de «cabeza», a un PNG aparte
                 if i % TR[1] != TR[0] or not DH[0] <= i < DH[1]: continue
-                b = recorte(e['cabeza'][0].som, px, W, H); X = [max(X0, int(b[0] * w_)), min(X1, int(b[1] * w_)), max(h_ - Y1, int(b[2] * h_)), min(h_ - Y0, int(b[3] * h_))]
+                b = recorte(e['cabeza'][0].som if os.environ['PARCHE'] == '1' else e['cabeza'][0].cara, px, W, H); X = [max(X0, int(b[0] * w_)), min(X1, int(b[1] * w_)), max(h_ - Y1, int(b[2] * h_)), min(h_ - Y0, int(b[3] * h_))]
                 if X[1] - X[0] < 8 or X[3] - X[2] < 8: continue
                 r_.border_min_x, r_.border_max_x, r_.border_min_y, r_.border_max_y = (X[0] + .01) / w_, (X[1] + .01) / w_, 1 - (X[3] - .01) / h_, 1 - (X[2] - .01) / h_; r_.filepath = d + f'p{i:03d}_{X[0]}_{X[2]}.png'; bpy.ops.render.render(write_still=True); continue
             r_.filepath = d + f'm{i:03d}.png'; i % TR[1] == TR[0] and DH[0] <= i < DH[1] and bpy.ops.render.render(write_still=True); q.update(f=f'm{i:03d}.png', x=X0 / w_, y=(h_ - Y1) / h_, w=w_, h=h_); ar += (X1 - X0) * (Y1 - Y0) / 1e6
