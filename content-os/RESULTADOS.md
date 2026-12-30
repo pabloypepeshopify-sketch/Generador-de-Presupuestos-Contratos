@@ -57,3 +57,4 @@ Cuidado: son pocos vídeos, y las causas son hipótesis salvo donde hay número 
 | Fecha | Vídeo | Qué espero | Qué pasó |
 |---|---|---|---|
 | 30 dic. 2026 | `si-yo-tuviera-un-bar` | Menos visitas que los de países: 47 s y pide comentar hablado. Lo que tiene que dar son dueños de bar que comenten «mesa». Bien si lo hacen 3 o más | — |
+| 31 dic. 2026 (guion) | Fin de año en cada país | Mismo molde que `entrar` y `llamar`: por encima de la media en Instagram (2.200) y lo más visto de la semana en YouTube. Riesgo: caduca el 1 de enero | — |
