@@ -242,6 +242,8 @@ daño (como dar uvas a un perro), se aclara en el comentario fijado, que además
 - **«7 noches», parte 3** (hecho el 29 dic. 2026; `videos/7-noches-3.mp4`, 31 s): idea del usuario. Julián llora 1,4 s, ve que ha venido gente y la cámara recorre el bar con los 44 nombres.
   Luego se cumple lo que pidió cada uno (con su nombre encima), vuelve el del traje y una serpiente le roba la corbata. Cierra con COMENTA «YO» Y PIDE LO QUE QUIERAS.
   Detalle para comentar: la serpiente ladrona. Qué mirar: tiempo medio (la parte 2 hizo 10 s de 39) y cuánta gente pide cosas. Resultado: pendiente.
+- **«7 noches», parte 4 (idea del usuario, 30 dic. 2026; sin guion todavía):** empezar diciendo «En este bar puedes entrar tú. Solo tienes que comentar "yo"», con voz y texto grande.
+  Le habla a quien mira y pone la petición al principio, que era lo que fallaba (al final no la veía nadie). Propuesta: que dure 2-3 s y se vea ya a alguien entrando por la puerta con su arroba encima; después, la intriga del capítulo. Repetirla corta al final.
 - **«Si yo tuviera un bar…»** (hecho el 30 dic. 2026; `videos/si-yo-tuviera-un-bar.mp4`, 46,6 s): primer vídeo que explica cómo funciona el sistema, pedido por el usuario. Uno monta su bar en una maqueta con sus manos y cada función es un gag de 2-4 s:
   carta, filtro de gluten, quitar ingredientes, cocina y barra por separado, wifi, llamar al camarero, trivial con ranking, código del día, dividir la cuenta y cierre de caja. El usuario pidió que se vieran el wifi y el trivial. Guion: `guion-si-yo-tuviera-un-bar.md`.
   Detalle para comentar: la cebolla despedida, que reaparece llorando en la barra y al final. Cierra con «Comenta "mesa"»: hay que contestar a todos los que lo pongan.
