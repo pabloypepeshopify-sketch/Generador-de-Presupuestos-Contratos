@@ -18,7 +18,8 @@ Normal en la cuenta (nov.-dic. 2026): Instagram 2.000-2.200 visitas, TikTok unas
 | ¿Qué pasa al entrar a un bar? (`entrar`) | 19 s | países + costumbre | bien | — | bien | |
 | ¿Qué pasa al salir de un bar? (`salir`) | 19 s | países + costumbre | regular | bien | — | parte 2 |
 | Martes, 23:58 (`martes`) | 17 s | historia con reloj y giro | — | 2.500 | 1.500 | |
-| **Falta una uva** (`uva`) | 78 s | historia larga, misterio, fecha | bien | normal | **el más visto** (el doble que el anterior) | «¡noo, el perro!» en comentarios |
+| **Falta una uva** (`uva`) | 78 s (en Instagram, 73) | historia larga, misterio, fecha | bien | 2.076 (normal) | **el más visto** (el doble que el anterior) | «¡noo, el perro!» en comentarios; en Instagram, 31 s de media (42 %) |
+| Se dejan al abuelo en el bar (`abuelo`) | 42 s | historia con problema y giro, fecha | — | 1.788 (algo menos de lo normal) | — | la mejor retención de diciembre: 22 s de media (52 %) y solo salta el 24,5 % |
 
 ## Lo que no ha funcionado
 
@@ -34,11 +35,32 @@ Normal en la cuenta (nov.-dic. 2026): Instagram 2.000-2.200 visitas, TikTok unas
 | Pedir hace 70 años (`decadas`) | 22 s | época que no se vive hoy, arranque lento |
 | Papá Noel (`papanoel`) | 21 s | «mal», sin más datos |
 | 7 noches, parte 1 (`salva1_100sillas`) | 53 s | 661 visitas en YouTube a las 6 h; deslizan al empezar: señor quieto y triste |
-| 7 noches, parte 2 (`7-noches-2`) | 39 s | 10 s de media (26 %), pero unas 50 personas comentaron «yo» |
+| 7 noches, parte 2 (`7-noches-2`) | 39 s | Instagram: 1.649 visitas, 10 s de media (26 %) y salta el 48,1 %. A cambio, 95 comentarios y **18 seguidores** |
+| 7 noches, parte 3 (`7-noches-3`) | 31 s | Provisional, a las pocas horas: salta el 31,7 %, pero al segundo 8 queda el 28 %. Media de unos 8 s según la curva. Lo comparten mucho (2,9 %). Faltan las visitas |
 
 ## Sin resultado todavía: pedírselo al usuario
 
-`abuelo` (42 s), `ultima-uva-1` (40 s), `ultima-uva-2` (38 s), `7-noches-3` (31 s), `loteria` (14 s), `si-yo-tuviera-un-bar` (47 s).
+`ultima-uva-1` (40 s), `ultima-uva-2` (38 s), `loteria` (14 s), `si-yo-tuviera-un-bar` (47 s), visitas de `7-noches-3`, y `abuelo` en YouTube y TikTok.
+
+## Curvas de retención en Instagram (capturas del 30 de diciembre de 2026, 17:46)
+
+Gente que queda (%), medida sobre la imagen de la curva:
+
+| Vídeo | 2 s | 4 s | 6 s | 8 s | 10 s | 15 s | 20 s | 30 s | Final |
+|---|---|---|---|---|---|---|---|---|---|
+| `abuelo` | 85 | 76 | 68 | 63 | 59 | 56 | 50 | 42 | 31 |
+| `uva` | 82 | 73 | 69 | 66 | 65 | 62 | 49 | 46 | 28 |
+| `7-noches-3` | 82 | 67 | 41 | 28 | 23 | 15 | 10 | 8 | 8 |
+| `7-noches-2` | 70 | 43 | 33 | 29 | 26 | 20 | 18 | 12 | 7 |
+
+Qué se veía en cada caída:
+
+- **`7-noches-2`, segundos 0-4 (del 100 al 43 %):** empieza pidiendo: «¡Comenta "yo" y sales aquí! Si lleno cien sillas…».
+- **`7-noches-3`, segundos 4-7 (del 67 al 33 %):** el llanto aguanta; se van al llegar «en este bar tiene silla todo el que comente "yo"», con 44 nombres pequeños y un contador, y luego 2,5 s sin voz.
+- **`uva`, segundos 15-19 (del 62 al 50 %):** la uva rebota por el bar casi sin voz.
+- **`abuelo`, segundos 38-40 (del 41 al 32 %):** después de «¡Feliz año!». La gente lo da por terminado y no ve el último chiste.
+
+Instagram ordena lo que más pesa en el alcance, según su propia pantalla: que no salten, compartidos, «me gusta», guardados, republicados y, **lo último, comentarios**.
 
 ## Lo que se repite
 
@@ -48,7 +70,10 @@ Normal en la cuenta (nov.-dic. 2026): Instagram 2.000-2.200 visitas, TikTok unas
 4. **Pedir algo hablado corta la retención** en los vídeos sueltos. En la serie de Julián sí genera comentarios, pero la gente no se queda.
 5. **Cada red pide lo suyo:** YouTube, preguntas con países, dato o contador; TikTok, historias con giro; Instagram, países.
 6. **Las partes 2 rinden menos en YouTube.** Que cada vídeo se entienda solo.
-7. **Más acabado no salva una idea floja.** La parte 1 de 7 noches llevó 4 horas más de imagen y fue mal.
+7. **Pedir «comenta yo» en los primeros segundos echa a la gente** (dos de dos: `7-noches-2` y `7-noches-3`). Da comentarios y seguidores, no alcance. Mejor primero la historia, y pedirlo cuando ya están dentro.
+8. **Una historia que empieza a gritos con un problema aguanta incluso 40-70 s** (`abuelo`, `uva`). Los nombres de desconocidos, no.
+9. **Ni dos segundos sin voz en la primera mitad**, y nada de chiste después de una despedida.
+10. **Más acabado no salva una idea floja.** La parte 1 de 7 noches llevó 4 horas más de imagen y fue mal.
 
 Cuidado: son pocos vídeos, y las causas son hipótesis salvo donde hay número de retención.
 
