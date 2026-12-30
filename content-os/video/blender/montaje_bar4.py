@@ -8,7 +8,7 @@ TOMAS = [(n, a, T0['s09'] if n == 's08' else b) for n, a, b in TOMAS]; M.TOMAS =
 cam = lambda z0, z1, x0=0, y0=0, x1=0, y1=0: (z0, z1, x0, y0, x1, y1)
 M.CAM = dict(s01=cam(1.03, 1.12, 0, 0, 0, 10), s02=cam(1.02, 1.1), s03=cam(1.02, 1.1, 0, 0, 10, 0), s04=cam(1.0, 1.05), s05=cam(1.05, 1.0), s06=cam(1.02, 1.1), s07=cam(1.0, 1.08, 0, 0, 0, -30), s08=cam(1.02, 1.08), s09=cam(1.02, 1.08), s10=cam(1.02, 1.1), s11=cam(1.02, 1.1), s12=cam(1.02, 1.14), s13=cam(1.1, 1.0), s14=cam(1.03, 1.12, 0, 20, 0, 40), s15=cam(1.12, 1.2, 0, 100, 0, 135), s16=cam(1.05, 1.1, 0, 40, 0, 70), s17=cam(1.0, 1.14), s18=cam(1.04, 1.1), s19=cam(1.0, 1.07, 0, 30, 0, 50), s20=cam(1.02, 1.12, 0, 0, 0, 30), s21=cam(1.12, 1.03, 0, 0, 0, 0))
 M.COL = dict(r='#ffe14d', y='#ff9ed2', k='#8fe3ff'); M.CLAVES = {'nadie', 'mesa', 'carta', 'nada', 'gluten', 'filtras', 'cebolla', 'pones', 'pides', 'cocina', 'barra', 'wifi', 'tienes', 'camarero', 'toque', 'trivial', 'uruguay', 'treinta', 'ranking', 'chupito', 'chupitos', 'casa', 'código', 'día', 'cuenta', 'suyo', 'caja', 'euro'}; M.GR = M.grupos()
-SUBY = dict(s02=1640, s03=1610, s04=1600, s05=1600, s06=1610, s07=1600, s08=1610, s10=1660, s11=1650, s12=1610, s13=1500, s14=1560, s15=1500, s16=1560, s17=1650, s18=1640, s19=1650, s20=1560); M.SUB = {n: (W / 2, y, 940) for n, y in SUBY.items()}
+SUBY = dict(s02=1640, s03=1665, s04=1600, s05=1600, s06=1610, s07=1600, s08=1610, s10=1660, s11=1650, s12=1610, s13=1500, s14=1560, s15=1500, s16=1560, s17=1650, s18=1640, s19=1650, s20=1560); M.SUB = {n: (W / 2, y, 940) for n, y in SUBY.items()}
 RO, NE, BL, AM = (225, 29, 46, 255), (17, 17, 17, 255), (255, 255, 255, 255), (255, 216, 50, 255); VE = (24, 150, 82, 255); RG = ((225, 29, 46), (255, 122, 26))
 osc = lambda v, a, f, d: a * math.exp(-v * d) * math.sin(v * f) if v > 0 else 0
 def pal(tx, n=0): return [p for p in VOZ if M.limpia(p['p']) == tx][n]['t']   # en qué segundo se dice una palabra
@@ -35,7 +35,9 @@ def base(n, t, medio=None, detras=None, z_extra=1, fuera=(0, 0)):
     if detras: im = detras(im, v, q, X)
     if c is not None: im = sobre(im, mover(c, 0, 0, W / c.shape[1], z, dx, dy, 1))
     if medio: im = medio(im, v, q, X, I)
-    if q['f']: im = sobre(im, mover(M.muneco(n, q['f']), q['x'] * W, q['y'] * H, W / q['w'], z, dx, dy, 1))
+    ff = q['f']
+    while ff and not os.path.exists(M.CAP + n + '/' + ff): i_ = int(ff[1:4]) - 1; q = I['cuadros'][max(0, i_)]; ff = q['f'] if i_ >= 0 else None   # borrador: usa el último cuadro hecho
+    if ff: im = sobre(im, mover(M.muneco(n, ff), q['x'] * W, q['y'] * H, W / q['w'], z, dx, dy, 1))
     return im, v, q, X, I
 def zoomblur(im, f, cx=W / 2, cy=H / 2):   # desenfoque de zoom para las transiciones
     if f < .004: return im
@@ -62,7 +64,7 @@ def confeti(im, t, t0, n=120):
 def negro(im, a): return im * (1 - a)
 # ---------------------------------------------------------------- las pantallas dentro de las tomas
 def ui_carta(im, v, q, X, I, tg=None, d=0): return warp(im, P.carta(v + d, tg), [X(p) for p in I['pantallas']['m']])
-VOL = [('hamburguesa', .27, .235, 350, -.06, 1), ('ensalada', .80, .30, 330, .07, 0), ('pizza', .20, .52, 380, .05, 1), ('bravas', .85, .565, 320, -.06, 0), ('flan', .22, .775, 310, .05, 0), ('tortilla', .81, .80, 340, -.05, 0)]
+VOL = [('hamburguesa', .135, .27, 310, -.06, 1), ('ensalada', .885, .33, 290, .07, 0), ('pizza', .125, .51, 320, .05, 1), ('bravas', .89, .56, 280, -.06, 0), ('flan', .13, .735, 270, .05, 0), ('tortilla', .885, .765, 290, -.05, 0)]
 SEG = 6.39
 def vuela(im, t, delante):
     """La comida sale de la pantalla y flota alrededor del móvil; al filtrar, lo que lleva gluten corre a esconderse detrás."""
@@ -74,7 +76,7 @@ def vuela(im, t, delante):
         if esc == delante: continue
         cara = glu and t > 8.3; u = sale(a / .34); sx, sy = P.SIT[[0, 4, 2, 3, 5, 1][i]]; x0, y0 = W / 2 + (sx - 310) * .95, 210 + sy * .95; x, y = fx * W, fy * H; x += 13 * math.sin(t * 1.9 + i * 1.7); y += 17 * math.sin(t * 2.5 + i * 2.1); e = .3 + .7 * bote(a / .4); gi = g + .05 * math.sin(t * 2.1 + i)
         if cara and not esc: x += 5 * math.sin(t * 34 + i) * (tg > -.35)   # tiemblan al ver venir el dedo
-        if esc: k = ease((tg - .06) / .26); x = x + (W / 2 + (90 if fx > .5 else -90) - x) * k; e *= 1 - .22 * k; aso = ease((tg - .5) / .2) * (1 if n == 'hamburguesa' else .9); x += (-1 if fx < .5 else 1) * (0 if tg < .5 else 235 * aso); gi += (-.35 if fx < .5 else .35) * aso
+        if esc: k = ease((tg - .06) / .2); x = x + (W / 2 + (90 if fx > .5 else -90) - x) * k; e *= 1 - .22 * k; aso = ease((tg - .3) / .16) * (1 if n == 'hamburguesa' else .9); x += (-1 if fx < .5 else 1) * (0 if tg < .3 else 270 * aso); gi += (-.35 if fx < .5 else .35) * aso
         elif t > 9.6 and not glu: e *= 1 + .06 * math.sin((t - 9.6) * 14) * math.exp(-(t - 9.6) * 5)
         x, y = x0 + (x - x0) * u, y0 + (y - y0) * u - 190 * math.sin(math.pi * min(1, u)) * (1 - u); mi = (0 if abs(fx - .5) < .1 else (1 if fx < .5 else -1) * (.9 if tg < .1 else -.7), .15) if cara else None; s_ = con_ojos(n, 460, mi, .3 if n == 'hamburguesa' else .34, .17 if n == 'hamburguesa' else .16, .105 if n == 'hamburguesa' else .085) if cara else comida_np(n, 460)
         if not esc: som = np.zeros(s_.shape, np.float32); som[..., 3] = s_[..., 3] * .0
@@ -98,10 +100,10 @@ def papel(im, t, t0, t1, p0, p1, alto):   # la comanda vuela de un sitio a otro
     a = P.trozo(3) * 1; e = ease(u); x = p0[0] + (p1[0] - p0[0]) * e; y = p0[1] + (p1[1] - p0[1]) * e - alto * math.sin(math.pi * u); return pega(im, comanda(), x, y, .95 - .45 * u, 1, -.5 + 1.1 * u)
 @lru_cache(2)
 def comanda(): l = P.L(230, 300); l.caja(0, 0, 230, 300, (255, 254, 250), 14); l.txt(115, 54, 'MESA 4', 44, P.NEG, 'Black', 'mm'); [l.caja(28, 98 + 46 * i, (174, 130, 156, 100)[i], 22, (206, 202, 196) if i != 1 else P.ROJ, 8) for i in range(4)]; return P.sombra(l)
-CORTE = 965
+CORTE = 945
 def partida(t):
     """Pantalla partida: cocina arriba, barra abajo, con el corte en diagonal."""
-    v = t - 13.95; u = sale(v / .3); A, va, qa, Xa, Ia = t_cocina(t, fuera=(0, -330 * u), z_extra=1 - 0 * u); B, vb, qb, Xb, Ib = t_barra(t, fuera=(0, 1080 - 860 * u), z_extra=1.0); y = H + 80 - (H + 80 - CORTE) * u; m = np.clip((M._yy - (y + (M._xx - W / 2) * .1)) / 2 + .5, 0, 1)[..., None]; im = A * (1 - m) + B * m; g = np.clip(9.5 - np.abs(M._yy - (y + (M._xx - W / 2) * .1)), 0, 1)[..., None]; im = im * (1 - g) + g; return im, v, (qa, qb), (Xa, Xb), (Ia, Ib)
+    v = t - 13.95; u = sale(v / .3); A, va, qa, Xa, Ia = t_cocina(t, fuera=(0, -330 * u), z_extra=1 - 0 * u); B, vb, qb, Xb, Ib = t_barra(t, fuera=(0, 1080 - 775 * u), z_extra=1.0); y = H + 80 - (H + 80 - CORTE) * u; m = np.clip((M._yy - (y + (M._xx - W / 2) * .1)) / 2 + .5, 0, 1)[..., None]; im = A * (1 - m) + B * m; g = np.clip(9.5 - np.abs(M._yy - (y + (M._xx - W / 2) * .1)), 0, 1)[..., None]; im = im * (1 - g) + g; return im, v, (qa, qb), (Xa, Xb), (Ia, Ib)
 def t_wifi(t):
     k = int(t >= 16.85); f = lambda im, v, q, X, I: im; im, v, q, X, I = base('s10', t)
     if q.get('pan') and q['f']: im = warp(im, P.movil_wifi(k), [X(p) for p in q['pan']])
@@ -126,7 +128,7 @@ def rotulos(im, n, v, q, X, t):
         for i, a in enumerate((.5, .97, 1.44)):
             if v >= a: x, y = X(q['ptos'][i]); im = onda(im, x, y, (v - a) / .42, (255, 226, 90), 260, 20)
         k = sum(v >= a for a in (.5, .97, 1.44)); d = v - (.5, .97, 1.44)[k - 1] if k else 0
-        if k: im = pega(im, pildora(f'MESA {k}', 96, AM, NE, 28, 42, 20), W / 2, 200, 1 + osc(d, .16, 24, 8) if k > 1 else bote(d / .2), 1, (-.03, .03, -.02)[k - 1])
+        if k: im = pega(im, pildora(f'MESA {k}', 88, AM, NE, 28, 40, 18), W / 2 - 60, 606, 1 + osc(d, .16, 24, 8) if k > 1 else bote(d / .2), 1, (-.03, .03, -.02)[k - 1])
     if n == 's03' and v > .6:
         x, y = X(q['pto'])
         for k in range(3): im = onda(im, x, y, (v - .64 - k * .13) / .5, (110, 220, 255), 360, 20)
@@ -140,9 +142,9 @@ def rotulos(im, n, v, q, X, t):
         im = rotulo(im, '¿SIN CEBOLLA?', 100, 190, (v - .12) / .22, BL, NE) if v < 1.12 else rotulo(im, 'SIN CEBOLLA', 120, 190, (v - 1.12) / .18, RO, BL, RG, -.02)
         if v > 1.12: x, y = X(q['pto']); im = onda(im, x + 40, y - 40, (v - 1.12) / .35, (255, 255, 255), 460, 34)
     if n == 's07': u = (t - 12.08) / .34; im = pega(im, comanda(), W / 2 + 60 * ease(u), 1420 - 1750 * ease(u) ** 1.6, .5 + .6 * min(1, u * 2), 1, .5 * u) if u > 0 else im
-    if n == 's08': p = X(tuple(np.mean(np.float32(M.info('s08')['pantallas']['m']), 0))); im = papel(im, t, 12.42, 12.9, (-160, 1500), p, 420); im = onda(im, *p, (t - 12.9) / .45, (255, 226, 90), 380, 24); im = rotulo(im, 'COMIDA A COCINA', 86, 180, (t - 12.95) / .22, (196, 74, 14, 255), BL)
+    if n == 's08': p = X(tuple(np.mean(np.float32(M.info('s08')['pantallas']['m']), 0))); im = papel(im, t, 12.42, 12.9, (600, 2100), p, 60); im = onda(im, *p, (t - 12.9) / .45, (255, 226, 90), 380, 24); im = rotulo(im, 'COMIDA A COCINA', 86, 180, (t - 12.95) / .22, (196, 74, 14, 255), BL)
     if n == 's09':
-        (qa, qb), (Xa, Xb) = q, X; p = Xb(tuple(np.mean(np.float32(M.info('s09')['pantallas']['m']), 0))); im = papel(im, t, 13.97, 14.17, (-120, 1200), p, 60); im = onda(im, *p, (t - 14.17) / .45, (110, 200, 255), 320, 22); im = pega(im, pildora('COMIDA A COCINA', 86, (196, 74, 14, 255), BL, 26, 38, 20), W / 2, 180, 1); im = rotulo(im, 'BEBIDA A LA BARRA', 80, 1660, (t - 14.2) / .22, (18, 92, 138, 255), BL)
+        (qa, qb), (Xa, Xb) = q, X; p = Xb(tuple(np.mean(np.float32(M.info('s09')['pantallas']['m']), 0))); im = papel(im, t, 13.97, 14.17, (560, 700), p, 30); im = onda(im, *p, (t - 14.17) / .45, (110, 200, 255), 320, 22); im = pega(im, pildora('COMIDA A COCINA', 86, (196, 74, 14, 255), BL, 26, 38, 20), W / 2, 180, 1); im = rotulo(im, 'BEBIDA A LA BARRA', 80, 1700, (t - 14.2) / .22, (18, 92, 138, 255), BL)
     if n == 's10':
         if t < 16.8: im = rotulo(im, '¿LA CLAVE DEL WIFI?', 84, 180, (v - .1) / .22, BL, NE)
         else: im = pega(im, P.clave(), W / 2, 268, .72 * bote((t - 16.85) / .28) * (1 + osc(t - 16.95, .05, 20, 6)))
@@ -152,12 +154,12 @@ def rotulos(im, n, v, q, X, t):
     if n == 's12': h = v * 9; im = pega(im, P.reloj(int(h * 2) % 288), W / 2, 230, .85 * bote(v / .22))
     if n == 's13':
         im = onda(im, W / 2, 700, v / .5, (255, 80, 200), 900, 40)
-        if t > 21.95: k = min(10, 1 + int((t - 21.95) / .062)); im = rotulo(im, f'{k} PREGUNTA{"S" if k > 1 else ""}', 128, 210, (t - 21.95) / .2, AM, NE, esc=1 + (osc(t - 22.55, .12, 22, 7) if k == 10 else 0))
+        if t > 21.95: k = min(10, 1 + int((t - 21.95) / .062)); im = rotulo(im, f'{k} PREGUNTA{"S" if k > 1 else ""}', 112, 210, (t - 21.95) / .2, AM, NE, esc=1 + (osc(t - 22.55, .12, 22, 7) if k == 10 else 0))
     if n in ('s14', 's15'):
         if n == 's14': m_, e_ = (0, 1 if t < 23.73 else 2) if t > 23.11 else (-1, 0); u = v / .22
         else: m_, e_ = (2, 1 if t < 25.2 else 3) if t > 24.3 else (-1, 0); u = 1
         x = 11 * math.sin(t * 70) * math.exp(-(t - 23.73) * 6) if e_ == 2 else 0; im = pega(im, P.pregunta(m_, e_), W / 2 + x, 318, .66 * bote(u) * (1 + (osc(t - 25.2, .07, 22, 6) if e_ == 3 else 0)))
-        if t > 26.05: im = rotulo(im, '¡Y EN 1930!', 92, 640, (t - 26.05) / .2, VE, BL, giro=.02, x=W / 2 + 235)
+        if t > 26.05: im = rotulo(im, '¡Y EN 1930!', 80, 640, (t - 26.05) / .2, VE, BL, giro=.02, x=W / 2 + 225)
     if n == 's16':
         s_ = bote((t - 26.75) / .26) if t < 27.9 else 1 - .18 * ease((t - 27.9) / .2); im = pega(im, P.tablero(), W / 2, 336, .66 * s_); F = [('Abuela', 10), ('Nico', 7), ('Vega', 6)]; sw = ease((t - 27.22) / .28)
         for i, (nm, pt) in enumerate(F): pos = [2 - 2 * sw, sw, 1 + sw][i]; y = 336 + (-86 + 118 * pos) * s_; x = W / 2 + (-46 * math.sin(math.pi * sw) if i == 0 else 0) * s_; im = pega(im, P.fila(int(round(pos)) + 1, nm, pt if i or sw > .02 else 5, i == 0 and sw > .5), x, y, .66 * s_ * (1.06 if i == 0 and 0 < sw < 1 else 1)) if i else im
@@ -170,21 +172,21 @@ def rotulos(im, n, v, q, X, t):
         if t > 34.3:
             fi = 35.42; hoy, man = '4827', '1936'; im = rotulo(im, 'CÓDIGO DE HOY' if t < 35.0 else 'MAÑANA, OTRO', 92, 470, (t - 34.3) / .2 if t < 35 else (t - 35.0) / .18, AM, NE)
             for i in range(4):
-                para = fi - .12 + .09 * i; gir = 34.95 < t < para; c = hoy[i] if t <= 34.95 else str((int(t * 34) + i * 3) % 10) if gir else man[i]; y = 730 + (18 * math.sin(t * 50 + i) if gir else 0); im = pega(im, P.cifra(c, (225, 38, 46) if t <= 34.95 else (34, 104, 232) if gir else (24, 150, 82)), W / 2 + 208 * (i - 1.5), y, .92 * bote((t - 34.36 - .05 * i) / .22) * (1 + (osc(t - para, .1, 22, 8) if t > para else 0)))
+                para = fi - .12 + .09 * i; gir = 34.95 < t < para; c = hoy[i] if t <= 34.95 else str((int(t * 34) + i * 3) % 10) if gir else man[i]; y = 730 + (18 * math.sin(t * 50 + i) if gir else 0); im = pega(im, P.cifra(c, (225, 38, 46) if t <= 34.95 else (34, 104, 232) if gir else (24, 150, 82)), W / 2 + 234 * (i - 1.5), y, .79 * bote((t - 34.36 - .05 * i) / .22) * (1 + (osc(t - para, .1, 22, 8) if t > para else 0)))
     if n == 's19':
         T, Z_ = 37.86, 38.27; s_ = bote((t - 36.02) / .3)
         if t < T: y = 330 - 520 * (1 - sale((t - 36.0) / .3)); im = pega(im, P.tique(), W / 2, y, .74, 1, .012 * math.sin(t * 5) + (.02 * math.sin(t * 60) if t > T - .18 else 0))
         else:
             for i in range(4):
-                u = ease((t - T) / (Z_ - T - .02)) if t < Z_ else 1; ox, oy = W / 2 + (-150 if i % 2 == 0 else 150), 230 + 190 * (i // 2); cx, cy = X(q['cab'][i]); fx, fy = min(W - 125, max(125, cx)), cy - 90 + (0, -34, 0, 118)[i]
-                if i == 3: fx, fy = min(W - 118, cx - 10), cy + 105
-                x, y = ox + (fx - ox) * u, oy + (fy - oy) * u - 150 * math.sin(math.pi * u); im = pega(im, P.trozo(i), x, y, (.98 - .16 * u) * (1 + (osc(t - Z_, .14, 24, 8) if t > Z_ else 0)), 1, (.3 * math.sin(i * 2 + u * 9)) * (1 - u) + (.0, -.03, .03, -.09)[i] * u)
+                u = ease((t - T) / (Z_ - T - .02)) if t < Z_ else 1; ox, oy = W / 2 + (-196 if i % 2 == 0 else 196), 225 + 215 * (i // 2); cx, cy = X(q['cab'][i]); fx, fy = min(W - 140, max(140, cx)), cy - 90 + (0, -34, 0, 118)[i]
+                if i == 3: fx, fy = min(W - 140, cx - 10), cy + 110
+                x, y = ox + (fx - ox) * u, oy + (fy - oy) * u - 150 * math.sin(math.pi * u); im = pega(im, P.trozo(i), x, y, (.9 - .26 * u) * (1 + (osc(t - Z_, .14, 24, 8) if t > Z_ else 0)), 1, (.3 * math.sin(i * 2 + u * 9)) * (1 - u) + (.0, -.03, .03, -.09)[i] * u)
     if n == 's20':
-        if t < 40.3: im = rotulo(im, 'Y AL CERRAR…', 92, 190, (v - .05) / .22, NE, BL)
+        if t < 40.3: im = rotulo(im, 'Y AL CERRAR…', 100, 190, (v - .05) / .22, BL, NE)
         elif t < 42.1: im = rotulo(im, 'FALTA 1 EURO', 124, 200, (t - 40.36) / .18, RO, BL, RG, esc=1 + osc(t - 40.4, .08, 26, 6))
         else: im = rotulo(im, 'CUADRA', 132, 200, (t - 42.1) / .18, VE, BL)
     if n == 's21':
-        if t < 43.62: im = rotulo(im, '¿TIENES UN BAR?', 110, 196, (v - .03) / .2, NE, BL)
+        if t < 43.62: im = rotulo(im, '¿TIENES UN BAR?', 100, 196, (v - .03) / .2, NE, BL)
         else: p = 1 + .035 * max(0, math.sin((t - 43.7) * 112 / 60 * math.tau)); im = rotulo(im, 'COMENTA', 100, 158, (t - 43.62) / .18, NE, BL); im = rotulo(im, '«MESA»', 200, 336, (t - 44.25) / .2, RO, BL, RG, -.02, esc=p)
         if v > 1.12: x, y = X(q['pto']); im = onda(im, x, y, (v - 1.12) / .45, (255, 226, 90), 420, 28)
     return im
@@ -199,7 +201,7 @@ def cuadro(t):
     elif n == 's08': im, v, q, X, I = t_cocina(t)
     elif n == 's09': im, v, q, X, I = partida(t)
     elif n == 's10': im, v, q, X = t_wifi(t)
-    elif n == 's03': im, v, q, X, I = base(n, t); im = warp(im, P.carta(t - 5.5) if v > .7 else np.full((60, 28, 3), .05, np.float32) + np.float32([.09, .05, .03]), [X(p) for p in q['pan']]) if q.get('pan') else im
+    elif n == 's03': im, v, q, X, I = base(n, t); im = warp(im, P.carta(t - 5.28) if v > .7 else np.full((60, 28, 3), .05, np.float32) + np.float32([.09, .05, .03]), [X(p) for p in q['pan']]) if q.get('pan') else im
     elif n == 's17': im, v, q, X, I = base(n, t, detras=lambda im, v, q, X: lluvia(im, t, 32.1, 33.3))
     elif n == 's20': k = 0 if v < .95 else 1 if t < 42.05 else 2; cu = int(1283 * min(1, v / .9)) if k == 0 else 1283 if k == 1 else 1284; im, v, q, X, I = base(n, t, medio=lambda im, v, q, X, I: warp(im, P.caja_(k, cu), [X(p) for p in I['pantallas']['m']]))
     else: im, v, q, X, I = base(n, t)

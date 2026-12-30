@@ -242,4 +242,8 @@ daño (como dar uvas a un perro), se aclara en el comentario fijado, que además
 - **«7 noches», parte 3** (hecho el 29 dic. 2026; `videos/7-noches-3.mp4`, 31 s): idea del usuario. Julián llora 1,4 s, ve que ha venido gente y la cámara recorre el bar con los 44 nombres.
   Luego se cumple lo que pidió cada uno (con su nombre encima), vuelve el del traje y una serpiente le roba la corbata. Cierra con COMENTA «YO» Y PIDE LO QUE QUIERAS.
   Detalle para comentar: la serpiente ladrona. Qué mirar: tiempo medio (la parte 2 hizo 10 s de 39) y cuánta gente pide cosas. Resultado: pendiente.
+- **«Si yo tuviera un bar…»** (hecho el 30 dic. 2026; `videos/si-yo-tuviera-un-bar.mp4`, 46,6 s): primer vídeo que explica cómo funciona el sistema, pedido por el usuario. Uno monta su bar en una maqueta con sus manos y cada función es un gag de 2-4 s:
+  carta, filtro de gluten, quitar ingredientes, cocina y barra por separado, wifi, llamar al camarero, trivial con ranking, código del día, dividir la cuenta y cierre de caja. El usuario pidió que se vieran el wifi y el trivial. Guion: `guion-si-yo-tuviera-un-bar.md`.
+  Detalle para comentar: la cebolla despedida, que reaparece llorando en la barra y al final. Cierra con «Comenta "mesa"»: hay que contestar a todos los que lo pongan.
+  Si funciona, el mismo formato vale para una función por vídeo (reseñas, informes, web…). Qué mirar: tiempo medio y cuántos bares comentan «mesa». Resultado: pendiente.
 - **Formato por probar (lo pide el usuario, 28 dic. 2026): hablarle a la persona que mira**, «imagina que tú…», «tú estás en…». El protagonista es quien ve el vídeo, con cámara en primera persona.

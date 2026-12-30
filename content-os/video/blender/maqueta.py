@@ -164,7 +164,7 @@ def flan():
 def cana(padre=None):
     P = vacio('cana', (0, 0, 0), padre); v = mat('vidrio', (.95, .98, 1), .03, trans=.9, coat=.8, var=0, ior=1.2); torno([(0, 0), (.036, 0), (.039, .006), (.05, .16), (.0475, .16), (.037, .014), (0, .014)], v, padre=P, seg=36, n='vaso'); L = torno([(0, .01), (.0375, .01), (.0462, .128), (0, .128)], mat('cerveza', (1, .46, .012), .08, coat=1, emi=1.0, var=.02), padre=P, seg=32, n='liq'); E = pon(fundir([esfera((0, 0, .142), (.047, .047, .017), 22)] + [esfera((math.cos(a) * .03, math.sin(a) * .03, .155), .0165, 10) for a in range(6)], .005, 3, 'espuma'), mat('espuma', (.98, .95, .88), .6, var=.01), P); return P, L, E
 def chupito():
-    P = vacio('chupito'); torno([(0, 0), (.03, 0), (.032, .012), (.042, .095), (.0395, .095), (.029, .018), (0, .018)], mat('vidrio', (.95, .98, 1), .03, trans=.9, coat=.8, var=0, ior=1.2), padre=P, seg=32, n='vaso'); L = torno([(0, .017), (.0292, .017), (.0385, .082), (0, .082)], mat('licor', (1, .3, .012), .05, coat=1, emi=.9, var=.02), padre=P, seg=28, n='liq'); return P, L
+    P = vacio('chupito'); torno([(0, 0), (.03, 0), (.032, .012), (.042, .095), (.0395, .095), (.029, .018), (0, .018)], mat('vidrio_ch', (.8, .9, 1), .08, trans=.25, coat=.9, emi=.1, var=0, ior=1.2), padre=P, seg=32, n='vaso'); L = torno([(0, .014), (.0335, .014), (.0418, .08), (0, .08)], mat('licor', (1, .3, .012), .05, coat=1, emi=.9, var=.02), padre=P, seg=28, n='liq'); return P, L
 
 # ---------------------------------------------------------------- la cebolla
 class Cebolla:
