@@ -1,0 +1,2 @@
+import cv2,numpy as np; T='/tmp/claude-0/s/395794575478/scratchpad/bar/tex/'
+a=cv2.imread(T+'foto_color.png').astype(np.float32)/255; g=a@np.array([.114,.587,.299]); g=np.clip((g-.03)*1.15,0,1); s=np.stack([g**1.25*.78,g**1.08*.9,g**.92],2); h,w=g.shape; y,x=np.mgrid[:h,:w]; v=1-.45*(((x/w-.5)**2+(y/h-.5)**2)*2); s=s*v[...,None]*.75+a*.25+np.random.default_rng(1).normal(0,.02,(h,w,1)); m=36; o=np.full((h,w,3),(.8,.9,.94),np.float32); o[m:-m,m:-m]=s[m:-m,m:-m]; cv2.imwrite(T+'foto.png',np.clip(o*255,0,255))
