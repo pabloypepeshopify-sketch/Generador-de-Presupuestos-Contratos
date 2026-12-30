@@ -247,3 +247,4 @@ daño (como dar uvas a un perro), se aclara en el comentario fijado, que además
   Detalle para comentar: la cebolla despedida, que reaparece llorando en la barra y al final. Cierra con «Comenta "mesa"»: hay que contestar a todos los que lo pongan.
   Si funciona, el mismo formato vale para una función por vídeo (reseñas, informes, web…). Qué mirar: tiempo medio y cuántos bares comentan «mesa». Resultado: pendiente.
 - **Formato por probar (lo pide el usuario, 28 dic. 2026): hablarle a la persona que mira**, «imagina que tú…», «tú estás en…». El protagonista es quien ve el vídeo, con cámara en primera persona.
+- **Nada atraviesa nada, tampoco en el último plano:** en «Si yo tuviera un bar…» el brazo cruzaba la pared de la maqueta en 7 cuadros y solo se vio al mirar la tira cuadro a cuadro. Se arregló lanzando la tarjeta por el aire (y queda mejor). Antes de montar: `tira.py` y `bocas.py` de todas las tomas.
