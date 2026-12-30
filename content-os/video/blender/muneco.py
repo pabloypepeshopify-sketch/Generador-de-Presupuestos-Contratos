@@ -250,7 +250,7 @@ class Muneco:
         s._boca(*boca); bpy.context.view_layer.update() if False else None
         M = Matrix.LocRotScale(c.location, c.rotation_euler, c.scale)
         for i, (x, m, tp, g) in enumerate(((1, ma, tipoa, gira), (-1, mb, tipob, girb))):
-            sh = M @ Vector((x * .188, 0, .42)); m = Vector(m) if m is not None else M @ Vector((x * .285, -.05, .02)); d = m - sh; l = min(d.length, .72); a = max(.255, l * .51); m = sh + d.normalized() * l
+            sh = M @ Vector((x * .188, 0, .42)); m = Vector(m) if m is not None else M @ Vector((x * .285, -.05, .02)); d = m - sh; l = min(d.length, getattr(s, 'largo', .72)); a = max(.255, l * .51); m = sh + d.normalized() * l
             h = math.sqrt(max(0, a * a - (l / 2) ** 2)); dn = d.normalized(); pr = Vector((x * .75, .35, -.6)); pr = (pr - dn * pr.dot(dn)).normalized(); el = sh + dn * l / 2 + pr * h
             bz = s.br[i].data.splines[0].bezier_points; fin = m
             for bp, p in zip(bz, (sh, el, fin)): bp.co = p

@@ -1,7 +1,7 @@
 """«7 noches para salvar este bar», parte 3: han venido 44. Tomas en Cycles por capas; la s03 (el bar lleno) se hace entera, con la cámara en movimiento.
   python noche3.py <toma> prueba t[,t…] | fijas | munecos | capas | entera"""
 import os, sys
-os.environ['HISTORIA'] = 'siete_noches3'; os.environ['CARPETA'] = os.environ.get('NOCHE3', '/tmp/claude-0/s/395794575478/scratchpad/noche3/')
+os.environ.setdefault('HISTORIA', 'siete_noches3'); os.environ.setdefault('CARPETA', os.environ.get('NOCHE3', '/tmp/claude-0/s/395794575478/scratchpad/noche3/'))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from noche2 import *; from uva12 import sudor; import gente3 as G3, comun as C
 ZM = .682; NG = (.03, .02, .015); CA = (.2, .09, .03); RU = (.6, .38, .13)

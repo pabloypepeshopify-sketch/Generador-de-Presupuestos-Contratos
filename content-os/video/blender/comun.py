@@ -6,7 +6,7 @@ from mathutils import Vector, Euler, Matrix
 bpy.ops.wm.read_factory_settings(use_empty=True)
 import muneco as MU, bar3d as B3
 from muneco import *; from bar3d import *
-S = os.environ['CARPETA']; T = S + 'tex/'; FPS_M = 12
+CAL = float(os.environ.get('CAL', 1)); S = os.environ['CARPETA']; T = S + 'tex/'; FPS_M = 12
 VOZ = json.load(open(os.path.join(os.path.dirname(__file__), f"../voces/{os.environ['HISTORIA']}.json")))
 w = wave.open(S + 'voz.wav'); _x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768; SR = w.getframerate()
 def env(t): i = int(t * SR); y = _x[max(0, i - 900):i + 900]; return float(np.sqrt((y ** 2).mean())) if len(y) else 0
@@ -64,20 +64,23 @@ def principal(TOMAS):
         for o in vis: o.visible_camera = not (o in A or o in N_)
         an(e.get('tm', tm)); oc = [(o, o.hide_render) for o in (A if e.get('andan') or e.get('sinhuella') else [o for P in e.get('sueltos', ()) for o in hijos(P) if not boq(o)])]   # los que andan llevan la sombra aparte (pos.json «pies»)
         for o, _ in oc: o.hide_render = True
-        c.samples = 6 if rapido else 12; c.max_bounces = 3; c.use_light_tree = False; sc.render.resolution_percentage = int(RES * (1.25 if e.get('nitido') else .7)); im.color_mode = 'RGBA' if e.get('hueco') else 'RGB'; sc.render.film_transparent = bool(e.get('hueco')); sc.render.filepath = d + 'lejos.png'; bpy.ops.render.render(write_still=True); q1 = time.time()
+        c.samples = 6 if rapido else int(12 * CAL); c.max_bounces = 3; c.use_light_tree = False; sc.render.resolution_percentage = int(RES * (1.25 if e.get('nitido') else .7)); im.color_mode = 'RGBA' if e.get('hueco') else 'RGB'; sc.render.film_transparent = bool(e.get('hueco')); BQ = lambda: [setattr(o, 'visible_camera', False) for o in bpy.data.objects if boq(o)]
+        for k, (de_, t_) in enumerate(e.get('fondos', [(0, e.get('tm', tm))])): an(t_); BQ(); sc.render.filepath = d + f"lejos{k or ''}.png"; bpy.ops.render.render(write_still=True)
+        q1 = time.time()
         if near:
             for o in vis: o.visible_camera = o in N_
-            an(e.get('tm', tm)); c.samples = 4 if rapido else 10; sc.render.resolution_percentage = RES; sc.render.film_transparent = True; im.color_mode = 'RGBA'; sc.render.filepath = d + 'cerca.png'; bpy.ops.render.render(write_still=True)
+            an(e.get('tm', tm)); BQ(); c.samples = 4 if rapido else int(10 * CAL); sc.render.resolution_percentage = RES; sc.render.film_transparent = True; im.color_mode = 'RGBA'; sc.render.filepath = d + 'cerca.png'; bpy.ops.render.render(write_still=True)
         for o, h_ in oc: o.hide_render = h_
         print(n, 'fijas', round(q1 - q0, 1), round(time.time() - q1, 1), flush=True)
     if modo == 'fijas': return
+    TAPA = set(e.get('tapa_obj', ()))
     for o in vis:
         o.visible_camera = o in A or o in N_; o.is_holdout = o in N_
-        if o.name.split('.')[0] in e.get('tapan', ()): o.visible_camera = o.is_holdout = True   # tapa a los muñecos pero se queda en el fondo
+        if o.name.split('.')[0] in e.get('tapan', ()) or (o in TAPA and o not in A): o.visible_camera = o.is_holdout = True   # tapa a los muñecos pero se queda en el fondo
         if o.name.startswith(('botella', 'etiqueta', 'tapon')): o.hide_render = True
     for m in bpy.data.materials: m.cycles.emission_sampling = 'NONE'
     TR = [int(x) for x in os.environ.get('TROZO', '0/1').split('/')]   # «k/n»: esta copia solo hace uno de cada n cuadros
-    c.samples = 2 if rapido else 4; c.use_adaptive_sampling = False; c.use_light_tree = False; c.max_bounces = 3; c.diffuse_bounces = c.glossy_bounces = c.transmission_bounces = 1; c.denoising_quality = 'FAST'
+    c.samples = 2 if rapido else int(4 * CAL); c.use_adaptive_sampling = False; c.use_light_tree = False; c.max_bounces = 3; c.diffuse_bounces = c.glossy_bounces = c.transmission_bounces = 1; c.denoising_quality = 'FAST'
     sc.render.resolution_percentage = RES; sc.render.film_transparent = True; im.color_mode = 'RGBA'; sc.render.use_border = sc.render.use_crop_to_border = True; nf = int(math.ceil((t1 - t0) * info['fps'] - 1e-6)); q1 = time.time(); ar = 0; w_, h_ = W * RES // 100, H * RES // 100
     for i in range(nf):
         t = t0 + (i + .5) / info['fps']; an(t); bpy.context.view_layer.update(); xs, ys = [], []
@@ -91,8 +94,11 @@ def principal(TOMAS):
         if 'cabeza' in e: q['cab'] = [px(m.cara.matrix_world @ Vector((0, 0, .34))) for m in e['cabeza']]
         if e.get('andan'): q['pies'] = [px((o.matrix_world.translation.x, o.matrix_world.translation.y, 0)) + [px((o.matrix_world.translation.x + .2, o.matrix_world.translation.y, 0))[0]] for o in [m.root for m in MUNS if any(z in A for z in m.todos())]]
         if 'sombras' in e: q['som'] = [px(p) + px((p[0] + r_, p[1], p[2]))[:1] + px((p[0], p[1] - r_, p[2]))[1:] + [alt] for p, r_, alt in e['sombras']()]   # sombra de lo que se desliza (la pinta el montaje)
+        if 'pan_an' in e: o, a, b, z = e['pan_an']; q['pan'] = [px(o.matrix_world @ Vector((x * a, y * b, z))) for x, y in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
         if 'punto' in e: q['pto'] = px(e['punto']())
         if 'puntos' in e: q['ptos'] = [px(p) for p in e['puntos']()]
         info['cuadros'].append(q)
+    if 'fondos' in e: info['fondos'] = [round(a, 3) for a, _ in e['fondos']]
+    if 'pantallas' in e: info['pantallas'] = {k: [px(o.matrix_world @ Vector((x * a, y * b, z))) for x, y in ((-1, 1), (1, 1), (1, -1), (-1, -1))] for k, (o, a, b, z) in e['pantallas'].items()}
     if 'pantalla' in e: M = e['pantalla'].matrix_world; info['pantalla'] = [px(M @ Vector((x * .069, y * .1462, .0082))) for x, y in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
     json.dump(info, open(d + 'pos.json', 'w')); print(n, 'muñecos', nf, 'cuadros', round(time.time() - q1, 1), 's', round(ar / max(1, nf), 2), 'Mpx de media', flush=True)
