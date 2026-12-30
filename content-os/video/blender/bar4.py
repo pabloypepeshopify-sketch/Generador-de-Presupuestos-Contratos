@@ -54,7 +54,7 @@ def s02(t0, t1):   # «pondría una de estas en cada mesa»: tac, tac, tac
     def an(t):
         v = t - t0; p = None; des = [V3((x + dx, y - .12, .68 + .285)) - off for (x, y), dx in zip(SI, (.02, 0, .02))]; ini = des[0] + V3((.7, .3, 1.3)); k = sum(v >= a for a in TA)
         cl = [(0, ini)]
-        for i, a in enumerate(TA): cl += [(a, des[i]), (a + .07, des[i])] + ([(a + .07 + (TA[i + 1] - a - .07) * .5, des[i].lerp(des[i + 1], .5) + V3((.25, .1, .6)))] if i < 2 else [(1.8, des[2] + V3((.9, .5, 1.1)))])
+        for i, a in enumerate(TA): cl += [(a, des[i]), (a + .07, des[i])] + ([(a + .07 + (TA[i + 1] - a - .07) * .5, des[i].lerp(des[i + 1], .5) + V3(((-.19, -.72, .5), (.25, .1, .6))[i]))] if i < 2 else [(1.8, des[2] + V3((.9, .5, 1.1)))])
         P_h = V3(K(v, *[(a, tuple(b)) for a, b in cl])); H_.va(P_h, (ROT[0] + .1 * math.sin(v * 6), ROT[1], ROT[2])); suelta = any(a <= v < a + .16 for a in TA) or v > TA[2]; H_.pon('suelta' if suelta else 'pinza')
         for i, c in enumerate(TJ):
             x, y = SI[i]; fin = V3((x + (.02, 0, .02)[i], y - .12, .68)); ap = -.2 if i == 0 else (TA[i - 1] + .07 + TA[i]) / 2 - .06; vis_([o for o in hijos(c) if o.type != 'EMPTY'], v >= ap); c.location = fin if v >= TA[i] else fin + (P_h - des[i]); c.rotation_euler = (0, 0, (.05, -.12, .1)[i] + (rebote(v, TA[i], .25, 30, 9) if v > TA[i] else 0))

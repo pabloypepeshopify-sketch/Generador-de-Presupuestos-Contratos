@@ -37,7 +37,10 @@ def base(n, t, medio=None, detras=None, z_extra=1, fuera=(0, 0)):
     if medio: im = medio(im, v, q, X, I)
     ff = q['f']
     while ff and not os.path.exists(M.CAP + n + '/' + ff): i_ = int(ff[1:4]) - 1; q = I['cuadros'][max(0, i_)]; ff = q['f'] if i_ >= 0 else None   # borrador: usa el último cuadro hecho
-    if ff: im = sobre(im, mover(M.muneco(n, ff), q['x'] * W, q['y'] * H, W / q['w'], z, dx, dy, 1))
+    if ff:
+        A = M.muneco(n, ff)
+        if n == 's16' and t < 27.24: A = A.copy(); A[:max(0, int((.1 - q['y']) * q['h']))] = 0   # el chupito aún no debe asomar por arriba
+        im = sobre(im, mover(A, q['x'] * W, q['y'] * H, W / q['w'], z, dx, dy, 1))
     return im, v, q, X, I
 def zoomblur(im, f, cx=W / 2, cy=H / 2):   # desenfoque de zoom para las transiciones
     if f < .004: return im
@@ -146,7 +149,7 @@ def rotulos(im, n, v, q, X, t):
     if n == 's09':
         (qa, qb), (Xa, Xb) = q, X; p = Xb(tuple(np.mean(np.float32(M.info('s09')['pantallas']['m']), 0))); im = papel(im, t, 13.97, 14.17, (560, 700), p, 30); im = onda(im, *p, (t - 14.17) / .45, (110, 200, 255), 320, 22); im = pega(im, pildora('COMIDA A COCINA', 86, (196, 74, 14, 255), BL, 26, 38, 20), W / 2, 180, 1); im = rotulo(im, 'BEBIDA A LA BARRA', 80, 1700, (t - 14.2) / .22, (18, 92, 138, 255), BL)
     if n == 's10':
-        if t < 16.8: im = rotulo(im, '¿LA CLAVE DEL WIFI?', 84, 180, (v - .1) / .22, BL, NE)
+        if t < 16.8: im = rotulo(im, '¿LA CLAVE', 88, 150, (v - .1) / .22, BL, NE, x=334); im = rotulo(im, 'DEL WIFI?', 88, 268, (v - .16) / .22, BL, NE, x=334)
         else: im = pega(im, P.clave(), W / 2, 268, .72 * bote((t - 16.85) / .28) * (1 + osc(t - 16.95, .05, 20, 6)))
     if n == 's11':
         a, b_, c = 17.95, 19.27, 19.5; s_ = bote((t - a) / .26) if t < c else 1 - ease((t - c) / .14); pul = t >= b_; y = 260; im = pega(im, P.boton(int(pul)), W / 2, y, .74 * s_ * (1 + .025 * math.sin(t * 11) * (not pul)) * (.95 if b_ <= t < b_ + .07 else 1)); im = onda(im, W / 2, y, (t - b_) / .45, (120, 255, 170), 560, 26)
