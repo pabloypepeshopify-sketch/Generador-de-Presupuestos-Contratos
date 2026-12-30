@@ -23,7 +23,16 @@ def mochila(m):
     for x in (1, -1):
         pts = [V3((x * .13, .2, .4)), V3((x * .135, .1, .505)), V3((x * .135, 0, .53))] + [m._st(x * k, z, .012) or V3((x * k, -.13, z)) for k, z in ((.13, .44), (.125, .34), (.135, .24))] + [V3((x * .215, -.02, .17)), V3((x * .19, .18, .14))]; L.append((pts, .022, [1] * len(pts)))
     tubos('tirantes', L, cu, m.cuerpo, 3); return G
-def mochilero(loc=(0, 0, 0), a=0, moch=True): m = crea('mochi', loc, a); m.som = sombrero(m); m.moch = mochila(m) if moch else None; return m
+def peina(m, *TR):
+    """Aplasta el pelo dentro del sombrero para que no atraviese ni la copa ni el ala. TR: posturas (sitio, giro) del sombrero que hay que respetar."""
+    from mathutils import Matrix, Euler; bpy.context.view_layer.update(); o = next(x for x in m.cara.children_recursive if x.name.startswith('mochi_mechones')); dg = bpy.context.evaluated_depsgraph_get(); ev = o.evaluated_get(dg)
+    me = bpy.data.meshes.new_from_object(ev, depsgraph=dg) if o.type == 'CURVE' else o.data; A = np.array(m.cara.matrix_world.inverted() @ o.matrix_world); P = np.array([v.co for v in me.vertices]) @ A[:3, :3].T + A[:3, 3]
+    for q, g in TR or (((0, .012, .178), (-.1, .07, 0)),):
+        M_ = np.array(Matrix.Translation(q) @ Euler(g).to_matrix().to_4x4()); Q = (P - M_[:3, 3]) @ M_[:3, :3]; z = Q[:, 2]; r = np.hypot(Q[:, 0], Q[:, 1]) + 1e-9; tope = np.interp(z, [-.06, -.035, .02, .15, .19, .215], [.6, .262, .262, .235, .215, .15])   # radio libre por dentro de la copa a cada altura
+        k = np.minimum(1, tope / r); Q[:, :2] *= k[:, None]; Q[:, 2] = np.minimum(z, .205); P = Q @ M_[:3, :3].T + M_[:3, 3]
+    I = np.linalg.inv(A); P = P @ I[:3, :3].T + I[:3, 3]; me.vertices.foreach_set('co', P.astype(np.float32).ravel()); me.update()
+    if o.type == 'CURVE': n = bpy.data.objects.new(o.name + '_m', me); bpy.context.scene.collection.objects.link(n); n.parent = o.parent; n.matrix_parent_inverse = o.matrix_parent_inverse.copy(); n.matrix_basis = o.matrix_basis.copy(); [n.data.materials.append(x) for x in o.data.materials if x and x.name not in n.data.materials]; bpy.data.objects.remove(o)
+def mochilero(loc=(0, 0, 0), a=0, moch=True, som=()): m = crea('mochi', loc, a); m.som = sombrero(m); som is None or (peina(m, *som), vis_([o for o in m.cara.children_recursive if 'ceja' in o.name and o.type != 'EMPTY'], False)); m.moch = mochila(m) if moch else None; return m
 def mofletes(m):
     """Carrillos que se hinchan: empuja la malla de la cabeza hacia fuera (y con ella bigote y barba). Devuelve la función k → 0…1."""
     P = np.array([v.co for v in m.head.data.vertices]); D = np.zeros_like(P)
@@ -77,10 +86,10 @@ def danes(f=(0, -.6, 1.3), esc=1.3, cal=False):
 #        quién, x, y, altura del salto, orden al subir
 SALTO = [('mochi', 0, -.95, .56, 5), ('yaya', .86, -.62, .46, 0), ('nina', -.8, -.72, .62, 1), ('padre', -1.12, .28, .4, 2), ('madre', .3, .42, .5, 3), ('g1', 1.2, .5, .42, 4), ('g3', -.42, .95, .34, 2), ('g4', .95, 1.35, .44, 1), ('g2', -1.5, 1.35, .4, 4)]
 ASI = .447   # altura del asiento
-def saltadores(moch=True):
+def saltadores(moch=True, som=()):
     L = []
     for k, (n, x, y, h, o) in enumerate(SALTO):
-        silla(x, y, 0); m = mochilero((x, y, 0)) if n == 'mochi' else crea(n, (x, y, 0))
+        silla(x, y, 0); m = mochilero((x, y, 0), som=som) if n == 'mochi' else crea(n, (x, y, 0))
         if n in ('yaya', 'nina', 'g4'): gorro(m, *SACA[k % 6], giro=(-1) ** k * .16)
         L.append(m)
     return L
@@ -96,7 +105,7 @@ def aire(m, k, u, t, h):
         m.za[i].location = (P_[2][0], P_[2][1] + .01, P_[2][2] - .075); m.za[i].rotation_euler = (.55 * fl, 0, 0)
 def pies_quietos(m): [setattr(z, 'rotation_euler', (0, 0, 0)) for z in m.za]
 def s01(t0, t1):   # el bar entero en el aire, a cámara lenta y girando alrededor
-    r = danes(); L = saltadores(); CO, cae = papelillos(80); cp = copa(); go = [pon(esfera((0, 0, 0), rr, 14), mat('cava', (.95, .68, .2), .12, coat=.8, emi=.25, var=0)) for rr in (.03, .022, .026, .016, .02, .013)]
+    r = danes(); L = saltadores(som=[((.03, 0, .238 + .06 * u), (-.24, .2 + .1 * u, 0)) for u in (0, .3, .6, .88)]); CO, cae = papelillos(80); cp = copa(); go = [pon(esfera((0, 0, 0), rr, 14), mat('cava', (.95, .68, .2), .12, coat=.8, emi=.25, var=0)) for rr in (.03, .022, .026, .016, .02, .013)]
     def an(t):
         v = t - t0; u = .22 * v + .1 * v * v; cae(u)
         for k, (m, (n, x, y, h, _)) in enumerate(zip(L, SALTO)): m.root.location = (x + .02 * math.sin(k), y - .3, ASI + h + .1 * u - .16 * u * u); m.root.rotation_euler = (0, (.1 if k == 0 else .07 * math.sin(k * 2.1)) * (1 + u), .16 * math.sin(k * 1.3)); aire(m, k, u, t, h)
@@ -123,7 +132,7 @@ def s02(t0, t1):   # «Dinamarca: se suben a una silla…»: pop, pop, pop… y 
                 m.pose(squash=sq, incl=(.1 * ag - .02, .2 * w_ * math.sin(caido * 13 + 1), 0), cab=(.0, -.12 * w_ * math.sin(caido * 13), mira), ceja=1.0, triste=.5, parp=.0 if caido < 0 else -.08, mirada=(mira * .3, -.1), boca=(.12, .055, -.3) if caido < 0 else (.55, .07, -.5), ma=(.3, -.14, .66) if v < a else (.5, -.1, .98 + .2 * w_ * q), mb=(-.3, -.14, .66) if v < a else (-.5, -.1, .98 - .2 * w_ * q), gira=(0, 0) if v < a else (-.5, 0), girb=(0, 0) if v < a else (-.5, 0))
     act = sum([m.todos() for m in L], []); return dict(r=r, act=act, an=an, nitido=1, sinhuella=1, tapa_obj=tapa(act), cabeza=L, sombras=sombra_de(L), cam=((.12, -5.0, 1.12), (0, -.3, 1.2), 34, (0, -.8, 1.2), 9))
 def s03(t0, t1):   # «¡y saltan!»: todos aterrizan de pie… y él atraviesa el suelo
-    r = danes(); L = saltadores(); TA = []; ma_ = madera('astilla', (.42, .2, .09), (.2, .085, .04), .5, 1); rg = random.Random(9)
+    r = danes(); L = saltadores(som=None); TA = []; ma_ = madera('astilla', (.42, .2, .09), (.2, .085, .04), .5, 1); rg = random.Random(9)
     for i in range(11): a = math.tau * i / 11 + .1; o = caja((0, 0, 0), (.13 + .05 * rg.random(), .34 + .14 * rg.random(), .035), ma_, .004, 'astilla'); TA.append((o, a, rg.uniform(.75, 1.15)))
     T1, T2 = .6, .76   # aterrizan todos / aterriza él (segundos desde el corte)
     def an(t):
@@ -168,7 +177,7 @@ def s05(t0, t1):   # «…para viajar todo el año»: la abuela tira y él ondea
     for i in (0, 100): C_.location = (0, 12.6 - V_ * i / fp, 0); C_.keyframe_insert('location', frame=i)
     for fc in (C_.animation_data.action.fcurves if hasattr(C_.animation_data.action, 'fcurves') else C_.animation_data.action.layers[0].strips[0].channelbags[0].fcurves):
         for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
-    Y_ = crea('yaya'); M0 = mochilero(); RO = maleta(*ROJA); Q = [('padre', 1.0, .5, 0), ('g2', 1.5, -.75, 1), ('g1', 1.35, 1.75, 2), ('nina', .75, -1.2, 3), ('g5', 2.1, .2, 4), ('madre', 1.9, 2.6, 5)]; P = [crea(n) for n, *_ in Q]; ML = [maleta(*MALAS[i % 7], n='mal%d' % i) for i in range(len(Q))]
+    Y_ = crea('yaya'); M0 = mochilero(som=None); RO = maleta(*ROJA); Q = [('padre', 1.0, .5, 0), ('g2', 1.5, -.75, 1), ('g1', 1.35, 1.75, 2), ('nina', .75, -1.2, 3), ('g5', 2.1, .2, 4), ('madre', 1.9, 2.6, 5)]; P = [crea(n) for n, *_ in Q]; ML = [maleta(*MALAS[i % 7], n='mal%d' % i) for i in range(len(Q))]
     for m in [Y_, M0] + P: m.root.parent = C_
     for o in [RO] + ML: o.parent = C_
     M0.largo = 1.0; B0 = Matrix(((0, 1, 0), (0, 0, -1), (-1, 0, 0)))   # cabeza por delante, cara hacia la cámara
@@ -400,14 +409,18 @@ def entera(n, modo):
     if modo == 'prueba':
         for x in sys.argv[3].split(','): pone(t0 + float(x)); sc.render.filepath = S + f'pr/{n}_{x}.jpg'; q0 = time.time(); bpy.ops.render.render(write_still=True); print(n, 'prueba', x, round(time.time() - q0, 1), flush=True)
         return
-    q0 = time.time()
+    q0 = time.time(); PA = os.environ.get('PARCHE')
     for i in range(N):
         t = t0 + (i + .5) / fps; mio = i % n_ == k_ and not os.path.exists(d + f'm{i:03d}.jpg')
-        if k_ and not mio: continue
+        if k_ and not mio and not PA: continue
         pone(t); q = dict(t=round(t, 4), f=f'm{i:03d}.jpg'); q['cab'] = [[p.x * W, (1 - p.y) * H] for p in (w2c(sc, cx, m.cara.matrix_world @ V3((0, 0, .33))) for m in e['cabeza'])]
         if 'puntos' in e: q['ptos'] = [[p.x * W, (1 - p.y) * H] for p in (w2c(sc, cx, V3(z)) for z in e['puntos']())]
         Q.append(q)
+        if PA:   # PARCHE=1: solo el recorte del sombrero, a un PNG aparte (lo pega apoyo/pega_parches.py)
+            if i % n_ != k_: continue
+            r_ = sc.render; b = C.recorte(e['cabeza'][0].som, lambda p: ((lambda z: (z.x * W, (1 - z.y) * H))(w2c(sc, cx, p))), W, H); w_, h_ = int(W * r_.resolution_percentage / 100), int(H * r_.resolution_percentage / 100); X = [int(b[0] * w_), int(b[1] * w_), int(b[2] * h_), int(b[3] * h_)]; r_.use_border = r_.use_crop_to_border = True
+            r_.border_min_x, r_.border_max_x, r_.border_min_y, r_.border_max_y = (X[0] + .01) / w_, (X[1] + .01) / w_, 1 - (X[3] - .01) / h_, 1 - (X[2] - .01) / h_; r_.filepath = d + f'p{i:03d}_{X[0]}_{X[2]}.png'; im.file_format = 'PNG'; bpy.ops.render.render(write_still=True); print(n, 'entera', i, X, round(time.time() - q0, 1), flush=True); continue
         if mio: sc.render.filepath = d + f'm{i:03d}.jpg'; bpy.ops.render.render(write_still=True); print(n, 'entera', i, round(time.time() - q0, 1), flush=True)
-    k_ == 0 and json.dump(dict(t0=t0, t1=t1, W=W, H=H, fps=fps, cuadros=Q), open(d + 'pos.json', 'w'))
+    k_ == 0 and not PA and json.dump(dict(t0=t0, t1=t1, W=W, H=H, fps=fps, cuadros=Q), open(d + 'pos.json', 'w'))
 TOMAS = dict(s01=(0, 2.05, s01), s02=(2.05, 3.88, s02), s03=(3.88, 5.1, s03), s04=(5.1, 6.76, s04), s05=(6.76, 8.62, s05), s06=(8.62, 10.25, s06), s07=(10.25, 12.42, s07), s08=(12.42, 14.62, s08), s09=(14.62, 15.47, s09), s10=(15.47, 16.2, s10), s11=(16.2, 17.13, s11), s12=(17.13, 18.03, s12), s13=(18.03, 19.8, s13), s14=(19.8, 20.92, s14), s15=(20.92, 21.2, s15))
 if __name__ == '__main__': entera(sys.argv[1], sys.argv[2]) if sys.argv[1] in ('s01', 's05') else principal(TOMAS)

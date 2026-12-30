@@ -46,6 +46,10 @@ def bandeja(torre=True):
         for i, (x, y, z) in enumerate(((-.09, .02, 0), (.08, -.03, 0), (0, .09, 0), (-.01, .0, .1), (.02, .02, .2), (-.01, .01, .3))): cs.append(taza(x, y, z + .008, P))
     return P, cs
 def andar(m, t, x, y, a=0, vel=10, **k): m.root.location = (x, y, .025 * abs(math.sin(t * vel))); m.root.rotation_euler = (0, .05 * math.sin(t * vel), a); d = dict(paso=t * vel, ma=(.27, -.12 + .12 * math.sin(t * vel), .5), mb=(-.27, -.12 - .12 * math.sin(t * vel), .5), parp=parpadeo(t, .1, fase=hash(m.n) % 3), boca=(.3, .075, .6)); d.update(k); m.pose(**d)
+def recorte(G, px, W, H, mg=16):
+    """Rectángulo (x0, x1, y0, y1 de 0 a 1, y hacia abajo) que ocupa en pantalla todo lo que cuelga de G."""
+    P = [px(o.matrix_world @ Vector(b)) for o in G.children_recursive if o.type in ('MESH', 'CURVE') for b in o.bound_box]; x, y = [p[0] for p in P], [p[1] for p in P]
+    return max(0, (min(x) - mg) / W), min(1, (max(x) + mg) / W), max(0, (min(y) - mg) / H), min(1, (max(y) + mg) / H)
 def principal(TOMAS):
     n, modo = sys.argv[1], sys.argv[2]
     t0, t1, f = TOMAS[n]; e = f(t0, t1); r = e['r']; sc = bpy.context.scene; pos, mira, focal, foco, fs = e['cam']; anc = e.get('ancho', 1); cx = camara(pos, mira, focal, foco, fs, (int(1242 * anc) // 2 * 2, 2208)); an = e['an']; boq = lambda o: o.name.startswith(('boca', 'labio')); act = [o for o in e['act'] if not boq(o)]; A = set(act); near = [o for o in r['near'] if not boq(o) and o not in A]; N_ = set(near)
@@ -94,6 +98,11 @@ def principal(TOMAS):
         x0, x1, y0, y1 = max(0, min(xs) - 26), min(W, max(xs) + 26), max(0, min(ys) - 26), min(H, max(ys) + 26); q = dict(t=round(t, 4), f=None)
         if x1 - x0 > 8 and y1 - y0 > 8:
             X0, X1, Y0, Y1 = int(x0 / W * w_), min(w_, int(x1 / W * w_) + 1), int((1 - y1 / H) * h_), min(h_, int((1 - y0 / H) * h_) + 1); r_ = sc.render; r_.border_min_x, r_.border_max_x, r_.border_min_y, r_.border_max_y = (X0 + .01) / w_, (X1 + .01) / w_, (Y0 + .01) / h_, (Y1 + .01) / h_
+            if os.environ.get('PARCHE'):   # solo el recorte del sombrero del primero de «cabeza», a un PNG aparte
+                if i % TR[1] != TR[0] or not DH[0] <= i < DH[1]: continue
+                b = recorte(e['cabeza'][0].som, px, W, H); X = [max(X0, int(b[0] * w_)), min(X1, int(b[1] * w_)), max(h_ - Y1, int(b[2] * h_)), min(h_ - Y0, int(b[3] * h_))]
+                if X[1] - X[0] < 8 or X[3] - X[2] < 8: continue
+                r_.border_min_x, r_.border_max_x, r_.border_min_y, r_.border_max_y = (X[0] + .01) / w_, (X[1] + .01) / w_, 1 - (X[3] - .01) / h_, 1 - (X[2] - .01) / h_; r_.filepath = d + f'p{i:03d}_{X[0]}_{X[2]}.png'; bpy.ops.render.render(write_still=True); continue
             r_.filepath = d + f'm{i:03d}.png'; i % TR[1] == TR[0] and DH[0] <= i < DH[1] and bpy.ops.render.render(write_still=True); q.update(f=f'm{i:03d}.png', x=X0 / w_, y=(h_ - Y1) / h_, w=w_, h=h_); ar += (X1 - X0) * (Y1 - Y0) / 1e6
         if 'cabeza' in e: q['cab'] = [px(m.cara.matrix_world @ Vector((0, 0, .34))) for m in e['cabeza']]
         if e.get('andan'): q['pies'] = [px((o.matrix_world.translation.x, o.matrix_world.translation.y, 0)) + [px((o.matrix_world.translation.x + .2, o.matrix_world.translation.y, 0))[0]] for o in [m.root for m in MUNS if any(z in A for z in m.todos())]]
@@ -105,4 +114,4 @@ def principal(TOMAS):
     if 'fondos' in e: info['fondos'] = [round(a, 3) for a, _ in e['fondos']]
     if 'pantallas' in e: info['pantallas'] = {k: [px(o.matrix_world @ Vector((x * a, y * b, z))) for x, y in ((-1, 1), (1, 1), (1, -1), (-1, -1))] for k, (o, a, b, z) in e['pantallas'].items()}
     if 'pantalla' in e: M = e['pantalla'].matrix_world; info['pantalla'] = [px(M @ Vector((x * .069, y * .1462, .0082))) for x, y in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
-    json.dump(info, open(d + 'pos.json', 'w')); print(n, 'muñecos', nf, 'cuadros', round(time.time() - q1, 1), 's', round(ar / max(1, nf), 2), 'Mpx de media', flush=True)
+    os.environ.get('PARCHE') or json.dump(info, open(d + 'pos.json', 'w')); print(n, 'muñecos', nf, 'cuadros', round(time.time() - q1, 1), 's', round(ar / max(1, nf), 2), 'Mpx de media', flush=True)
