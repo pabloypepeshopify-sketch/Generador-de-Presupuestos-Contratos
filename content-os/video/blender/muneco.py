@@ -95,6 +95,11 @@ def tubos(n, lineas, m, padre=None, res=3):
     o = nuevo(n, c); c.materials.append(m); o.parent = padre; return o
 
 PIELES = {'clara': (.80, .47, .33), 'media': (.66, .35, .22), 'oscura': (.27, .125, .07), 'vieja': (.76, .43, .31)}
+_VIEJAS = []
+def jubila(o):   # quita una boca de la escena, pero no libera su memoria todavía: si se libera ya, Cycles puede tomar la boca nueva por la anterior
+    for c in list(o.users_collection): c.objects.unlink(o)
+    o.parent = None; _VIEJAS.append((o, o.data))
+    while len(_VIEJAS) > 900: x, d = _VIEJAS.pop(0); bpy.data.objects.remove(x); (bpy.data.curves if isinstance(d, bpy.types.Curve) else bpy.data.meshes).remove(d)
 class Muneco:
     def __init__(s, n, tono='clara', viejo=0, pelo='corto', cpelo=(.05, .03, .02), ropa=(.1, .3, .6), punto=False, camisa=None, pantalon=(.05, .06, .1), barriga=0, bigote=None, barba=None, gafas=None,
                  delantal=None, iris=(.12, .06, .03), esc=1, nariz=1, cejas=None, gorro=None, labios=(.55, .16, .13), pend=None, zapato=(.03, .02, .02), cej=1.0):
@@ -269,7 +274,7 @@ class Muneco:
         s._boca2(ab, an, so)
         for o in s.boca: o.visible_camera = s.head.visible_camera   # la boca se rehace en cada pose
     def _boca2(s, ab, an, so):
-        for o in s.boca: d = o.data; bpy.data.objects.remove(o); (bpy.data.curves if isinstance(d, bpy.types.Curve) else bpy.data.meshes).remove(d)
+        for o in s.boca: jubila(o)
         s.boca = []; z0 = s.zb; F = s.cara; n = 11
         arr = [(an * math.sin(-math.pi / 2 + math.pi * i / (n - 1))) for i in range(n)]; curv = lambda x: so * .42 * (x * x) / max(an, .02) * 1.0
         if ab < .06: s.boca.append(tubos('labio', [([s.supo(x, z0 + curv(x), .002) for x in arr], .0085, [.45] + [1] * (n - 2) + [.45])], s.ml, F)); return

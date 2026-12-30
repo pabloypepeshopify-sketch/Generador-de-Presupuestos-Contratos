@@ -1,7 +1,7 @@
 """Piezas de «Si yo tuviera un bar»: la maqueta sobre la mesa de trabajo, las manos gigantes, la comida y la cebolla."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from noche3 import *; import comun as C
+from noche3 import *; import comun as C, muneco
 from noche3 import P_
 V3 = Vector
 GENTE.update(
@@ -182,7 +182,7 @@ class Cebolla:
     def pose(s, mira=(0, 0), parp=0, triste=0, ceja=0, boca=(.6, .07, 1), ma=(.2, -.08, .1), mb=(-.2, -.08, .1), llora=0, t=0):
         for (x, q, b, l), c in zip(s.oj, s.ce): d = V3((mira[0], -1, mira[1])).normalized(); q.location = d * .041; q.rotation_euler = d.to_track_quat('-Y', 'Z').to_euler(); b.location = d * .05 + V3((.011, 0, .013)); l.rotation_euler = (-.55 + 1.5 * parp, x * triste * .35, 0); c.location = (x * .056, -.183 + .012 * ceja, .24 + .016 * ceja); c.rotation_euler = (0, x * .5 * triste, 0)
         for i, (x, m) in enumerate(((1, ma), (-1, mb))): a = V3((x * .148, -.03, .125)); m = V3(m); el = a.lerp(m, .5) + V3((x * .035, .01, -.03)); [setattr(p, 'co', k) for p, k in zip(s.br[i].data.splines[0].bezier_points, (a, el, m))]; s.ma[i].location = m
-        for o in s.boca: d = o.data; bpy.data.objects.remove(o); (bpy.data.curves if isinstance(d, bpy.types.Curve) else bpy.data.meshes).remove(d)
+        for o in s.boca: muneco.jubila(o)
         ab, an, so = boca; s.boca = []; z0 = .088; X = [an * math.sin(-math.pi / 2 + math.pi * i / 10) for i in range(11)]; cu = lambda x: so * .4 * x * x / max(an, .02); up = [(x, z0 + cu(x) + .02 * ab * math.sqrt(max(0, 1 - (x / an) ** 2))) for x in X]; lo = [(x, z0 + cu(x) - .055 * ab * math.sqrt(max(0, 1 - (x / an) ** 2))) for x in X]
         if ab > .08:
             vs = [tuple(s.sup(x1 + (x2 - x1) * u, z1 + (z2 - z1) * u, .003)) for u in (0, .25, .5, .75, 1) for (x1, z1), (x2, z2) in zip(up, lo)]; me = bpy.data.meshes.new('b'); me.from_pydata(vs, [], [(j * 11 + i, j * 11 + i + 1, (j + 1) * 11 + i + 1, (j + 1) * 11 + i) for j in range(4) for i in range(10)]); s.boca.append(pon(nuevo('boca_c', me), mat('boca_ci', (.1, .005, .03), .5, var=0), s.root)); L = [s.sup(x, z, .004) for x, z in up] + [s.sup(x, z, .004) for x, z in reversed(lo[1:-1])]; L.append(L[0]); s.boca.append(tubos('labio_c', [(L, .005, [1] * len(L))], mat('labio_c', (.2, .01, .1), .4), s.root))

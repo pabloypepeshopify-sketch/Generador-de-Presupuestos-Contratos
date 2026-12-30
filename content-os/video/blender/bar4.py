@@ -1,6 +1,6 @@
 """«Si yo tuviera un bar…»: el que se imagina su bar lo monta en una maqueta, con sus manos gigantes. Tomas en Cycles por capas.
   python bar4.py <toma> prueba t[,t…] | fijas | capas | viaje"""
-import os, sys
+import os, sys, muneco
 os.environ['HISTORIA'] = 'si_yo_tuviera_un_bar'; os.environ['CARPETA'] = os.environ.get('BAR4', '/tmp/claude-0/s/395794575478/scratchpad/bar4/')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from maqueta import *; import comun as C; C.FPS_M = 15
@@ -12,7 +12,7 @@ class ClonV(Clon):   # copia que además repite la boca (que se rehace en cada f
         super().__init__(m, *k); s.m = m; mal = [(o, c) for o, c in s.par if o in m.boca]; s.par = [q for q in s.par if q not in mal]; s.objs = [c for o, c in s.par if c.type != 'EMPTY']; s.mp = {o: c for o, c in s.par}; s.bo = []; [bpy.data.objects.remove(c) for _, c in mal]
     def sigue(s):
         super().sigue()
-        for o in s.bo: d = o.data; bpy.data.objects.remove(o); (bpy.data.curves if isinstance(d, bpy.types.Curve) else bpy.data.meshes).remove(d)
+        for o in s.bo: muneco.jubila(o)
         s.bo = []
         for o in s.m.boca: c = o.copy(); c.data = o.data.copy(); c.name = 'boca_clon'; bpy.context.collection.objects.link(c); c.parent = s.mp[o.parent]; s.bo.append(c)
 def manco(m, i): vis_([m.br[i], m.pun[i]] + [o for o in m.manos[i].values()], False)   # esconde un brazo (lo pone la manaza)
