@@ -101,7 +101,7 @@ RES = ('Brasil', 'Italia', 'Uruguay', 'España')
 @lru_cache(20)
 def pregunta(marc, est):
     """est: 0 sin contestar, 1 elegida, 2 mal, 3 bien."""
-    l = L(980, 420); l.caja(0, 0, 980, 420, (28, 16, 62), 40, AMA, 8); l.txt(490, 82, '¿QUIÉN GANÓ EL PRIMER MUNDIAL?', 52, BLA, 'Black', 'mm')
+    l = L(980, 420); l.caja(0, 0, 980, 420, (28, 16, 62), 40, AMA, 8); l.txt(490, 82, '¿QUIÉN GANÓ EL PRIMER MUNDIAL?', 48, BLA, 'Black', 'mm')
     for i, t in enumerate(RES):
         x, y = 30 + 470 * (i % 2), 146 + 130 * (i // 2); c = (62, 44, 128); f = BLA
         if i == marc: c, f = {0: (c, f), 1: (AMA, NEG), 2: (ROJ, BLA), 3: (VER, BLA)}[est]
@@ -112,7 +112,7 @@ def pregunta(marc, est):
 def fila(p, n, pt, g):
     l = L(900, 104); c = AMA if g else (62, 44, 128); f = NEG if g else BLA; l.caja(0, 0, 900, 104, c, 28, BLA if g else (120, 98, 214), 5 if g else 3); l.circ(60, 52, 36, NEG if g else BLA); l.txt(60, 53, str(p), 46, AMA if g else NEG, 'Black', 'mm'); l.txt(122, 53, n, 54, f, 'Black'); l.txt(866, 53, f'{pt}/10', 50, f, 'Black', 'rm'); return l.np()
 @lru_cache(4)
-def tablero(): l = L(980, 500); l.caja(0, 0, 980, 500, (28, 16, 62), 40, AMA, 8); l.txt(490, 76, 'RANKING DEL DÍA', 74, AMA, 'Black', 'mm'); return sombra(l)
+def tablero(): l = L(980, 500); l.caja(0, 0, 980, 500, (28, 16, 62), 40, AMA, 8); l.txt(490, 70, 'RANKING DEL DÍA', 68, AMA, 'Black', 'mm'); return sombra(l)
 @lru_cache(8)
 def clave():   # la clave del wifi, en grande
     l = L(900, 330); l.caja(0, 0, 900, 330, BLA, 44); l.caja(0, 0, 250, 330, (12, 110, 74), 44); l.caja(180, 0, 70, 330, (12, 110, 74)); wifi(l, 125, 160, 78, BLA, 19); l.txt(286, 82, 'Clave del WiFi', 50, TIN2); l.txt(286, 180, 'tortilla24', 104, NEG, 'Black'); l.caja(286, 252, 200, 54, (12, 110, 74), 27); l.txt(386, 279, 'Copiar', 32, BLA, 'Black', 'mm'); return sombra(l)

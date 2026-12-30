@@ -162,8 +162,8 @@ def rotulos(im, n, v, q, X, t):
         if t > 26.05: im = rotulo(im, '¡Y EN 1930!', 80, 640, (t - 26.05) / .2, VE, BL, giro=.02, x=W / 2 + 225)
     if n == 's16':
         s_ = bote((t - 26.75) / .26) if t < 27.9 else 1 - .18 * ease((t - 27.9) / .2); im = pega(im, P.tablero(), W / 2, 336, .66 * s_); F = [('Abuela', 10), ('Nico', 7), ('Vega', 6)]; sw = ease((t - 27.22) / .28)
-        for i, (nm, pt) in enumerate(F): pos = [2 - 2 * sw, sw, 1 + sw][i]; y = 336 + (-86 + 118 * pos) * s_; x = W / 2 + (-46 * math.sin(math.pi * sw) if i == 0 else 0) * s_; im = pega(im, P.fila(int(round(pos)) + 1, nm, pt if i or sw > .02 else 5, i == 0 and sw > .5), x, y, .66 * s_ * (1.06 if i == 0 and 0 < sw < 1 else 1)) if i else im
-        pos = 2 - 2 * sw; im = pega(im, P.fila(int(round(pos)) + 1, 'Abuela', int(5 + 5 * sw), sw > .5), W / 2 - 40 * math.sin(math.pi * sw), 336 + (-86 + 118 * pos) * s_, .66 * s_ * (1 + .07 * math.sin(math.pi * sw)))
+        for i, (nm, pt) in enumerate(F): pos = [2 - 2 * sw, sw, 1 + sw][i]; y = 336 + (-74 + 116 * pos) * s_; x = W / 2 + (-46 * math.sin(math.pi * sw) if i == 0 else 0) * s_; im = pega(im, P.fila(int(round(pos)) + 1, nm, pt if i or sw > .02 else 5, i == 0 and sw > .5), x, y, .66 * s_ * (1.06 if i == 0 and 0 < sw < 1 else 1)) if i else im
+        pos = 2 - 2 * sw; im = pega(im, P.fila(int(round(pos)) + 1, 'Abuela', int(5 + 5 * sw), sw > .5), W / 2 - 40 * math.sin(math.pi * sw), 336 + (-74 + 116 * pos) * s_, .66 * s_ * (1 + .07 * math.sin(math.pi * sw)))
     if n == 's17':
         if t < 31.2: im = rotulo(im, 'EL QUE PIDE DESDE CASA', 70, 170, (v - .15) / .22, NE, BL)
         if t > 31.95: k = min(80, int(80 * ease((t - 31.95) / .62)) + 1); im = rotulo(im, f'{k} CHUPITO{"S" if k > 1 else ""}', 128, 1440, (t - 31.95) / .18, RO, BL, RG, -.02, esc=1 + (osc(t - 32.6, .1, 22, 6)))
@@ -208,7 +208,7 @@ def cuadro(t):
     if n in ('s04', 's05'): im = vuela(im, t, True)
     im = M.color(M.polvo(im, t, n), n, t)
     if n == 's15' and t > 25.2: im = confeti(im, t, 25.2, 70)
-    if n == 's16': im = confeti(im, t, 28.8, 150); (t > 27.5) and (im := corona(im, *(lambda p: (p[0], p[1] - 96))(X(q['cab'][1])), .62 * bote((t - 27.5) / .25)))
+    if n == 's16': im = confeti(im, t, 28.8, 150); (t > 28.14) and (im := corona(im, *(lambda p: (p[0], p[1] - 96))(X(q['cab'][1])), .62 * bote((t - 28.14) / .25)))
     # transiciones: entra desde un zoom o un barrido, sale hacia el siguiente plano
     w = b - t
     if n == 's03' and w < .16: im = zoomblur(im, .5 * (1 - w / .16), *X(q['pto']))
