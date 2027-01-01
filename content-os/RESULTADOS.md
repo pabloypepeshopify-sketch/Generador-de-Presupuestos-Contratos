@@ -1,6 +1,6 @@
 # Resultados de los vídeos (leer antes de cada idea)
 
-Todo son datos que dio el usuario o capturas suyas. «—» quiere decir que no lo sabemos. Actualizado el 30 de diciembre de 2026.
+Todo son datos que dio el usuario o capturas suyas. «—» quiere decir que no lo sabemos. Actualizado el 1 de enero de 2027.
 
 Normal en la cuenta (nov.-dic. 2026): Instagram 2.000-2.200 visitas, TikTok unas 700.
 
@@ -37,6 +37,7 @@ Normal en la cuenta (nov.-dic. 2026): Instagram 2.000-2.200 visitas, TikTok unas
 | 7 noches, parte 1 (`salva1_100sillas`) | 53 s | 661 visitas en YouTube a las 6 h; deslizan al empezar: señor quieto y triste |
 | 7 noches, parte 2 (`7-noches-2`) | 39 s | Instagram: 1.649 visitas, 10 s de media (26 %) y salta el 48,1 %. A cambio, 95 comentarios y **18 seguidores** |
 | 7 noches, parte 3 (`7-noches-3`) | 31 s | Provisional, a las pocas horas: salta el 31,7 %, pero al segundo 8 queda el 28 %. Media de unos 8 s según la curva. Lo comparten mucho (2,9 %). Faltan las visitas |
+| Fin de año en cada país (`fin-de-ano-paises`) | 21 s | «No muy bien, solo en Instagram un poquillo» (dato del usuario, 1 ene. 2027, sin cifras). Hipótesis, sin comprobar: no va de algo que pase en el bar cualquier día, la pregunta no promete nada que quieras saber, y caducaba en un día |
 
 ## Sin resultado todavía: pedírselo al usuario
 
@@ -64,7 +65,7 @@ Instagram ordena lo que más pesa en el alcance, según su propia pantalla: que 
 
 ## Lo que se repite
 
-1. **Países + costumbre real + gag visual es el mejor formato: 6 de 8 bien.** Los dos que fallaron no enseñaban una costumbre clara (uno, precios; otro, los cinco países a la vez).
+1. **Países + costumbre real + gag visual es el mejor formato, pero no es seguro: 6 de 9 bien.** Los seis que funcionaron van de algo cotidiano del bar (llamar, pagar, entrar, salir, el café). Fallaron los precios, los cinco países a la vez y las tradiciones de fin de año.
 2. **Lo que funciona casi siempre dura 15-20 s** y se ve más de una vez (105-118 %). La excepción es la uva, de 78 s.
 3. **La primera imagen lleva una pregunta o un problema que cualquiera entiende.** Nada de gente quieta.
 4. **Pedir algo hablado corta la retención** en los vídeos sueltos. En la serie de Julián sí genera comentarios, pero la gente no se queda.
@@ -73,7 +74,7 @@ Instagram ordena lo que más pesa en el alcance, según su propia pantalla: que 
 7. **Pedir «comenta yo» en los primeros segundos echa a la gente** (dos de dos: `7-noches-2` y `7-noches-3`). Da comentarios y seguidores, no alcance. Mejor primero la historia, y pedirlo cuando ya están dentro.
 8. **Una historia que empieza a gritos con un problema aguanta incluso 40-70 s** (`abuelo`, `uva`). Los nombres de desconocidos, no.
 9. **Ni dos segundos sin voz en la primera mitad**, y nada de chiste después de una despedida.
-10. **Más acabado no salva una idea floja.** La parte 1 de 7 noches llevó 4 horas más de imagen y fue mal.
+10. **Más acabado no salva una idea floja.** La parte 1 de 7 noches llevó 4 horas más de imagen y fue mal. `fin-de-ano-paises`, con cámara viva y 15 tomas, tampoco despegó.
 
 Cuidado: son pocos vídeos, y las causas son hipótesis salvo donde hay número de retención.
 
@@ -82,4 +83,4 @@ Cuidado: son pocos vídeos, y las causas son hipótesis salvo donde hay número 
 | Fecha | Vídeo | Qué espero | Qué pasó |
 |---|---|---|---|
 | 30 dic. 2026 | `si-yo-tuviera-un-bar` | Menos visitas que los de países: 47 s y pide comentar hablado. Lo que tiene que dar son dueños de bar que comenten «mesa». Bien si lo hacen 3 o más | — |
-| 31 dic. 2026 | `fin-de-ano-paises` | Mismo molde que `entrar` y `llamar`: por encima de la media en Instagram (2.200) y lo más visto de la semana en YouTube. Que se vea más de una vez (más del 100 %) por el bucle, y comentarios de «la maleta» o de la abuela sin pedirlos. Riesgo: caduca el 1 de enero | — |
+| 31 dic. 2026 | `fin-de-ano-paises` | Mismo molde que `entrar` y `llamar`: por encima de la media en Instagram (2.200) y lo más visto de la semana en YouTube. Que se vea más de una vez (más del 100 %) por el bucle, y comentarios de «la maleta» o de la abuela sin pedirlos. Riesgo: caduca el 1 de enero | **Apuesta fallada.** No fue muy bien; solo un poco en Instagram. Faltan cifras, hora de publicación y curva |
