@@ -57,7 +57,7 @@ def principal(TOMAS):
     W, H = sc.render.resolution_x, sc.render.resolution_y; px = lambda p: (lambda q: [q.x * W, (1 - q.y) * H])(w2c(sc, cx, Vector(p)))
     if modo == 'prueba':
         sc.render.film_transparent = bool(e.get('hueco'))
-        sc.render.resolution_percentage = 26; sc.cycles.samples = 12; sc.render.image_settings.file_format = 'JPEG'
+        sc.render.resolution_percentage = int(os.environ.get('RP', 26)); sc.cycles.samples = 12; sc.render.image_settings.file_format = 'JPEG'
         for t in sys.argv[3].split(','): an(t0 + float(t)); sc.render.filepath = S + f'pr/{n}_{t}.jpg'; bpy.ops.render.render(write_still=True)
         return
     RES = int(os.environ.get('RES', 80)); d = S + os.environ.get('CAP', 'cap') + f'/{n}/'; os.makedirs(d, exist_ok=True); im = sc.render.image_settings; im.file_format = 'PNG'; im.compression = 15; c = sc.cycles; vis = [o for o in bpy.data.objects if o.type in ('MESH', 'CURVE') and not boq(o)]; tm = (t0 + t1) / 2; rapido = RES < 50
@@ -67,15 +67,15 @@ def principal(TOMAS):
     if modo in ('capas', 'fijas'):  # fondo desenfocado a menos resolución (no se nota); los planos con fondo nítido, enteros
         for o in vis: o.visible_camera = not (o in A or o in N_)
         an(e.get('tm', tm)); oc = [(o, o.hide_render) for o in (A if e.get('andan') or e.get('sinhuella') else [o for P in e.get('sueltos', ()) for o in hijos(P) if not boq(o)])]   # los que andan llevan la sombra aparte (pos.json «pies»)
-        for o, _ in oc: o.hide_render = True
+        OC = lambda: [setattr(o, 'hide_render', True) for o, _ in oc]; OC()   # también después de cada «an», que puede volver a enseñar cosas
         c.samples = 6 if rapido else int(12 * CAL); c.max_bounces = 3; c.use_light_tree = False; sc.render.resolution_percentage = int(RES * (1.25 if e.get('nitido') else .7)); im.color_mode = 'RGBA' if e.get('hueco') else 'RGB'; sc.render.film_transparent = bool(e.get('hueco')); BQ = lambda: [setattr(o, 'visible_camera', False) for o in bpy.data.objects if boq(o)]
         for k, (de_, t_) in enumerate(e.get('fondos', [(0, e.get('tm', tm))])):
             if os.environ.get('SOLO', str(k)) != str(k): continue   # SOLO=k: rehacer solo ese fondo
-            an(t_); BQ(); sc.render.filepath = d + f"lejos{k or ''}.png"; bpy.ops.render.render(write_still=True)
+            an(t_); BQ(); OC(); sc.render.filepath = d + f"lejos{k or ''}.png"; bpy.ops.render.render(write_still=True)
         q1 = time.time()
         if near:
             for o in vis: o.visible_camera = o in N_
-            an(e.get('tm', tm)); BQ(); c.samples = 4 if rapido else int(10 * CAL); sc.render.resolution_percentage = RES; sc.render.film_transparent = True; im.color_mode = 'RGBA'; sc.render.filepath = d + 'cerca.png'; bpy.ops.render.render(write_still=True)
+            an(e.get('tm', tm)); BQ(); OC(); c.samples = 4 if rapido else int(10 * CAL); sc.render.resolution_percentage = RES; sc.render.film_transparent = True; im.color_mode = 'RGBA'; sc.render.filepath = d + 'cerca.png'; bpy.ops.render.render(write_still=True)
         for o, h_ in oc: o.hide_render = h_
         print(n, 'fijas', round(q1 - q0, 1), round(time.time() - q1, 1), flush=True)
     if modo == 'fijas': return

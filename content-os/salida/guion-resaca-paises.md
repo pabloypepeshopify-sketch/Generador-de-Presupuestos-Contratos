@@ -1,4 +1,4 @@
-# «Resaca en 5 países» (`resaca-paises`) · borrador, pendiente del visto bueno
+# «Resaca en 5 países» (`resaca-paises`) · aprobado el 1 de enero de 2027 («Dale caña, hazlo así con buena calidad»)
 
 Pedido el 1 de enero de 2027. Para publicar el 2 de enero. Unos 20 s. Comida de resaca real en cada país; los tiempos en revivir son broma (rótulo «*en clave de humor»).
 
