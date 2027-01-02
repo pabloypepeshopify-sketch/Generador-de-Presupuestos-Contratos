@@ -1,6 +1,7 @@
 """Comida de resaca en 3D: chilaquiles, miso con almejas, caldo de costilla, desayuno inglés y churros con chocolate (y una corona de papel)."""
 import bpy, math, random, numpy as np
 from mathutils import Vector as V3, Euler, Matrix
+from mathutils.bvhtree import BVHTree
 from muneco import mat, tela, pon, nuevo, vacio, esfera, tubos, fundir, capsula
 from bar3d import caja, torno, plano, madera
 _U = {}
@@ -114,10 +115,19 @@ def churros(esc=1.25):
         a, q = rg.uniform(0, 6.28), .17 * math.sqrt(rg.random()); p = V3((q * math.cos(a), q * math.sin(a), 1)); h = max([(lambda M, r_: (M @ r_[1]).z if r_[0] else -1)(o.matrix_local, o.ray_cast(o.matrix_local.inverted() @ p, (o.matrix_local.inverted().to_3x3() @ V3((0, 0, -1))))) for o in cs])
         if h > 0: Z.append(((p.x, p.y, h + .0015), (.0018,) * 3, (a, q * 20, a)))
     puntos('azucar', Z, mat('azucar', (.95, .95, .95), .2, coat=.6, var=0), P, 'caja'); return P
+def choco_t():   # el de la taza: casi sin brillo, para que de lado no parezca café con leche
+    m = mat('choco_t', (.022, .008, .0035), .6, var=.15); m.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = .12; return m
 def chocolate(esc=1.35):
-    P = vacio('chocolate'); P.scale = (esc,) * 3; lo = mat('loza', (.9, .87, .82), .12, coat=.8, var=.02); torno([(0, .006), (.06, .006), (.115, .02), (.12, .025), (.114, .026), (.06, .013), (0, .013)], lo, padre=P, seg=56, n='platillo'); torno([(0, .014), (.045, .014), (.056, .024), (.068, .07), (.073, .125), (.0685, .126), (.062, .07), (.05, .034), (0, .03)], lo, padre=P, seg=56, n='taza_c'); tubos('asa_ch', [([(.066, 0, .108), (.108, 0, .104), (.108, 0, .058), (.06, 0, .05)], .0085, [1] * 4)], lo, P); torno([(0, .112), (.04, .1125), (.0675, .111)], mat('choco_l', (.03, .01, .004), .5, coat=0, var=.15), padre=P, seg=44, n='choco_l'); return vapor_sitio(P, .2)
-def corona(m, col=(.42, .05, .5), giro=.16):   # corona de papel
-    N = 72; vs, fs = [], []; z1 = lambda a: .085 + .055 * abs(((a / math.tau * 9) % 1) * 2 - 1)
-    for i in range(N): a = i * math.tau / N; r = .29; vs += [(r * math.cos(a), r * .965 * math.sin(a), 0), (r * 1.06 * math.cos(a), r * 1.02 * math.sin(a), z1(a))]
+    P = vacio('chocolate'); P.scale = (esc,) * 3; lo = mat('loza', (.9, .87, .82), .12, coat=.8, var=.02); torno([(0, .006), (.06, .006), (.115, .02), (.12, .025), (.114, .026), (.06, .013), (0, .013)], lo, padre=P, seg=56, n='platillo'); torno([(0, .014), (.045, .014), (.056, .024), (.068, .07), (.073, .125), (.0685, .126), (.062, .07), (.05, .034), (0, .03)], lo, padre=P, seg=56, n='taza_c'); tubos('asa_ch', [([(.066, 0, .108), (.108, 0, .104), (.108, 0, .058), (.06, 0, .05)], .0085, [1] * 4)], lo, P); torno([(0, .112), (.04, .1125), (.0675, .111)], choco_t(), padre=P, seg=44, n='choco_l'); return vapor_sitio(P, .2)
+def corona(m, col=(.42, .05, .5), giro=.16):   # corona de papel, ajustada por fuera al contorno del pelo
+    N = 72; z1 = lambda a: .085 + .055 * abs(((a / math.tau * 9) % 1) * 2 - 1); SI = Matrix.LocRotScale(V3((0, .015, .135)), Euler((-.12, giro, 0)), None); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); R_ = [.285] * N
+    for o in [o for o in m.cara.children_recursive if o.type in ('MESH', 'CURVE') and o.data.materials and o.data.materials[0] == m.mp]:
+        e = o.evaluated_get(dg); me = e.to_mesh(); M = SI.inverted() @ m.cara.matrix_world.inverted() @ e.matrix_world; B = BVHTree.FromPolygons([M @ v.co for v in me.vertices], [tuple(p.vertices) for p in me.polygons])
+        for i in range(N):
+            d = V3((math.cos(i * math.tau / N), math.sin(i * math.tau / N), 0))
+            for z in (0, .03, .06, .09, .12): h = B.ray_cast(d * .7 + V3((0, 0, z)), -d, .5)[0]; R_[i] = max(R_[i], math.hypot(h.x, h.y) + .008) if h else R_[i]
+        e.to_mesh_clear()
+    R_ = [max(R_[(i + k) % N] for k in range(-4, 5)) for i in range(N)]; R_ = [sum(R_[(i + k) % N] for k in range(-4, 5)) / 9 for i in range(N)]; vs, fs = [], []
+    for i in range(N): a = i * math.tau / N; r = R_[i]; vs += [(r * math.cos(a), r * math.sin(a), 0), (r * 1.03 * math.cos(a), r * 1.03 * math.sin(a), z1(a))]
     for i in range(N): j = (i + 1) % N; fs.append((2 * i, 2 * j, 2 * j + 1, 2 * i + 1))
-    me = bpy.data.meshes.new('corona'); me.from_pydata(vs, [], fs); o = pon(nuevo('corona', me), mat('papel_c', col, .6, var=.06, sss=.1), m.cara, False); o.modifiers.new('g', 'SOLIDIFY').thickness = .004; o.location = (0, .015, .135); o.rotation_euler = (-.12, giro, 0); return o
+    me = bpy.data.meshes.new('corona'); me.from_pydata(vs, [], fs); o = pon(nuevo('corona', me), mat('papel_c', col, .6, var=.06, sss=.1), m.cara, False); o.modifiers.new('g', 'SOLIDIFY').thickness = .004; o.location = (0, .015, .135); o.rotation_euler = (-.12, giro, 0); print('corona', round(min(R_), 3), round(max(R_), 3)); return o
