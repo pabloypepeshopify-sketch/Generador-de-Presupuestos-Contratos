@@ -264,3 +264,7 @@ daño (como dar uvas a un perro), se aclara en el comentario fijado, que además
   Detalles para comentar: moja el móvil en el chocolate, y faltan a propósito el ratón (Venezuela), el chuchaqui (Ecuador) y la caña (Chile). Qué mirar: si pasa del 100 % visto y si comentan su palabra. Guion: `guion-resaca-paises.md`. Resultado: pendiente.
 - **Marcador fijo de banderas:** sirve para cualquier vídeo de países con ganador (`montaje_resaca.py`, `marcador` y `NOTA`). Deja ver qué países faltan, que es un motivo para quedarse.
 - **Variar el ángulo de cámara entre tomas:** la primera prueba de «Resaca» era toda frontal y parecía el mismo plano 14 veces. Mover la cámara a un lado en la mitad de las tomas lo arregla sin coste.
+- **Mirar también los objetos a tamaño real antes del render final, no solo las cabezas:** en «Resaca» hubo que repetir cinco tomas (29 minutos) por la corona metida en el pelo, una mancha con forma de osito y un chocolate que parecía café con leche. En las pruebas pequeñas no se veía nada de eso.
+  `corona()` mide ahora el contorno del pelo y se coloca por fuera: usar la misma idea con cualquier gorro o diadema nueva.
+- **Marcadores y títulos, del píxel 130 hacia abajo:** por encima los tapan las pestañas de TikTok («Siguiendo / Para ti»).
+- **Un golpe después de un silencio se pasa de volumen aunque haya limitador:** hay que limitar otra vez al final de la cadena (ya está en `sonido_paises_fin.py`) y medir el pico real del vídeo acabado.
